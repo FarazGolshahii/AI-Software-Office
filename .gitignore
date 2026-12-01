@@ -1,0 +1,29 @@
+# Rust
+/target/
+/wasm-tools/target/
+/spikes/target/
+/spikes/out/
+
+# Node / Vite
+node_modules/
+dist/
+
+# Tauri generated capability schemas
+/apps/desktop-client/src-tauri/gen/schemas/
+
+# Local office data and secrets: never commit
+.virtual-office/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local tool settings
+.claude/settings.local.json
+
+# OS and editors
+.DS_Store
+Thumbs.db
+*.log
+.idea/
