@@ -35,6 +35,19 @@ fn git_err(e: impl std::fmt::Display) -> SandboxError {
     SandboxError::Git(e.to_string())
 }
 
+/// Opens a repository with the office as its committer, an in-memory override that leaves the
+/// user's git config untouched. Branch updates then record the office in the reflog, like its
+/// commits do, and work where git has no `user.name` or `user.email` (fresh machines, CI).
+fn open_repo(path: &Path) -> gix::Result<gix::Repository> {
+    gix::open_opts(
+        path,
+        gix::open::Options::default().config_overrides([
+            format!("committer.name={COMMITTER_NAME}"),
+            format!("committer.email={COMMITTER_EMAIL}"),
+        ]),
+    )
+}
+
 /// What onboarding needs to know about a folder (plan P2.5 step 2).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RepoInfo {
@@ -47,7 +60,7 @@ pub struct RepoInfo {
 
 /// Inspects `workspace` without changing it.
 pub fn inspect(workspace: &Path) -> RepoInfo {
-    match gix::open(workspace) {
+    match open_repo(workspace) {
         Ok(repo) => {
             let head = repo.head_id().ok().map(|id| id.to_string());
             RepoInfo {
@@ -153,7 +166,7 @@ pub struct OfficeRepo {
 impl OfficeRepo {
     /// Opens the integration worktree for `slug`, creating branch and worktree on first use.
     pub fn open_or_create(workspace: &Path, slug: &str) -> SandboxResult<OfficeRepo> {
-        let repo = gix::open(workspace).map_err(|e| {
+        let repo = open_repo(workspace).map_err(|e| {
             SandboxError::Git(format!(
                 "{} is not a git repository ({e}); initialise it first",
                 workspace.display()
@@ -235,7 +248,7 @@ impl OfficeRepo {
     }
 
     fn open(&self) -> SandboxResult<gix::Repository> {
-        gix::open(&self.worktree).map_err(git_err)
+        open_repo(&self.worktree).map_err(git_err)
     }
 
     fn base_tree(&self, repo: &gix::Repository) -> SandboxResult<ObjectId> {
@@ -669,7 +682,7 @@ impl OfficeRepo {
 
     /// Tip of a branch in the user's repository (tests: "`main` never moves").
     pub fn branch_tip(&self, branch: &str) -> SandboxResult<Option<String>> {
-        let repo = gix::open(&self.workspace).map_err(git_err)?;
+        let repo = open_repo(&self.workspace).map_err(git_err)?;
         Ok(Self::tip(&repo, branch)?.map(|id| id.to_string()))
     }
 }

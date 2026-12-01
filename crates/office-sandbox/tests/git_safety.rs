@@ -134,6 +134,30 @@ fn worktree_snapshot_undo_and_branches() {
     assert_eq!(again.worktree(), office.worktree());
 }
 
+/// Every branch move is recorded as the office, whoever runs it: ref updates never depend on the
+/// user's git identity, so they also work where git has no `user.name` or `user.email`.
+#[test]
+fn branch_moves_are_recorded_as_the_office() {
+    let (_dir, ws) = repo();
+    let office = OfficeRepo::open_or_create(&ws, "task-saas").unwrap();
+    std::fs::write(office.worktree().join("src/a.txt"), "alpha v2\n").unwrap();
+    office
+        .commit_task(7, &["src/a.txt".to_owned()], "TSK-7")
+        .unwrap();
+    office.land_task(7, "QA passed TSK-7").unwrap();
+    let logs = ws.join(".git/logs/refs/heads/ai-office");
+    for branch in ["task-saas", "task-7"] {
+        let log = std::fs::read_to_string(logs.join(branch)).unwrap();
+        assert!(log.lines().count() >= 1, "{branch} has no reflog");
+        for line in log.lines() {
+            assert!(
+                line.contains("AI Office <office@localhost>"),
+                "{branch}: {line}"
+            );
+        }
+    }
+}
+
 #[test]
 fn restore_paths_leaves_other_agents_files_alone() {
     let (_dir, ws) = repo();
