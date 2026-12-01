@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spacing, radius, elevation and motion</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes oc-pulse{0%{box-shadow:0 0 0 0 rgba(227,160,8,0.45)}70%{box-shadow:0 0 0 10px rgba(227,160,8,0)}100%{box-shadow:0 0 0 0 rgba(227,160,8,0)}}
+@keyframes oc-walk{0%{transform:translateX(0)}45%{transform:translateX(212px)}55%{transform:translateX(212px)}100%{transform:translateX(0)}}
+@keyframes oc-beacon{0%,100%{opacity:1}50%{opacity:0.35}}
+.oc-pulse{animation:oc-pulse 1.6s cubic-bezier(0.2,0,0,1) infinite}
+.oc-walk{animation:oc-walk 4s cubic-bezier(0.4,0,0.2,1) infinite}
+.oc-beacon{animation:oc-beacon 1s ease-in-out 3}
+@media (prefers-reduced-motion: reduce){.oc-pulse,.oc-walk,.oc-beacon{animation:none}}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 1560px; box-sizing: border-box; padding: 64px 72px; background: #F4F3EF; color: #17181C; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; line-height: 20px; display: flex; flex-direction: column; gap: 36px">
+
+<header style="display: flex; flex-direction: column; gap: 10px; max-width: 880px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #63656E">Office Core DS · 03 Foundations</span>
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 48px; line-height: 54px; font-weight: 600; letter-spacing: -0.02em">Spacing, radius, elevation and motion</h1>
+<p style="margin: 0; font-size: 16px; line-height: 25px; color: #4A4C55; text-wrap: pretty">A 4 px grid keeps dense desk lists and roomy dialogs in one rhythm. Shadows are soft and rare; motion exists to show work moving between desks.</p>
+</header>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
+<section aria-labelledby="sp-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<h2 id="sp-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">Spacing</h2>
+<sc-for list="{{space}}" as="s" hint-placeholder-count="9">
+<div style="display: grid; grid-template-columns: 76px 44px minmax(0, 1fr); align-items: center; gap: 12px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 600">{{s.token}}</span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: #4A4C55">{{s.px}}</span>
+<span style="display: flex; align-items: center; gap: 12px"><span style="flex: none; display: block; height: 14px; width: {{s.w}}; border-radius: 3px; background: #A9BCF4"></span><span style="font-size: 12.5px; color: #4A4C55">{{s.use}}</span></span>
+</div>
+</sc-for>
+<p style="margin: 4px 0 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">Dense rows may use the 2, 6 and 10 px half-steps for icon-to-label gaps. Gaps between siblings come from <code style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px">gap</code>, never margins.</p>
+</section>
+
+<section aria-labelledby="shell-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<h2 id="shell-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">App shell</h2>
+<div role="img" aria-label="App shell: a 56 pixel top bar, the office floor in the middle, and a 336 pixel side panel on the right" style="display: flex; flex-direction: column; height: 236px; border-radius: 10px; overflow: hidden; border: 1px solid #DAD6CC">
+<span style="flex: none; height: 30px; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; background: #FFFFFF; border-bottom: 1px solid #DAD6CC; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; color: #4A4C55"><span>Top bar · 56</span><span>budget gauge · 212</span></span>
+<span style="flex: 1 1 auto; display: flex">
+<span style="flex: 1 1 auto; display: flex; align-items: center; justify-content: center; background: #F4F3EF"><span style="width: 62%; height: 64%; border-radius: 8px; background: #F1EEE7; border: 1px dashed #A8A397; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; color: #4A4C55">Floor · 1024 × 640</span></span>
+<span style="flex: none; width: 31%; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border-left: 1px solid #DAD6CC; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; color: #4A4C55">Side panel · 336</span>
+</span>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 6px 12px; font-size: 12.5px">
+<dt style="color: #4A4C55">Page padding</dt><dd style="margin: 0">24 px desktop · 16 px phone</dd>
+<dt style="color: #4A4C55">Dialog widths</dt><dd style="margin: 0">680 confirm · 720 briefing · 1080 editor</dd>
+<dt style="color: #4A4C55">Reflow</dt><dd style="margin: 0">Panels wrap under the content below about 980 px; toolbars wrap; wide tables scroll inside their card</dd>
+</dl>
+</section>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px">
+<section aria-labelledby="rad-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<h2 id="rad-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">Radius</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 12px">
+<sc-for list="{{radii}}" as="r" hint-placeholder-count="7">
+<span style="display: flex; flex-direction: column; gap: 6px">
+<span style="display: block; height: 56px; border: 2px solid #2F55D4; border-radius: {{r.css}}; background: #F7F9FF"></span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 600">{{r.token}} · {{r.px}}</span>
+<span style="font-size: 12px; line-height: 16px; color: #4A4C55">{{r.use}}</span>
+</span>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="el-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<h2 id="el-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">Elevation</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 14px; border-radius: 12px; background: #F4F3EF">
+<sc-for list="{{elev}}" as="e" hint-placeholder-count="4">
+<span style="display: flex; flex-direction: column; gap: 10px">
+<span style="display: flex; align-items: center; justify-content: center; height: 84px; border-radius: 12px; background: #FFFFFF; border: {{e.border}}; box-shadow: {{e.shadow}}; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 600">{{e.token}}</span>
+<span style="font-size: 12px; line-height: 16px; color: #4A4C55">{{e.use}}</span>
+</span>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">Dialogs sit on a scrim of ink at 42%. The floor canvas has its own deeper shadow so it reads as a physical place. Separation inside a surface comes from borders and dividers, never stacked shadows.</p>
+</section>
+</div>
+
+<section aria-labelledby="mo-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 id="mo-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">Motion</h2>
+<table style="width: 100%; border-collapse: collapse; font-size: 12.5px">
+<tbody>
+<sc-for list="{{motion}}" as="m" hint-placeholder-count="7">
+<tr style="border-top: 1px solid #F0EEE9">
+<th scope="row" style="text-align: left; padding: 8px 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 600; width: 130px">{{m.token}}</th>
+<td style="padding: 8px 8px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: #4A4C55; width: 150px">{{m.value}}</td>
+<td style="padding: 8px 0; color: #4A4C55">{{m.use}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+<p style="margin: 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">With reduced motion on, walks become a fade at the destination desk, pulses become a static ring, and the beacon stays solid. Nothing ever flashes more than three times a second.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Live samples</span>
+<div style="display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 12px; background: #F1EEE7">
+<span class="oc-pulse" style="flex: none; display: block; width: 46px; height: 46px; box-sizing: border-box; border-radius: 999px; border: 3px solid #E3A008; padding: 2px; background: #FFFFFF"><span style="display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 999px; background: #D8EEF1; font-size: 15px; font-weight: 600">K</span></span>
+<span style="font-size: 12.5px; line-height: 18px; color: #4A4C55"><strong style="font-weight: 600; color: #17181C">Working pulse.</strong> A soft amber ring every 1.6 s while tokens stream.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 12px; background: #F1EEE7">
+<span style="position: relative; display: block; height: 40px">
+<span aria-hidden="true" style="position: absolute; left: 20px; right: 20px; top: 19px; height: 0; border-top: 2px dotted #2F55D4"></span>
+<span aria-hidden="true" style="position: absolute; left: 0; top: 4px; width: 32px; height: 32px; border-radius: 6px; background: #FFFFFF; border: 1px solid #D2CDC1"></span>
+<span aria-hidden="true" style="position: absolute; right: 0; top: 4px; width: 32px; height: 32px; border-radius: 6px; background: #FFFFFF; border: 1px solid #D2CDC1"></span>
+<span class="oc-walk" style="position: absolute; left: 34px; top: 6px; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 999px; background: #F6E4CF; box-shadow: 0 0 0 2px #FFFFFF, 0 2px 6px rgba(23,24,28,0.2); font-size: 11px; font-weight: 600">M</span>
+</span>
+<span style="font-size: 12.5px; line-height: 18px; color: #4A4C55"><strong style="font-weight: 600; color: #17181C">Handoff walk.</strong> The avatar follows the A* path carrying the packet, pauses at the desk, then walks home.</span>
+</div>
+<div style="display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 12px; background: #F1EEE7">
+<span class="oc-beacon" style="flex: none; width: 22px; height: 22px; border-radius: 999px; background: #D63030; box-shadow: 0 0 0 5px rgba(214,48,48,0.18)"></span>
+<span style="font-size: 12.5px; line-height: 18px; color: #4A4C55"><strong style="font-weight: 600; color: #17181C">Blocked beacon.</strong> Three slow blinks when an agent needs you, then a steady red halo.</span>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const space = [
+      ['space.1', 4, 'Icon to its label'], ['space.2', 8, 'Chips, button groups'], ['space.3', 12, 'Rows inside a card'], ['space.4', 16, 'Cards in a grid'],
+      ['space.5', 20, 'Card padding'], ['space.6', 24, 'Page padding, dialog padding'], ['space.8', 32, 'Between page sections'], ['space.10', 40, 'Dialog top offset'], ['space.16', 64, 'Board margins']
+    ].map((s) => ({ token: s[0], px: s[1] + ' px', w: (s[1] * 3) + 'px', use: s[2] }));
+    const radii = [
+      ['xs', 6, 'Tags, chips, desk tiles'], ['sm', 8, 'Buttons, inputs, icons'], ['md', 10, 'Rows, list items'], ['lg', 12, 'Cards and alerts'],
+      ['xl', 14, 'Panels, chart cards'], ['2xl', 16, 'Dialogs, hero cards'], ['full', 999, 'Avatars, pills, switches']
+    ].map((r) => ({ token: 'radius.' + r[0], px: r[1] === 999 ? '999' : r[1] + ' px', css: r[1] + 'px', use: r[2] }));
+    const elev = [
+      { token: 'e0 flat', border: '1px solid #E8E5DE', shadow: 'none', use: 'Most cards and panels' },
+      { token: 'e1 raised', border: '1px solid #E8E5DE', shadow: '0 1px 2px rgba(23,24,28,0.05)', use: 'Selected list items, alert cards' },
+      { token: 'e2 float', border: '1px solid #E8E5DE', shadow: '0 4px 12px rgba(23,24,28,0.06), 0 1px 3px rgba(23,24,28,0.05)', use: 'Toolbars over the floor, form cards' },
+      { token: 'e3 overlay', border: '0', shadow: '0 24px 64px rgba(23,24,28,0.22), 0 4px 12px rgba(23,24,28,0.08)', use: 'Dialogs and drawers, over a scrim' }
+    ];
+    const motion = [
+      ['motion.instant', '80 ms', 'Press feedback'], ['motion.fast', '140 ms', 'Hover, switches, chips'], ['motion.base', '220 ms', 'Tabs, drawers, card moves on the board'],
+      ['motion.slow', '360 ms', 'Dialogs in and out'], ['ease.standard', 'cubic-bezier(0.2, 0, 0, 1)', 'Everything entering or moving'], ['ease.exit', 'cubic-bezier(0.4, 0, 1, 1)', 'Leaving the screen'],
+      ['walk.speed', '1 tile / 280 ms', 'Avatars on the floor, along the path'], ['stream.flush', '30 per second', 'Inspector text updates while tokens stream']
+    ].map((m) => ({ token: m[0], value: m[1], use: m[2] }));
+    return { space, radii, elev, motion };
+  }
+}
+</script>
+</body>
+</html>

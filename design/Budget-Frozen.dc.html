@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Budget cap reached</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; min-height: 100vh; overflow: hidden; background: #F4F3EF; color: #17181C; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; line-height: 20px">
+<div style="position: absolute; inset: 0; overflow: hidden"><dc-import name="Main" scene="frozen" hint-size="100%,900px"></dc-import></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(23,24,28,0.42)"></div>
+<div style="position: absolute; inset: 0; overflow: auto; display: flex; align-items: flex-start; justify-content: center; padding: 64px 16px 24px; box-sizing: border-box">
+<section role="dialog" aria-modal="true" aria-labelledby="cap-title" style="width: 680px; max-width: 100%; box-sizing: border-box; background: #FFFFFF; border-radius: 16px; box-shadow: 0 24px 64px rgba(23,24,28,0.22), 0 4px 12px rgba(23,24,28,0.08); display: flex; flex-direction: column">
+
+<header style="display: flex; align-items: flex-start; gap: 12px; padding: 18px 22px 14px; border-bottom: 1px solid #E8E5DE">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: #FDE4E4; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #A31919; stroke-width: 2.2; stroke-linecap: round"><path d="M9 6v12M15 6v12"></path></svg></span>
+<div style="flex: 1 1 auto; min-width: 0">
+<h2 id="cap-title" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">Budget cap reached</h2>
+<p style="margin: 2px 0 0; font-size: 13px; line-height: 19px; color: #4A4C55">$5.00 of $5.00 spent at 14:31. Every agent stopped at its next step boundary, kept its context and is costing nothing.</p>
+</div>
+<a href="Main.dc.html" aria-label="Close and keep everyone paused" style="flex: none; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 8px; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #4A4C55; stroke-width: 1.9; stroke-linecap: round"><path d="M6 6l12 12M18 6 6 18"></path></svg></a>
+</header>
+
+<div style="padding: 16px 22px; display: flex; flex-direction: column; gap: 18px">
+<section aria-labelledby="hold-h" style="display: flex; flex-direction: column; gap: 8px">
+<h3 id="hold-h" style="margin: 0; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">On hold · 4 tasks</h3>
+<ul style="list-style: none; margin: 0; padding: 0; border: 1px solid #E8E5DE; border-radius: 12px">
+<sc-for list="{{held}}" as="h" hint-placeholder-count="4">
+<li style="display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-top: 1px solid {{h.line}}">
+<span style="flex: none; display: block; width: 30px; height: 30px; box-sizing: border-box; border-radius: 999px; border: 2px solid #8B9099; padding: 2px; background: #FFFFFF"><span style="display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; background: {{h.tint}}; font-size: 10.5px; font-weight: 600; opacity: 0.8">{{h.initial}}</span></span>
+<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 13px"><strong style="font-weight: 600">{{h.name}}</strong> <span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">{{h.task}}</span> {{h.title}}</span><span style="font-size: 12px; line-height: 16px; color: #4A4C55">{{h.where}}</span></span>
+</li>
+</sc-for>
+</ul>
+</section>
+
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
+<legend style="padding: 0; margin-bottom: 8px; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Raise the cap</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 8px">
+<sc-for list="{{options}}" as="o" hint-placeholder-count="3">
+<label style="display: flex; gap: 10px; padding: 12px; border-radius: 12px; border: {{o.bw}} solid {{o.bd}}; background: {{o.bg}}; cursor: pointer">
+<input type="radio" name="raise" checked="{{o.checked}}" onChange="{{o.pick}}" style="flex: none; margin: 2px 0 0; width: 16px; height: 16px; accent-color: #7445D6">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 600">{{o.label}}</span><span style="font-size: 12px; line-height: 16px; color: #4A4C55">{{o.desc}}</span></span>
+</label>
+</sc-for>
+</div>
+<sc-if value="{{isCustom}}" hint-placeholder-val="{{false}}">
+<span style="display: flex; align-items: center; gap: 8px"><label for="cap-custom" style="font-size: 13px; font-weight: 600">New cap</label><span style="display: flex; align-items: center; height: 36px; border: 1px solid #8A867B; border-radius: 8px; overflow: hidden"><span aria-hidden="true" style="padding: 0 6px 0 10px; color: #4A4C55; font-size: 13px">$</span><input id="cap-custom" type="text" inputmode="decimal" value="8.00" style="width: 72px; height: 34px; border: 0; padding: 0 10px 0 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 13px; color: #17181C; background: transparent"></span></span>
+</sc-if>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 13px"><input type="checkbox" checked style="width: 16px; height: 16px; margin: 0; accent-color: #7445D6">Resume every agent as soon as the cap is raised</label>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 13px"><input type="checkbox" checked style="width: 16px; height: 16px; margin: 0; accent-color: #7445D6">Warn me again at 80% of the new cap</label>
+</fieldset>
+
+<section aria-labelledby="where-h" style="display: flex; flex-direction: column; gap: 8px">
+<h3 id="where-h" style="margin: 0; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Where the $5.00 went</h3>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{spend}}" as="s" hint-placeholder-count="5">
+<li style="display: grid; grid-template-columns: 120px minmax(0, 1fr) 48px; align-items: center; gap: 10px">
+<span style="font-size: 12.5px"><strong style="font-weight: 600">{{s.name}}</strong> <span style="color: #63656E">{{s.role}}</span></span>
+<span style="display: block; height: 12px"><span style="display: block; height: 12px; width: {{s.w}}; border-radius: 0 4px 4px 0; background: {{s.fill}}"></span></span>
+<span style="text-align: right; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px">{{s.cost}}</span>
+</li>
+</sc-for>
+</ol>
+</section>
+</div>
+
+<footer style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 22px; border-top: 1px solid #E8E5DE">
+<a href="Budget.dc.html" style="display: inline-flex; align-items: center; height: 40px; padding: 0 4px; color: #2846C2; font-size: 13px; font-weight: 500; text-decoration: none">Review spend</a>
+<span style="flex: 1 1 auto"></span>
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border: 1px solid #DAD6CC; border-radius: 8px; color: #17181C; font-size: 13.5px; font-weight: 500; text-decoration: none">Keep paused</a>
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; border-radius: 8px; background: #7445D6; color: #FFFFFF; font-size: 13.5px; font-weight: 600; text-decoration: none"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill: #FFFFFF"><path d="M8 5.5v13l10.5-6.5z"></path></svg>{{cta}}</a>
+</footer>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { pick: 'p2' };
+  }
+  renderVals() {
+    const p = this.state.pick;
+    const held = [
+      ['S', '#F6DADF', 'Sara', 'TSK-113', 'Security audit', 'Stopped while reading the diff · nothing written yet'],
+      ['R', '#E3EAD6', 'Ravi', 'TSK-114', 'CSV export endpoint', 'Stopped after a commit · next step is the test run'],
+      ['K', '#D8EEF1', 'Kai', 'TSK-115', 'Timer controls', 'Stopped mid-turn · 2 uncommitted edits kept on the task branch'],
+      ['M', '#F6E4CF', 'Mia', 'TSK-118', 'Release verification', 'Waiting on 4 tasks · no work lost']
+    ].map((h, i) => ({ initial: h[0], tint: h[1], name: h[2], task: h[3], title: h[4], where: h[5], line: i ? '#F0EEE9' : 'transparent' }));
+    const defs = [
+      { id: 'p2', label: '+$2.00 → $7.00', desc: 'Sam projects $5.60–6.20 to finish.' },
+      { id: 'p5', label: '+$5.00 → $10.00', desc: 'Room for the security fixes Sara may find.' },
+      { id: 'custom', label: 'Custom', desc: 'Set your own ceiling.' }
+    ];
+    const options = defs.map((d) => {
+      const on = d.id === p;
+      return { label: d.label, desc: d.desc, checked: on, pick: () => this.setState({ pick: d.id }), bw: on ? '2px' : '1px', bd: on ? '#7445D6' : '#DAD6CC', bg: on ? '#FBF9FF' : '#FFFFFF' };
+    });
+    const S = [['Ravi', 'Backend', 1.24], ['Omar', 'Architect', 0.98], ['Kai', 'Frontend', 0.86], ['Mia', 'QA', 0.52], ['4 others', '', 1.40]];
+    const spend = S.map((s, i) => ({ name: s[0], role: s[1], cost: '$' + s[2].toFixed(2), w: (s[2] / 1.40 * 100).toFixed(1) + '%', fill: i === 4 ? '#A9BCF4' : '#2F55D4' }));
+    const cta = p === 'p5' ? 'Raise to $10.00 and resume' : p === 'custom' ? 'Raise and resume' : 'Raise to $7.00 and resume';
+    return { held, options, isCustom: p === 'custom', spend, cta };
+  }
+}
+</script>
+</body>
+</html>

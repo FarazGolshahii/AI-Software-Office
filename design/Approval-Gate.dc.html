@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blueprint approval gate</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F4F3EF; color: #17181C; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; line-height: 20px">
+<dc-import name="TopBar" active="office" budget="gate" running="true" alerts="1" sub="Blueprint · waiting for you" hint-size="100%,56px"></dc-import>
+<main style="flex: 1 1 auto; box-sizing: border-box; padding: 20px 24px 28px; display: flex; flex-direction: column; gap: 16px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 18px 20px; background: #FFFFFF; border: 1px solid #DCCEF7; border-radius: 14px">
+<span style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #F1EBFD; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0.8 11.2 6 6 11.2 0.8 6z" fill="#7445D6"></path></svg></span>
+<div style="flex: 1 1 420px; min-width: 0">
+<span style="font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #6236BE">Approval gate · Blueprint</span>
+<h1 style="margin: 2px 0 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 22px; line-height: 28px; font-weight: 600">Architecture and UI are ready for your sign-off</h1>
+<p style="margin: 2px 0 0; font-size: 13px; line-height: 19px; color: #4A4C55">You asked to approve the blueprint before code is written, so Sam is holding the pipeline here. Nothing is spent while it waits.</p>
+</div>
+<dl style="flex: none; margin: 0; display: grid; grid-template-columns: auto auto; gap: 2px 14px; font-size: 12.5px">
+<dt style="color: #4A4C55">Waiting</dt><dd style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-weight: 500">02:10</dd>
+<dt style="color: #4A4C55">Spent so far</dt><dd style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-weight: 500">$0.61</dd>
+</dl>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px">
+
+<section aria-label="Deliverables" style="flex: 999 1 620px; min-width: 0; background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 14px; display: flex; flex-direction: column">
+<div role="tablist" aria-label="Deliverables to review" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 12px 0; border-bottom: 1px solid #E8E5DE">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+<button type="button" role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 8px 10px 9px; border: 0; border-bottom: 2px solid {{t.line}}; margin-bottom: -1px; background: transparent; font-family: inherit; cursor: pointer; text-align: left">
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12.5px; font-weight: {{t.weight}}; color: {{t.fg}}">{{t.label}}</span>
+<span style="font-size: 11.5px; color: #63656E">{{t.by}}</span>
+</button>
+</sc-for>
+</div>
+
+<div style="padding: 18px 20px 22px">
+<sc-if value="{{showArch}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 15px; line-height: 22px; font-weight: 600">Stack</h2>
+<p style="margin: 0; font-size: 14px; line-height: 22px">React, TypeScript and Tailwind CSS in <code style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12.5px">src/web</code>; Node.js, Express and SQLite in <code style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12.5px">src/api</code>. One repository, one integration branch.</p>
+<h2 style="margin: 6px 0 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 15px; line-height: 22px; font-weight: 600">Data model</h2>
+<pre style="margin: 0; padding: 12px 14px; border-radius: 10px; background: #F8F7F4; border: 1px solid #E8E5DE; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12.5px; line-height: 20px; white-space: pre-wrap">workspace  (id, name, owner_id)
+member     (workspace_id, user_id, role)
+task       (id, workspace_id, title, status, assignee_id, version)
+time_entry (id, task_id, user_id, started_at, stopped_at)</pre>
+<h2 style="margin: 6px 0 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 15px; line-height: 22px; font-weight: 600">Authentication</h2>
+<p style="margin: 0; font-size: 14px; line-height: 22px">Short-lived access tokens and rotating refresh tokens, stored hashed. Every write checks workspace membership; every task update carries its <code style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12.5px">version</code> so stale drags return 409.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{showApi}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 13px; color: #4A4C55">10 endpoints. Kai and Ravi will both build against this file, so it is pinned in their context.</p>
+<div style="border: 1px solid #E8E5DE; border-radius: 10px; overflow-x: auto">
+<table style="width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13px">
+<thead><tr style="background: #F8F7F4"><th scope="col" style="text-align: left; padding: 8px 12px; font-size: 11.5px; font-weight: 600; color: #4A4C55; width: 72px">Method</th><th scope="col" style="text-align: left; padding: 8px 12px; font-size: 11.5px; font-weight: 600; color: #4A4C55">Path</th><th scope="col" style="text-align: left; padding: 8px 12px; font-size: 11.5px; font-weight: 600; color: #4A4C55">Purpose</th></tr></thead>
+<tbody>
+<sc-for list="{{endpoints}}" as="e" hint-placeholder-count="10">
+<tr style="border-top: 1px solid #F0EEE9">
+<td style="padding: 7px 12px"><span style="display: inline-flex; height: 20px; padding: 0 6px; border-radius: 6px; background: {{e.bg}}; color: {{e.fg}}; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 600; line-height: 20px">{{e.m}}</span></td>
+<td style="padding: 7px 12px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12.5px">{{e.p}}</td>
+<td style="padding: 7px 12px; color: #4A4C55">{{e.d}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showWire}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 13px; color: #4A4C55">Board view at desktop width. Lena’s notes are numbered on the frame.</p>
+<div role="img" aria-label="Wireframe of the task board: three columns of task cards with a running timer on one card" style="padding: 16px; border: 1px dashed #BDB8AC; border-radius: 12px; background: #FBFAF8; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="display: block; width: 160px; height: 12px; border-radius: 4px; background: #DAD6CC"></span><span style="display: flex; gap: 6px"><span style="display: block; width: 72px; height: 24px; border-radius: 6px; background: #E8E5DE"></span><span style="display: block; width: 88px; height: 24px; border-radius: 6px; background: #BDB8AC"></span></span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{wireCols}}" as="c" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 10px; background: #F1EFEA">
+<span style="font-size: 12px; font-weight: 600; color: #4A4C55">{{c.name}}</span>
+<sc-for list="{{c.cards}}" as="k" hint-placeholder-count="2">
+<span style="display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 8px; background: #FFFFFF; border: 1px solid #E8E5DE">
+<span style="display: block; width: {{k.w}}; height: 8px; border-radius: 4px; background: #DAD6CC"></span>
+<span style="display: flex; align-items: center; justify-content: space-between"><span style="display: block; width: 18px; height: 18px; border-radius: 999px; background: #E8E5DE"></span><sc-if value="{{k.timer}}" hint-placeholder-val="{{false}}"><span style="display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 999px; border: 1px solid #8A867B; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; color: #4A4C55">00:42:10</span></sc-if></span>
+</span>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+<ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 19px; color: #17181C">
+<li>Drag a card to change its status. A failed save snaps it back and shows a toast.</li>
+<li>One running timer per member; starting another stops the first.</li>
+<li>Export sits in the header, visible to owners only.</li>
+</ol>
+</div>
+</sc-if>
+
+<sc-if value="{{showTokens}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 13px; color: #4A4C55">Lena and Kai co-own this file; edits sync to whoever works next.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 10px">
+<sc-for list="{{swatches}}" as="w" hint-placeholder-count="5">
+<div style="border: 1px solid #E8E5DE; border-radius: 10px; overflow: hidden">
+<span style="display: block; height: 52px; background: {{w.hex}}"></span>
+<span style="display: flex; flex-direction: column; padding: 8px 10px"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">{{w.name}}</span><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">{{w.hex}}</span></span>
+</div>
+</sc-for>
+</div>
+<pre style="margin: 0; padding: 12px 14px; border-radius: 10px; background: #F8F7F4; border: 1px solid #E8E5DE; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12.5px; line-height: 20px; white-space: pre-wrap">--radius-card: 12px;   --space-2: 8px;   --font-ui: "Inter", sans-serif;</pre>
+</div>
+</sc-if>
+</div>
+</section>
+
+<aside aria-label="Decision" style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<section aria-labelledby="check-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="check-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 15px; line-height: 22px; font-weight: 600">Sam’s pre-check</h2>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="4">
+<li style="display: flex; gap: 8px; font-size: 13px; line-height: 19px">
+<sc-if value="{{c.ok}}" hint-placeholder-val="{{true}}"><svg width="16" height="16" viewBox="0 0 16 16" aria-label="Passed" role="img" style="flex: none; margin-top: 2px"><circle cx="8" cy="8" r="7" fill="#E4F4EA"></circle><path d="M4.8 8.2 7 10.3 11.2 6" fill="none" stroke="#1C6B3A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+<sc-if value="{{c.warn}}" hint-placeholder-val="{{false}}"><svg width="16" height="16" viewBox="0 0 16 16" aria-label="Needs your call" role="img" style="flex: none; margin-top: 2px"><circle cx="8" cy="8" r="7" fill="#FFE9DB"></circle><path d="M8 4.6v4M8 11.2h.01" fill="none" stroke="#A23F08" stroke-width="1.7" stroke-linecap="round"></path></svg></sc-if>
+<span>{{c.text}}</span>
+</li>
+</sc-for>
+</ul>
+</section>
+
+<section aria-labelledby="unlock-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="unlock-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 15px; line-height: 22px; font-weight: 600">Unlocks when you approve</h2>
+<sc-for list="{{unlocks}}" as="u" hint-placeholder-count="2">
+<div style="display: flex; gap: 10px">
+<span style="flex: none; width: 28px; height: 28px; border-radius: 999px; background: {{u.tint}}; display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 600">{{u.initial}}</span>
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 13px; font-weight: 600">{{u.name}} <span style="font-weight: 400; color: #63656E">{{u.count}}</span></span><span style="font-size: 12px; line-height: 17px; color: #4A4C55">{{u.tasks}}</span></span>
+</div>
+</sc-for>
+</section>
+
+<section aria-labelledby="decide-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="decide-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 15px; line-height: 22px; font-weight: 600">Your decision</h2>
+<label for="gate-note" style="font-size: 12.5px; font-weight: 600; color: #4A4C55">Note to the team</label>
+<textarea id="gate-note" rows="3" style="box-sizing: border-box; padding: 8px 10px; border: 1px solid #8A867B; border-radius: 8px; font-family: inherit; font-size: 13px; line-height: 19px; color: #17181C; resize: vertical">Keep task status a strict enum — todo, doing, done — in the database, the API and the UI labels.</textarea>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 12.5px"><input type="checkbox" checked style="width: 16px; height: 16px; margin: 0; accent-color: #7445D6">Add the note to ARCHITECTURE.md</label>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px">
+<a href="Main.dc.html" style="flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 8px; background: #7445D6; color: #FFFFFF; font-size: 13.5px; font-weight: 600; text-decoration: none"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4 6.4 11.2 12.5 5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Approve and start the build</a>
+<button type="button" style="flex: 1 1 auto; height: 40px; padding: 0 14px; border: 1px solid #DAD6CC; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 13.5px; font-weight: 500; color: #17181C; cursor: pointer">Send back with note</button>
+</div>
+<span style="font-size: 12px; line-height: 17px; color: #63656E">Sending back routes the note to Omar and Lena as a rework. Your decision is written to DECISION_LOG.md.</span>
+</section>
+</aside>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'arch' };
+  }
+  renderVals() {
+    const t = this.state.tab;
+    const defs = [
+      { key: 'arch', label: 'ARCHITECTURE.md', by: 'Omar · v1 · 13:58' },
+      { key: 'api', label: 'API_CONTRACTS.md', by: 'Omar · v1 · 13:59' },
+      { key: 'wire', label: 'wireframes.md', by: 'Lena · v1 · 14:01' },
+      { key: 'tokens', label: 'tokens.css', by: 'Lena · v1 · 14:01' }
+    ];
+    const tabs = defs.map((d) => {
+      const on = d.key === t;
+      return { label: d.label, by: d.by, selected: on ? 'true' : 'false', line: on ? '#7445D6' : 'transparent', weight: on ? '600' : '500', fg: on ? '#17181C' : '#4A4C55', pick: () => this.setState({ tab: d.key }) };
+    });
+    const MC = { GET: ['#E9EEFD', '#2846C2'], POST: ['#E4F4EA', '#1C6B3A'], PATCH: ['#FFF4D6', '#7F5600'], DELETE: ['#FDE4E4', '#A31919'] };
+    const endpoints = [
+      ['POST', '/api/auth/login', 'Email and password to tokens'],
+      ['POST', '/api/auth/refresh', 'Rotate the refresh token'],
+      ['GET', '/api/workspaces', 'Workspaces the member belongs to'],
+      ['POST', '/api/workspaces', 'Create a workspace'],
+      ['GET', '/api/tasks', 'Tasks in a workspace'],
+      ['POST', '/api/tasks', 'Create a task'],
+      ['PATCH', '/api/tasks/:id', 'Edit or move a task (needs version)'],
+      ['DELETE', '/api/tasks/:id', 'Delete a task'],
+      ['POST', '/api/tasks/:id/timer', 'Start or stop the member’s timer'],
+      ['GET', '/api/export.csv', 'Tasks and time entries, owners only']
+    ].map((e) => ({ m: e[0], p: e[1], d: e[2], bg: MC[e[0]][0], fg: MC[e[0]][1] }));
+    const card = (w, timer) => ({ w, timer: !!timer });
+    const wireCols = [
+      { name: 'To do · 3', cards: [card('80%'), card('64%'), card('72%')] },
+      { name: 'Doing · 2', cards: [card('70%', true), card('56%')] },
+      { name: 'Done · 2', cards: [card('60%'), card('76%')] }
+    ];
+    const swatches = [
+      { name: '--color-surface', hex: '#FFFFFF' }, { name: '--color-ink', hex: '#1A1D24' }, { name: '--color-accent', hex: '#3D5AFE' },
+      { name: '--color-running', hex: '#0F9D6B' }, { name: '--color-muted', hex: '#F2F3F6' }
+    ];
+    return {
+      tabs, endpoints, wireCols, swatches,
+      showArch: t === 'arch', showApi: t === 'api', showWire: t === 'wire', showTokens: t === 'tokens',
+      checks: [
+        { ok: true, warn: false, text: 'Every user story maps to an endpoint and a screen.' },
+        { ok: true, warn: false, text: 'The UI and the API use the same field names.' },
+        { ok: false, warn: true, text: 'Status names differ: the wireframes say “In progress”, the API says “doing”. Your call.' },
+        { ok: true, warn: false, text: 'No packages beyond the stack in your brief.' }
+      ],
+      unlocks: [
+        { initial: 'K', tint: '#D8EEF1', name: 'Kai', count: '· 2 tasks', tasks: 'TSK-111 Task board UI · TSK-115 Timer controls' },
+        { initial: 'R', tint: '#E3EAD6', name: 'Ravi', count: '· 5 tasks', tasks: 'TSK-106 Schema · 108 Auth · 109 Workspaces · 110 Timer API · 114 CSV export' },
+        { initial: 'M', tint: '#F6E4CF', name: 'Mia', count: '· after each handoff', tasks: 'Contract tests from API_CONTRACTS.md, then end-to-end runs' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Office floor — isometric</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes oi-blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.oi-blink{animation:oi-blink 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.oi-blink{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; aspect-ratio: 1200 / 760; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: {{ink}}">
+<svg viewBox="0 0 1200 760" role="img" aria-label="{{aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible">
+<defs>
+<linearGradient id="oi-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{skyTop}}"></stop><stop offset="1" stop-color="{{skyBottom}}"></stop></linearGradient>
+<filter id="oi-soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"></feGaussianBlur></filter>
+<filter id="oi-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"></feGaussianBlur></filter>
+</defs>
+<sc-for list="{{shapes}}" as="s" hint-placeholder-count="0">
+<path d="{{s.d}}" fill="{{s.f}}" stroke="{{s.s}}" stroke-width="{{s.w}}" opacity="{{s.o}}" stroke-dasharray="{{s.da}}" stroke-linecap="round" stroke-linejoin="round" filter="{{s.fl}}" class="{{s.c}}"></path>
+</sc-for>
+</svg>
+
+<sc-for list="{{spots}}" as="h" hint-placeholder-count="0">
+<a href="{{h.href}}" aria-label="{{h.aria}}" style="position: absolute; left: {{h.left}}; top: {{h.top}}; transform: translate(-50%, -50%); display: inline-flex; align-items: center; height: 20px; box-sizing: border-box; padding: 0 7px; border-radius: 6px; border: 1px {{h.bs}} {{h.bd}}; background: {{h.bg}}; color: {{h.fg}}; font-size: 10.5px; font-weight: 600; line-height: 14px; letter-spacing: 0.02em; text-decoration: none; white-space: nowrap">{{h.label}}</a>
+</sc-for>
+
+<sc-if value="{{consult}}" hint-placeholder-val="{{false}}">
+<span title="Kai asked Omar: is task.status an enum?" style="position: absolute; left: {{bubbleLeft}}; top: {{bubbleTop}}; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px 999px 999px 4px; background: {{bubbleBg}}; color: {{bubbleFg}}; border: 1.5px solid {{bubbleBd}}; font-size: 12px; font-weight: 700; line-height: 1">?</span>
+</sc-if>
+
+<sc-for list="{{tags}}" as="t" hint-placeholder-count="0">
+<button type="button" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" aria-label="{{t.aria}}" style="position: absolute; left: {{t.left}}; top: {{t.top}}; transform: translate(-50%, -100%); display: inline-flex; align-items: center; gap: 5px; height: 22px; box-sizing: border-box; padding: 0 8px 0 3px; border-radius: 999px; border: {{t.bw}} solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}; box-shadow: {{t.sh}}; font-family: inherit; font-size: 11px; font-weight: 600; line-height: 14px; white-space: nowrap; cursor: pointer"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="{{t.ring}}"></circle><path d="{{t.glyph}}" fill="none" stroke="{{t.gc}}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{t.label}}</button>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scene":{"editor":"enum","options":["live","tap","frozen","kickoff","done"],"default":"live"},"theme":{"editor":"enum","options":["day","night"],"default":"day"},"selected":{"editor":null,"default":""},"onPick":{"editor":null},"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const scene = this.props.scene ?? 'live';
+    const night = (this.props.theme ?? 'day') === 'night';
+    const selected = this.props.selected ?? '';
+    const onPick = this.props.onPick;
+    const C = night ? {
+      floor: '#222735', grid: 'rgba(255,255,255,0.03)', slabL: '#161A23', slabR: '#11141B', shadow: 'rgba(0,0,0,0.6)', shade: 'rgba(0,0,0,0.35)',
+      wallR: '#2A3041', wallL: '#242A39', cap: '#353C4F', capR: '#1A1E28', capL: '#1F2430', base: '#1D2230', frame: '#3C4459', sky1: '#09122B', sky2: '#1B2B57', bld: '#101A33', bld2: '#152140', lit: '#F2C45A', sun: 'rgba(140,170,255,0.05)',
+      deskTop: '#3A4153', deskL: '#2C3241', deskR: '#252A37', mon: '#0B0D12', monS: '#191C24', keyT: '#4A5265', keyS: '#353B4A',
+      chair: '#12151B', chairT: '#1C2029', chairR: '#0F1116', chairB: '#161A21', paper: '#C9CED8', paperS: '#9EA4B1', mug: '#C9CED8',
+      rug: 'rgba(255,255,255,0.025)', rug2: 'rgba(255,255,255,0.035)', ceoFloor: 'rgba(120,150,230,0.07)', glassF: 'rgba(110,150,230,0.10)', glassS: 'rgba(140,175,240,0.45)',
+      woodT: '#5E4A3A', woodL: '#4D3C2F', woodR: '#403226', woodIn: '#2A2019', books: ['#7A6A52', '#56657A', '#6B5864', '#5B6E5E', '#8A5E44'],
+      potT: '#3B4152', pot: '#333947', potR: '#2A2F3B', leaf: '#3E7A55', leaf2: '#2F6847', sofa: '#7A4636', sofaT: '#8C5242', sofaR: '#663A2D', lampPole: '#4A5163', lampShade: '#E9D9B5',
+      rackT: '#1C1F27', rackL: '#15181E', rackR: '#101217', rackLine: '#262A33', board: '#1C2130', boardF: '#3C4459', pants: '#2A2F3B', shoe: '#14161B',
+      dash: '#4A5163', ghost: 'rgba(255,255,255,0.04)', glow: 0.55, halo: 0.22, path: '#8EA2FF', sel: '#8EA2FF',
+      cards: ['#2B303D', '#2B303D', '#4A3B12', '#24305E', '#4A2023', '#1B3A28'],
+      tagBg: 'rgba(20,23,29,0.94)', tagBd: '#3A4152', tagFg: '#EEEEF0', tagSh: '0 2px 8px rgba(0,0,0,0.35)', selBg: '#1C2233',
+      chipBg: 'rgba(20,23,29,0.78)', chipBd: 'transparent', chipFg: '#B4B7BF', ink: '#EEEEF0'
+    } : {
+      floor: '#ECE6DA', grid: 'rgba(23,24,28,0.035)', slabL: '#D7CEBD', slabR: '#C8BEAB', shadow: 'rgba(70,56,30,0.30)', shade: 'rgba(60,50,30,0.13)',
+      wallR: '#F8F5EF', wallL: '#EEE9DF', cap: '#DCD4C5', capR: '#CFC6B5', capL: '#D8D0C0', base: '#D3CAB9', frame: '#CFC8BB', sky1: '#BCD7F1', sky2: '#EAF3FB', bld: '#B4C3D6', bld2: '#A3B4CA', lit: '#F2C45A', sun: 'rgba(255,255,255,0.45)',
+      deskTop: '#FFFFFF', deskL: '#ECE7DD', deskR: '#DDD6C8', mon: '#2B2E36', monS: '#3B3F49', keyT: '#E6E1D7', keyS: '#CFC8BA',
+      chair: '#3E4452', chairT: '#4C5364', chairR: '#353A46', chairB: '#444B5A', paper: '#FFFFFF', paperS: '#E2DCCF', mug: '#FFFFFF',
+      rug: 'rgba(120,96,60,0.07)', rug2: 'rgba(120,96,60,0.10)', ceoFloor: 'rgba(150,110,60,0.10)', glassF: 'rgba(150,190,235,0.16)', glassS: 'rgba(100,140,195,0.55)',
+      woodT: '#D8B68C', woodL: '#C79F72', woodR: '#B48C62', woodIn: '#8E6A47', books: ['#C9B79A', '#A9B8C9', '#B9A3B0', '#A9BFAE', '#D9A07A'],
+      potT: '#E7DFD0', pot: '#DDD3C2', potR: '#CFC4B1', leaf: '#5FA273', leaf2: '#4A8C5F', sofa: '#C9765A', sofaT: '#D98A6E', sofaR: '#B4654B', lampPole: '#4A4C55', lampShade: '#F3EBDD',
+      rackT: '#454B58', rackL: '#363B46', rackR: '#2C3039', rackLine: '#5A606E', board: '#FFFFFF', boardF: '#CFC8BB', pants: '#3B4152', shoe: '#24272E',
+      dash: '#A8A397', ghost: 'rgba(255,255,255,0.45)', glow: 0.22, halo: 0.14, path: '#2F55D4', sel: '#2F55D4',
+      cards: ['#F1EFEA', '#F1EFEA', '#FFF1CC', '#E3E9FC', '#FBDADA', '#DDF1E4'],
+      tagBg: 'rgba(255,255,255,0.97)', tagBd: '#E2DED5', tagFg: '#17181C', tagSh: '0 1px 3px rgba(23,24,28,0.10)', selBg: '#FFFFFF',
+      chipBg: 'rgba(255,255,255,0.82)', chipBd: 'transparent', chipFg: '#4A4C55', ink: '#17181C'
+    };
+    const ST = {
+      idle: { ring: '#2E9B55', scr: '#3FBF6E', glyph: 'M3.2 6.3 5.2 8.3 8.8 4.4', gc: '#FFFFFF', label: 'idle' },
+      working: { ring: '#E3A008', scr: '#F2B533', glyph: 'M3.4 6h.01M6 6h.01M8.6 6h.01', gc: '#3D2A00', label: 'working' },
+      waiting: { ring: '#EE6A1F', scr: '#FF8A47', glyph: 'M6 3.4V6.2L7.9 7.4', gc: '#FFFFFF', label: 'waiting' },
+      error: { ring: '#D63030', scr: '#F25555', glyph: 'M6 3.3V6.6M6 8.7h.01', gc: '#FFFFFF', label: 'stuck, needs you' },
+      paused: { ring: '#8B9099', scr: night ? '#1E2128' : '#3A3D45', glyph: 'M4.6 3.8V8.2M7.4 3.8V8.2', gc: '#FFFFFF', label: 'paused' }
+    };
+    const PPL = {
+      nora: { name: 'Nora', role: 'Analyst', shirt: '#6F8FE6', hi: '#8DA7EE', lo: '#5B7AD0', skin: '#F2C9A9', hair: '#6B4226', style: 'long' },
+      omar: { name: 'Omar', role: 'Architect', shirt: '#8A76C8', hi: '#A292D6', lo: '#7462B3', skin: '#C48A62', hair: '#1E1916', style: 'short' },
+      lena: { name: 'Lena', role: 'UI/UX Designer', shirt: '#D987AD', hi: '#E4A3C1', lo: '#C2719A', skin: '#F4CFB4', hair: '#C9A36A', style: 'bun' },
+      theo: { name: 'Theo', role: 'Docs Writer', shirt: '#9B8F7E', hi: '#B0A595', lo: '#857A6A', skin: '#E7B98F', hair: '#8A5A2B', style: 'short' },
+      kai: { name: 'Kai', role: 'Frontend', shirt: '#3C98A4', hi: '#5DB0BA', lo: '#2F808B', skin: '#DFAB84', hair: '#17171B', style: 'short' },
+      ravi: { name: 'Ravi', role: 'Backend', shirt: '#789656', hi: '#91AD6F', lo: '#647F46', skin: '#9A6443', hair: '#121214', style: 'short' },
+      mia: { name: 'Mia', role: 'QA Tester', shirt: '#D2904C', hi: '#DEA86D', lo: '#B87A3B', skin: '#F0C5A3', hair: '#2B2118', style: 'long' },
+      sara: { name: 'Sara', role: 'Security Auditor', shirt: '#C76679', hi: '#D58494', lo: '#AF5466', skin: '#7A4B2E', hair: '#191313', style: 'bun' },
+      sam: { name: 'Sam', role: 'Scrum Master', shirt: '#2C3757', hi: '#3B4870', lo: '#222B45', skin: '#D8A17C', hair: '#3A281C', style: 'short' }
+    };
+    const live = { nora: 'idle', omar: 'working', lena: 'idle', theo: 'paused', kai: 'working', ravi: 'error', mia: 'working', sara: 'waiting', sam: 'working' };
+    const SC = {
+      live, tap: Object.assign({}, live, { kai: 'waiting' }),
+      frozen: { nora: 'paused', omar: 'paused', lena: 'paused', theo: 'paused', kai: 'paused', ravi: 'paused', mia: 'paused', sara: 'paused', sam: 'paused' },
+      kickoff: { nora: 'idle', omar: 'idle', lena: 'idle', kai: 'idle', ravi: 'idle', mia: 'idle', sam: 'idle' },
+      done: { nora: 'idle', omar: 'idle', lena: 'idle', theo: 'paused', kai: 'idle', ravi: 'idle', mia: 'idle', sara: 'idle', sam: 'idle' }
+    };
+    const st = SC[scene] || live;
+    const walking = scene === 'live' || scene === 'tap';
+    const BOARD = { live: [4, 2, 2, 2, 1, 6], tap: [4, 2, 2, 2, 1, 6], frozen: [1, 1, 2, 0, 0, 13], kickoff: [0, 0, 0, 0, 0, 0], done: [0, 0, 0, 0, 0, 17] }[scene] || [4, 2, 2, 2, 1, 6];
+
+    const W = 36, H = 18, OX = 510, OY = 168, FW = 18, FD = 13, HW = 150;
+    const r1 = (n) => Math.round(n * 10) / 10;
+    const P = (x, y, z) => [OX + (x - y) * W, OY + (x + y) * H - (z || 0)];
+    const poly = (pts) => 'M' + pts.map((p) => r1(p[0]) + ' ' + r1(p[1])).join('L') + 'Z';
+    const seg = (a, b) => 'M' + r1(a[0]) + ' ' + r1(a[1]) + 'L' + r1(b[0]) + ' ' + r1(b[1]);
+    const ell = (cx, cy, rx, ry) => 'M' + r1(cx - rx) + ' ' + r1(cy) + 'a' + rx + ' ' + ry + ' 0 1 0 ' + r1(2 * rx) + ' 0a' + rx + ' ' + ry + ' 0 1 0 ' + r1(-2 * rx) + ' 0Z';
+    const rr = (x, y, w, h, r) => { r = Math.min(r, w / 2, h / 2); return 'M' + r1(x + r) + ' ' + r1(y) + 'h' + r1(w - 2 * r) + 'a' + r + ' ' + r + ' 0 0 1 ' + r + ' ' + r + 'v' + r1(h - 2 * r) + 'a' + r + ' ' + r + ' 0 0 1 ' + (-r) + ' ' + r + 'h' + r1(2 * r - w) + 'a' + r + ' ' + r + ' 0 0 1 ' + (-r) + ' ' + (-r) + 'v' + r1(2 * r - h) + 'a' + r + ' ' + r + ' 0 0 1 ' + r + ' ' + (-r) + 'Z'; };
+    const iso = (x, y, r, z) => { const c = P(x, y, z); return ell(c[0], c[1], r1(r * W * 1.414), r1(r * H * 1.414)); };
+    const S = (d, f, o, x) => Object.assign({ d, f, s: 'none', w: 0, o: o == null ? 1 : o, da: 'none', fl: 'none', c: '' }, x || {});
+    const L = (d, s, w, o, x) => Object.assign({ d, f: 'none', s, w, o: o == null ? 1 : o, da: 'none', fl: 'none', c: '' }, x || {});
+    const box = (x, y, w, d, h, z, t, l, r, o) => [
+      S(poly([P(x, y + d, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x, y + d, z + h)]), l, o),
+      S(poly([P(x + w, y, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x + w, y, z + h)]), r, o),
+      S(poly([P(x, y, z + h), P(x + w, y, z + h), P(x + w, y + d, z + h), P(x, y + d, z + h)]), t, o)
+    ];
+
+    const base = [], dec = [], wl = [], objs = [], top = [], people = [], halos = [], extraHire = [];
+    base.push(S(poly([P(0.3, 0.8, -34), P(FW + 0.5, 0.8, -34), P(FW + 0.5, FD + 0.6, -34), P(0.3, FD + 0.6, -34)]), C.shadow, 1, { fl: 'url(#oi-blur)' }));
+    base.push(S(poly([P(-0.3, FD, 0), P(FW, FD, 0), P(FW, FD, -16), P(-0.3, FD, -16)]), C.slabL));
+    base.push(S(poly([P(FW, -0.3, 0), P(FW, FD, 0), P(FW, FD, -16), P(FW, -0.3, -16)]), C.slabR));
+    base.push(S(poly([P(0, 0, 0), P(FW, 0, 0), P(FW, FD, 0), P(0, FD, 0)]), C.floor));
+    let grid = '';
+    for (let i = 1; i < FW; i++) grid += seg(P(i, 0, 0), P(i, FD, 0));
+    for (let j = 1; j < FD; j++) grid += seg(P(0, j, 0), P(FW, j, 0));
+    base.push(L(grid, C.grid, 1));
+
+    const WINS = [[3.2, 5.8], [6.6, 9.2], [10.0, 12.6], [14.4, 17.0]];
+    WINS.forEach((w) => dec.push(S(poly([P(w[0] + 0.3, 0.15, 0), P(w[1] + 0.3, 0.15, 0), P(w[1] + 1.5, 2.7, 0), P(w[0] + 1.5, 2.7, 0)]), C.sun)));
+    dec.push(S(poly([P(13, 0, 0), P(FW, 0, 0), P(FW, 3.6, 0), P(13, 3.6, 0)]), C.ceoFloor));
+    dec.push(S(iso(1.9, 10.75, 1.35, 0), C.rug2));
+
+    wl.push(S(poly([P(0, 0, 0), P(FW, 0, 0), P(FW, 0, HW), P(0, 0, HW)]), C.wallR));
+    wl.push(S(poly([P(0, 0, 0), P(0, FD, 0), P(0, FD, HW), P(0, 0, HW)]), C.wallL));
+    wl.push(S(poly([P(0, 0, 0), P(FW, 0, 0), P(FW, 0, 7), P(0, 0, 7)]), C.base));
+    wl.push(S(poly([P(0, 0, 0), P(0, FD, 0), P(0, FD, 7), P(0, 0, 7)]), C.base));
+    wl.push(S(poly([P(-0.3, -0.3, HW), P(FW, -0.3, HW), P(FW, 0, HW), P(0, 0, HW), P(0, FD, HW), P(-0.3, FD, HW)]), C.cap));
+    wl.push(S(poly([P(FW, -0.3, 0), P(FW, 0, 0), P(FW, 0, HW), P(FW, -0.3, HW)]), C.capR));
+    wl.push(S(poly([P(-0.3, FD, 0), P(0, FD, 0), P(0, FD, HW), P(-0.3, FD, HW)]), C.capL));
+    WINS.forEach((w) => {
+      const a = w[0], b = w[1];
+      wl.push(S(poly([P(a - 0.08, 0, 44), P(b + 0.08, 0, 44), P(b + 0.08, 0, 136), P(a - 0.08, 0, 136)]), C.frame));
+      wl.push(S(poly([P(a, 0, 48), P(b, 0, 48), P(b, 0, 132), P(a, 0, 132)]), 'url(#oi-sky)'));
+      [[0.05, 0.62, 98], [0.66, 1.18, 120], [1.22, 1.86, 86], [1.9, 2.55, 108]].forEach((q, i) => {
+        const xa = a + q[0], xb = Math.min(b - 0.02, a + q[1]);
+        wl.push(S(poly([P(xa, 0, 48), P(xb, 0, 48), P(xb, 0, q[2]), P(xa, 0, q[2])]), i % 2 ? C.bld2 : C.bld));
+        if (night) for (let k = 0; xa + 0.1 + k * 0.15 < xb - 0.06; k++) for (let m = 0; 56 + m * 10 < q[2] - 8; m++) if ((k * 7 + m * 3 + i) % 4 === 0) {
+          const xx = xa + 0.1 + k * 0.15, z = 56 + m * 10;
+          wl.push(S(poly([P(xx, 0, z), P(xx + 0.06, 0, z), P(xx + 0.06, 0, z + 4), P(xx, 0, z + 4)]), C.lit, 0.85));
+        }
+      });
+      wl.push(L(seg(P((a + b) / 2, 0, 48), P((a + b) / 2, 0, 132)), C.frame, 3));
+      wl.push(S(poly([P(a - 0.12, 0, 44), P(b + 0.12, 0, 44), P(b + 0.12, 0.14, 44), P(a - 0.12, 0.14, 44)]), C.cap));
+    });
+    const by0 = 2.0, by1 = 5.6, bz0 = 50, bz1 = 128;
+    wl.push(S(poly([P(0.02, by0 - 0.07, bz0 - 4), P(0.02, by1 + 0.07, bz0 - 4), P(0.02, by1 + 0.07, bz1 + 4), P(0.02, by0 - 0.07, bz1 + 4)]), C.boardF));
+    wl.push(S(poly([P(0.03, by0, bz0), P(0.03, by1, bz0), P(0.03, by1, bz1), P(0.03, by0, bz1)]), C.board));
+    const HEADS = ['#BDB8AC', '#8A867B', '#E3A008', '#5374DF', '#D63030', '#2E9B55'];
+    BOARD.forEach((n, i) => {
+      const ya = by1 - (i + 1) * 0.6 + 0.06, yb = by1 - i * 0.6 - 0.06;
+      wl.push(S(poly([P(0.04, ya, bz1 - 11), P(0.04, yb, bz1 - 11), P(0.04, yb, bz1 - 7), P(0.04, ya, bz1 - 7)]), HEADS[i]));
+      for (let j = 0; j < Math.min(n, 5); j++) {
+        const zt = bz1 - 16 - j * 13;
+        wl.push(S(poly([P(0.04, ya + 0.03, zt - 9), P(0.04, yb - 0.03, zt - 9), P(0.04, yb - 0.03, zt), P(0.04, ya + 0.03, zt)]), C.cards[i]));
+      }
+    });
+    wl.push(...box(0, by0 + 0.5, 0.14, 2.6, 2, bz0 - 7, C.cap, C.capL, C.capR));
+
+    const rack = (x, busy) => {
+      const sh = box(x, 0.25, 0.75, 0.7, 96, 0, C.rackT, C.rackL, C.rackR);
+      for (let m = 0; m < 6; m++) for (let k = 0; k < 2; k++) {
+        const z = 18 + m * 12, xx = x + 0.14 + k * 0.22, on = busy && (m + k) % 2 === 0;
+        sh.push(S(poly([P(xx, 0.955, z), P(xx + 0.1, 0.955, z), P(xx + 0.1, 0.955, z + 3), P(xx, 0.955, z + 3)]), on ? '#F2B533' : '#3FBF6E', 1, on ? { c: 'oi-blink' } : {}));
+      }
+      for (let m = 0; m < 4; m++) sh.push(L(seg(P(x + 0.755, 0.36, 70 + m * 5), P(x + 0.755, 0.86, 70 + m * 5)), C.rackLine, 1));
+      return sh;
+    };
+    const busyRack = walking;
+    objs.push({ k: 1.3, sh: rack(0.3, busyRack) }, { k: 2.2, sh: rack(1.2, false) });
+
+    const plant = (x, y, s) => {
+      const sh = box(x - 0.22, y - 0.22, 0.44, 0.44, 20, 0, C.potT, C.pot, C.potR);
+      const c = P(x, y, 20);
+      [[0, -26, 12, 17, C.leaf2], [-11, -16, 10, 12, C.leaf], [11, -17, 10, 12, C.leaf2], [-5, -37, 9, 13, C.leaf], [7, -34, 9, 12, C.leaf], [0, -8, 11, 8, C.leaf2]]
+        .forEach((l) => sh.push(S(ell(c[0] + l[0] * s, c[1] + l[1] * s, r1(l[2] * s), r1(l[3] * s)), l[4])));
+      return sh;
+    };
+    objs.push({ k: 3.3, sh: plant(2.75, 0.55, 1) },{ k: 17.95, sh: plant(17.45, 0.5, 0.95) }, { k: 29.9, sh: plant(17.45, 12.45, 1.1) });
+
+    const desk = (x, y, o) => {
+      const sh = [], a = o.dim ? 0.72 : 1;
+      sh.push(...box(x, y, 0.08, 1, 30, 0, C.deskL, C.deskL, C.deskR, a));
+      sh.push(...box(x + 1.92, y, 0.08, 1, 30, 0, C.deskL, C.deskL, C.deskR, a));
+      sh.push(...box(x, y, 2, 1, 4, 30, C.deskTop, C.deskL, C.deskR, a));
+      if (o.glow) { const g = P(x + 1, y + 0.62, 34); sh.push(S(ell(g[0], g[1], 50, 20), o.screen, C.glow, { fl: 'url(#oi-soft)' })); }
+      sh.push(...box(x + 0.94, y + 0.24, 0.12, 0.08, 7, 34, C.monS, C.monS, C.mon, a));
+      sh.push(...box(x + 0.5, y + 0.2, 1, 0.07, 34, 41, C.monS, C.mon, C.monS, a));
+      const sy = y + 0.274;
+      sh.push(S(poly([P(x + 0.55, sy, 44), P(x + 1.45, sy, 44), P(x + 1.45, sy, 72), P(x + 0.55, sy, 72)]), o.screen, a));
+      if (o.lines) [0.62, 0.42, 0.7, 0.5].forEach((len, i) => {
+        const z = 65 - i * 6;
+        sh.push(S(poly([P(x + 0.62, sy, z), P(x + 0.62 + len, sy, z), P(x + 0.62 + len, sy, z + 2.2), P(x + 0.62, sy, z + 2.2)]), 'rgba(0,0,0,0.3)'));
+      });
+      sh.push(...box(x + 0.6, y + 0.52, 0.8, 0.2, 1.6, 34, C.keyT, C.keyS, C.keyS, a));
+      for (let n = 0; n < (o.papers || 0); n++) sh.push(...box(x + 1.56, y + 0.46, 0.3, 0.26, 2.6, 34 + n * 2.8, C.paper, C.paperS, C.paperS));
+      if (o.mug) { const m = P(x + 0.28, y + 0.62, 34); sh.push(S(rr(m[0] - 4, m[1] - 9, 8, 9, 2), C.mug), S(ell(m[0], m[1] - 9, 4, 1.8), '#6B4A32')); }
+      if (o.beacon) {
+        const b = P(x + 1, y + 0.235, 75);
+        sh.push(S(ell(b[0], b[1] - 3, 22, 14), '#F25555', 0.5, { fl: 'url(#oi-soft)', c: 'oi-blink' }));
+        sh.push(S(ell(b[0], b[1] - 3, 5.5, 4.5), '#F25555', 1, { c: 'oi-blink' }), S(ell(b[0] - 1.5, b[1] - 5, 1.6, 1.1), '#FFFFFF', 0.85));
+      }
+      return sh;
+    };
+    const ghost = (x, y) => {
+      const t = poly([P(x, y, 34), P(x + 2, y, 34), P(x + 2, y + 1, 34), P(x, y + 1, 34)]);
+      return [
+        L(poly([P(x, y, 0), P(x + 2, y, 0), P(x + 2, y + 1, 0), P(x, y + 1, 0)]), C.dash, 1, 0.7, { da: '3 5' }),
+        L(seg(P(x, y + 1, 0), P(x, y + 1, 34)) + seg(P(x + 2, y + 1, 0), P(x + 2, y + 1, 34)) + seg(P(x + 2, y, 0), P(x + 2, y, 34)), C.dash, 1.5, 1, { da: '5 5' }),
+        S(t, C.ghost), L(t, C.dash, 1.5, 1, { da: '5 5' })
+      ];
+    };
+    const seated = (sx, sy, p) => {
+      const sh = [], A = P(sx, sy, 0), Cn = P(sx, sy - 0.08, 0), cx = Cn[0], cy = Cn[1];
+      sh.push(S(iso(sx, sy, 0.3, 0), C.shade));
+      sh.push(S(rr(A[0] - 1.5, A[1] - 19, 3, 19, 1), C.chair));
+      sh.push(...box(sx - 0.28, sy - 0.28, 0.56, 0.56, 5, 18, C.chairT, C.chair, C.chairR));
+      if (p) {
+        sh.push(S(rr(cx - 12, cy - 58, 24, 36, 11), p.shirt), S(ell(cx, cy - 53, 13, 6), p.hi), S(rr(cx - 3.5, cy - 66, 7, 9, 3), p.skin));
+        if (p.style === 'long') sh.push(S(rr(cx - 9.5, cy - 76, 19, 25, 8), p.hair));
+        sh.push(S(ell(cx - 9, cy - 70, 2.2, 3), p.skin), S(ell(cx + 9, cy - 70, 2.2, 3), p.skin), S(ell(cx, cy - 73, 9, 10), p.hair));
+        if (p.style === 'bun') sh.push(S(ell(cx, cy - 84, 4.6, 4), p.hair));
+      }
+      sh.push(...box(sx - 0.27, sy + 0.2, 0.54, 0.07, 26, 24, C.chairT, C.chairB, C.chairR));
+      return { sh, head: [cx, cy - 86] };
+    };
+    const standing = (px, py, p, walk, carry) => {
+      const sh = [], A = P(px, py, 0), ax = A[0], ay = A[1], d = walk ? 3 : 0;
+      sh.push(S(iso(px, py, 0.28, 0), C.shade));
+      sh.push(S(rr(ax - 6.5, ay - 36, 5.5, 34 - d, 2.5), C.pants), S(rr(ax + 1, ay - 36 + d, 5.5, 34 - d, 2.5), C.pants));
+      sh.push(S(ell(ax - 4, ay - 2 - d, 4.2, 2.2), C.shoe), S(ell(ax + 4, ay - 2, 4.2, 2.2), C.shoe));
+      sh.push(S(rr(ax - 11, ay - 71, 22, 38, 9), p.shirt), S(rr(ax - 15.5, ay - 67, 5.5, 28, 2.75), p.lo), S(rr(ax + 10, ay - 67, 5.5, 28, 2.75), p.lo));
+      sh.push(S(ell(ax - 12.75, ay - 38, 3, 3), p.skin), S(ell(ax + 12.75, ay - 38, 3, 3), p.skin), S(rr(ax - 3.5, ay - 77, 7, 8, 3), p.skin));
+      if (p.style === 'long') sh.push(S(rr(ax - 10.5, ay - 92, 21, 26, 9), p.hair));
+      sh.push(S(ell(ax, ay - 85, 9, 10), p.skin), S(ell(ax, ay - 90.5, 9.6, 6.2), p.hair));
+      if (p.style === 'bun') sh.push(S(ell(ax, ay - 97, 4.5, 4), p.hair));
+      sh.push(S(ell(ax - 3.2, ay - 84, 1.1, 1.4), '#17181C'), S(ell(ax + 3.2, ay - 84, 1.1, 1.4), '#17181C'));
+      if (carry) sh.push(S(rr(ax + 8, ay - 62, 13, 16, 2), carry), L('M' + r1(ax + 10.5) + ' ' + r1(ay - 57) + 'h8M' + r1(ax + 10.5) + ' ' + r1(ay - 53) + 'h6', '#FFFFFF', 1.2, 0.9));
+      return { sh, head: [ax, ay - 100] };
+    };
+
+    objs.push({ k: 13.0, sh: [S(poly([P(13, 0, 0), P(13, 3.6, 0), P(13, 3.6, 118), P(13, 0, 118)]), C.glassF), L(poly([P(13, 0, 0), P(13, 3.6, 0), P(13, 3.6, 118), P(13, 0, 118)]), C.glassS, 1.4)] });
+    objs.push({ k: 17.5, sh: desk(15.1, 0.9, { screen: '#5F7CF0', glow: true, lines: true }) });
+    objs.push({ k: 18.55, sh: seated(16.1, 2.45, null).sh });
+    const gp = (xa, xb) => {
+      const q = poly([P(xa, 3.6, 0), P(xb, 3.6, 0), P(xb, 3.6, 118), P(xa, 3.6, 118)]);
+      return [S(q, C.glassF), L(q, C.glassS, 1.4), L(seg(P(xa, 3.6, 62), P(xb, 3.6, 62)), C.glassS, 1, 0.5)];
+    };
+    objs.push({ k: 19.1, sh: gp(13, 13.9).concat(gp(14.9, FW)) });
+
+    const shelf = (y0) => {
+      const sh = box(0.05, y0, 0.55, 1.9, 112, 0, C.woodT, C.woodL, C.woodIn);
+      [10, 46, 82].forEach((zb, row) => {
+        sh.push(S(poly([P(0.6, y0, zb - 3), P(0.6, y0 + 1.9, zb - 3), P(0.6, y0 + 1.9, zb), P(0.6, y0, zb)]), C.woodR));
+        for (let i = 0; i < 12; i++) {
+          const yy = y0 + 0.08 + i * 0.145, hh = 20 + ((i * 7 + row * 3) % 4) * 2;
+          sh.push(S(poly([P(0.601, yy, zb), P(0.601, yy + 0.11, zb), P(0.601, yy + 0.11, zb + hh), P(0.601, yy, zb + hh)]), C.books[(i + row * 2) % 5]));
+        }
+      });
+      return sh;
+    };
+    objs.push({ k: 9.3, sh: shelf(8.1) }, { k: 11.4, sh: shelf(10.25) });
+    const tc = P(1.9, 10.75, 0);
+    objs.push({ k: 12.6, sh: [S(iso(1.9, 10.75, 0.32, 0), C.shade), S(rr(tc[0] - 2.5, tc[1] - 26, 5, 26, 1.5), C.woodR), S(iso(1.9, 10.75, 0.62, 24), C.woodR), S(iso(1.9, 10.75, 0.62, 27), C.woodT)] });
+    objs.push({ k: 13.9, sh: box(1.5, 11.5, 0.8, 0.62, 13, 0, C.sofaT, C.sofa, C.sofaR).concat(box(1.5, 12.0, 0.8, 0.14, 32, 0, C.sofaT, C.sofa, C.sofaR)) });
+    const lc = P(0.7, 12.5, 0);
+    const lamp = [S(iso(0.7, 12.5, 0.18, 0), C.shade), S(rr(lc[0] - 1.2, lc[1] - 92, 2.4, 92, 1), C.lampPole),
+      S('M' + r1(lc[0] - 12) + ' ' + r1(lc[1] - 88) + 'L' + r1(lc[0] + 12) + ' ' + r1(lc[1] - 88) + 'L' + r1(lc[0] + 8) + ' ' + r1(lc[1] - 104) + 'L' + r1(lc[0] - 8) + ' ' + r1(lc[1] - 104) + 'Z', C.lampShade)];
+    if (night) lamp.push(S(ell(lc[0], lc[1] - 70, 34, 26), '#F2C45A', 0.22, { fl: 'url(#oi-soft)' }));
+    objs.push({ k: 13.2, sh: lamp });
+
+    const DESKS = [['nora', 3, 5.0], ['omar', 6, 5.0], ['lena', 9, 5.0], ['theo', 12, 5.0], ['kai', 3, 8.6], ['ravi', 6, 8.6], ['mia', 9, 8.6], ['sara', 12, 8.6]];
+    const queue = walking ? { ravi: 3, kai: 1, omar: 1 } : {};
+    const chip = (pt, label, href, aria, dashed) => ({ left: (pt[0] / 12).toFixed(2) + '%', top: (pt[1] / 7.6).toFixed(2) + '%', label, href, aria, bg: C.chipBg, bd: dashed ? C.dash : C.chipBd, bs: dashed ? 'dashed' : 'solid', fg: C.chipFg });
+    DESKS.forEach((dk) => {
+      const id = dk[0], x = dk[1], y = dk[2], s = st[id];
+      if (!s) { objs.push({ k: x + y + 1.5, sh: ghost(x, y) }); extraHire.push(chip(P(x + 1, y + 0.5, 40), '+ Hire', 'Hire-Identity.dc.html', 'Open desk. Hire an agent', true)); return; }
+      const t = ST[s], on = s !== 'paused';
+      objs.push({ k: x + y + 1.5, sh: desk(x, y, { screen: t.scr, glow: on, lines: on, dim: !on, papers: queue[id] || 0, mug: s === 'idle', beacon: s === 'error' }) });
+      const away = id === 'mia' && walking;
+      const seat = seated(x + 1, y + 1.55, away ? null : PPL[id]);
+      objs.push({ k: x + y + 2.55, sh: seat.sh });
+      if (!away) { people.push({ id, head: seat.head, s }); halos.push({ id, x: x + 1, y: y + 1.55, s, r: 0.62 }); }
+    });
+    if (walking) {
+      const m = standing(9.2, 11.05, PPL.mia, true, '#E5484D');
+      objs.push({ k: 20.25, sh: m.sh });
+      people.push({ id: 'mia', head: m.head, s: st.mia });
+      halos.push({ id: 'mia', x: 9.2, y: 11.05, s: st.mia, r: 0.42 });
+      dec.push(L(seg(P(10, 10.95, 0), P(7.75, 10.95, 0)), C.path, 3, 0.9, { da: '0.1 9' }));
+      const c1 = P(8.02, 10.76, 0), c2 = P(7.72, 10.95, 0), c3 = P(8.02, 11.14, 0);
+      dec.push(L('M' + r1(c1[0]) + ' ' + r1(c1[1]) + 'L' + r1(c2[0]) + ' ' + r1(c2[1]) + 'L' + r1(c3[0]) + ' ' + r1(c3[1]), C.path, 2.2, 0.9));
+    }
+    const sam = standing(1.35, 3.85, PPL.sam, false, null);
+    objs.push({ k: 5.2, sh: sam.sh });
+    people.push({ id: 'sam', head: sam.head, s: st.sam });
+    halos.push({ id: 'sam', x: 1.35, y: 3.85, s: st.sam, r: 0.42 });
+    objs.push({ k: 21.7, sh: ghost(15.2, 5.0) }, { k: 25.3, sh: ghost(15.2, 8.6) });
+
+    halos.forEach((h) => {
+      const t = ST[h.s];
+      dec.push(S(iso(h.x, h.y, h.r, 0), t.ring, C.halo), L(iso(h.x, h.y, h.r, 0), t.ring, 1.25, 0.55));
+      if (h.id === selected) dec.push(L(iso(h.x, h.y, h.r + 0.2, 0), C.sel, 2.5, 1, { da: '7 5' }));
+    });
+
+    let consult = false, bubbleLeft = '0%', bubbleTop = '0%';
+    if (scene === 'live') {
+      const a = (people.find((p) => p.id === 'kai') || {}).head, b = (people.find((p) => p.id === 'omar') || {}).head;
+      if (a && b) {
+        const mx = (a[0] + b[0]) / 2, my = Math.min(a[1], b[1]) - 30;
+        top.push(L('M' + r1(a[0]) + ' ' + r1(a[1] + 4) + 'Q' + r1(mx) + ' ' + r1(my) + ' ' + r1(b[0]) + ' ' + r1(b[1] + 4), C.path, 2, 0.85, { da: '2 6' }));
+        consult = true; bubbleLeft = (mx / 12).toFixed(2) + '%'; bubbleTop = ((my + 16) / 7.6).toFixed(2) + '%';
+      }
+    }
+
+    objs.sort((p, q) => p.k - q.k);
+    const shapes = base.concat(dec, wl);
+    objs.forEach((o) => { for (let i = 0; i < o.sh.length; i++) shapes.push(o.sh[i]); });
+    for (let i = 0; i < top.length; i++) shapes.push(top[i]);
+
+    const tags = people.map((pp) => {
+      const p = PPL[pp.id], t = ST[pp.s], on = pp.id === selected;
+      const label = on ? p.name + ' · ' + p.role : (pp.id === 'mia' && walking ? 'Mia → Ravi' : p.name);
+      return {
+        left: (pp.head[0] / 12).toFixed(2) + '%', top: ((pp.head[1] - 2) / 7.6).toFixed(2) + '%', label, ring: t.ring, glyph: t.glyph, gc: t.gc,
+        bg: on ? C.selBg : C.tagBg, bd: on ? C.sel : C.tagBd, bw: on ? '2px' : '1px', fg: C.tagFg, sh: C.tagSh, pressed: on ? 'true' : 'false',
+        aria: p.name + ', ' + p.role + ', ' + t.label + (onPick ? '. Show in the inspector' : ''),
+        pick: () => { if (onPick) onPick(pp.id); }
+      };
+    });
+    const spots = [
+      chip(P(15.6, 1.8, 132), 'Your desk', 'Kickoff.dc.html', 'Your office. Start or switch a project'),
+      chip(P(0, 3.8, 142), 'Sprint board', 'Kanban.dc.html', 'Sprint board on the wall. Open the full board'),
+      chip(P(0.4, 10.2, 128), 'Library', 'Library.dc.html', 'Shared library. Open pinned docs'),
+      chip(P(1.5, 0.6, 120), busyRack ? 'Sandbox · 1 of 2 busy' : 'Sandbox · idle', 'Settings.dc.html', 'Build and test sandbox. Open settings'),
+      chip(P(16.2, 7.3, 40), '+ Hire', 'Hire-Identity.dc.html', 'Two open desks in the east wing. Hire an agent', true)
+    ].concat(extraHire);
+    const ARIA = {
+      live: 'Isometric office floor. Kai and Omar are working, Ravi is stuck and needs you, Sara is waiting, Nora and Lena are idle, Theo is benched, Mia is walking a bug report to Ravi and Sam is at the sprint board.',
+      tap: 'Isometric office floor. Kai is paused for your directive; the rest of the team keeps working.',
+      frozen: 'Isometric office floor. Every agent is paused at the budget cap.',
+      kickoff: 'Isometric office floor before kickoff. Seven agents are idle at their desks and four desks are open.',
+      done: 'Isometric office floor after delivery. Every card on the sprint board is done.'
+    };
+    return {
+      shapes, tags, spots, consult, bubbleLeft, bubbleTop, ink: C.ink,
+      bubbleBg: night ? '#1C2233' : '#FFFFFF', bubbleFg: C.path, bubbleBd: C.path,
+      skyTop: C.sky1, skyBottom: C.sky2, aria: ARIA[scene] || ARIA.live
+    };
+  }
+}
+</script>
+</body>
+</html>

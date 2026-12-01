@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Office floor kit</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 1200px; box-sizing: border-box; padding: 64px 72px; background: #F4F3EF; color: #17181C; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; line-height: 20px; display: flex; flex-direction: column; gap: 28px">
+
+<header style="display: flex; flex-direction: column; gap: 10px; max-width: 900px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #63656E">Office Core DS · 08 Floor</span>
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 48px; line-height: 54px; font-weight: 600; letter-spacing: -0.02em">Office floor kit</h1>
+<p style="margin: 0; font-size: 16px; line-height: 25px; color: #4A4C55; text-wrap: pretty">The pieces the top-down floor is drawn from. Everything sits on a 32 px tile grid, so desks can spawn, paths can be routed around furniture and the whole office can grow wing by wing.</p>
+</header>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{surfaces}}" as="s" hint-placeholder-count="4">
+<section style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="position: relative; height: 128px; border-radius: 10px; overflow: hidden; background-color: #F1EEE7; background-image: linear-gradient(to right, rgba(23,24,28,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(23,24,28,0.045) 1px, transparent 1px); background-size: 32px 32px">
+<sc-if value="{{s.isWall}}" hint-placeholder-val="{{false}}"><span style="position: absolute; left: 0; right: 0; top: 0; height: 8px; background: #2B2D33"></span><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: #2B2D33"></span><span style="position: absolute; left: 64px; top: 0; width: 120px; height: 8px; background: #DCE8F7; border-bottom: 1.5px solid #8FAEDC; box-sizing: border-box"></span><span style="position: absolute; left: 8px; right: 60px; top: 80px; height: 6px; background: #2B2D33"></span><span style="position: absolute; right: 12px; top: 38px; width: 46px; height: 46px; box-sizing: border-box; border-top: 1.5px dashed #A8A397; border-left: 1.5px dashed #A8A397; border-radius: 46px 0 0 0"></span><span style="position: absolute; right: 12px; top: 38px; width: 3px; height: 46px; border-radius: 2px; background: #2B2D33"></span></sc-if>
+<sc-if value="{{s.isZones}}" hint-placeholder-val="{{false}}"><span style="position: absolute; left: 8px; top: 8px; width: 46%; height: 52px; border-radius: 6px; background: rgba(120,96,60,0.07)"></span><span style="position: absolute; right: 8px; top: 8px; width: 46%; height: 52px; border-radius: 6px; background: rgba(140,100,50,0.08)"></span><span style="position: absolute; left: 8px; right: 8px; top: 66px; height: 22px; background: rgba(23,24,28,0.025)"></span><span style="position: absolute; left: 22%; right: 22%; bottom: 8px; height: 24px; border-radius: 6px; background: rgba(60,90,170,0.07); border: 1px solid rgba(60,90,170,0.20)"></span></sc-if>
+<sc-if value="{{s.isWing}}" hint-placeholder-val="{{false}}"><span style="position: absolute; left: 14px; top: 14px; right: 14px; bottom: 14px; border-radius: 12px; border: 1.5px dashed #BDB8AC; background: rgba(255,255,255,0.35); display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; font-weight: 500; color: #4A4C55"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #4A4C55; stroke-width: 2; stroke-linecap: round"><path d="M12 5v14M5 12h14"></path></svg>Open desk</span></sc-if>
+<sc-if value="{{s.isPath}}" hint-placeholder-val="{{false}}"><svg width="100%" height="128" viewBox="0 0 260 128" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="position: absolute; inset: 0"><path d="M24 100H96V36H210V64" fill="none" stroke="#2F55D4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 7"></path><path d="M204 60 210 69 216 60" fill="none" stroke="#2F55D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><rect x="120" y="64" width="64" height="32" rx="4" fill="#FFFFFF" stroke="#D2CDC1"></rect><circle cx="96" cy="36" r="12" fill="#F6E4CF" stroke="#FFFFFF" stroke-width="2"></circle><rect x="104" y="20" width="12" height="15" rx="1.5" fill="#FFFFFF" stroke="#4A4C55" stroke-width="1.2"></rect></svg></sc-if>
+</div>
+<div><h2 style="margin: 0; font-size: 14px; font-weight: 600">{{s.title}}</h2><p style="margin: 2px 0 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">{{s.desc}}</p></div>
+</section>
+</sc-for>
+</div>
+
+<section aria-labelledby="furn-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<h2 id="furn-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">Furniture</h2>
+<div style="display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 16px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Desk · 4 × 2 tiles</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 12px; border-radius: 10px; background: #F1EEE7">
+<sc-for list="{{desks}}" as="d" hint-placeholder-count="6">
+<span style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+<span style="position: relative; display: block; width: 100%; height: 44px; box-sizing: border-box; border-radius: 6px; background: {{d.bg}}; border: {{d.border}}; opacity: {{d.op}}"><span style="position: absolute; left: 30%; right: 30%; top: 6px; height: 4px; border-radius: 2px; background: {{d.screen}}; box-shadow: {{d.glow}}"></span><sc-if value="{{d.papers}}" hint-placeholder-val="{{false}}"><span style="position: absolute; right: 6px; bottom: 6px; width: 14px; height: 11px; border-radius: 2px; background: #FFFFFF; border: 1px solid #BDB8AC; box-shadow: 2px -2px 0 -1px #FFFFFF, 2px -2px 0 0 #BDB8AC"></span></sc-if></span>
+<span style="font-size: 11.5px; color: #4A4C55">{{d.label}}</span>
+</span>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Your desk</span>
+<div style="position: relative; height: 128px; border-radius: 10px; background: #F1EEE7">
+<svg width="100%" height="128" viewBox="0 0 220 128" aria-hidden="true"><path d="M40 28H170A6 6 0 0 1 176 34V102A6 6 0 0 1 170 108H150A6 6 0 0 1 144 102V68H40A6 6 0 0 1 34 62V34A6 6 0 0 1 40 28Z" fill="#FFFFFF" stroke="#D2CDC1"></path><circle cx="196" cy="24" r="13" fill="#A9C7B0"></circle><circle cx="190" cy="20" r="6" fill="#8DB497"></circle><circle cx="202" cy="28" r="5" fill="#8DB497"></circle><rect x="70" y="36" width="44" height="4" rx="2" fill="#2F55D4"></rect></svg>
+</div>
+<span style="font-size: 12.5px; line-height: 18px; color: #4A4C55">The CEO office. Click it to write a brief, set the cap and review deliveries.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Bookshelf</span>
+<div style="position: relative; height: 128px; border-radius: 10px; background: #F1EEE7">
+<svg width="100%" height="128" viewBox="0 0 220 128" aria-hidden="true"><defs><pattern id="kit-books" width="30" height="22" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="7" height="16" rx="1" fill="#C9B79A"></rect><rect x="11" y="5" width="6" height="14" rx="1" fill="#A9B8C9"></rect><rect x="19" y="2" width="8" height="17" rx="1" fill="#B9A3B0"></rect></pattern></defs><rect x="20" y="20" width="180" height="24" rx="3" fill="#FFFFFF" stroke="#D2CDC1"></rect><rect x="22" y="21" width="176" height="22" fill="url(#kit-books)"></rect><rect x="56" y="70" width="108" height="40" rx="8" fill="#FFFFFF" stroke="#D2CDC1"></rect><circle cx="44" cy="90" r="9" fill="#E2DDD2" stroke="#D2CCBF"></circle><circle cx="176" cy="90" r="9" fill="#E2DDD2" stroke="#D2CCBF"></circle></svg>
+</div>
+<span style="font-size: 12.5px; line-height: 18px; color: #4A4C55">The shared library. Agents walk here to read pinned docs before they start.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Board wall</span>
+<div style="height: 128px; box-sizing: border-box; padding: 14px; border-radius: 10px; background: #F1EEE7; display: flex; align-items: center">
+<span style="flex: 1 1 auto; height: 70px; box-sizing: border-box; padding: 8px; border-radius: 8px; background: rgba(60,90,170,0.07); border: 1px solid rgba(60,90,170,0.20); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px">
+<sc-for list="{{wallCols}}" as="c" hint-placeholder-count="6"><span style="display: flex; flex-direction: column; gap: 3px"><span style="display: block; height: 4px; border-radius: 2px; background: {{c.head}}"></span><sc-for list="{{c.bars}}" as="b" hint-placeholder-count="2"><span style="display: block; height: 8px; border-radius: 2px; background: {{c.bg}}; border: 1px solid {{c.bd}}"></span></sc-for></span></sc-for>
+</span>
+</div>
+<span style="font-size: 12.5px; line-height: 18px; color: #4A4C55">Sam stands here. The mini board mirrors real column counts.</span>
+</div>
+</div>
+</section>
+
+<div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px">
+<section aria-labelledby="ppl-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<h2 id="ppl-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">People and signals</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 16px; border-radius: 12px; background: #F1EEE7">
+<sc-for list="{{people}}" as="p" hint-placeholder-count="4">
+<span style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+<span style="display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 9px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E2DED5; box-shadow: 0 1px 2px rgba(23,24,28,0.06); font-size: 11.5px; white-space: nowrap"><strong style="font-weight: 600">{{p.name}}</strong><span style="color: #63656E">{{p.role}}</span></span>
+<span style="position: relative; display: block; width: 46px; height: 46px; box-sizing: border-box; border-radius: 999px; border: 3px solid {{p.ring}}; padding: 2px; background: #FFFFFF; box-shadow: {{p.halo}}"><span style="display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 999px; background: {{p.tint}}; font-size: 15px; font-weight: 600">{{p.initial}}</span><svg width="18" height="18" viewBox="0 0 12 12" aria-hidden="true" style="position: absolute; right: -5px; bottom: -4px"><circle cx="6" cy="6" r="5.4" fill="{{p.ring}}" stroke="#FFFFFF" stroke-width="1.2"></circle><path d="{{p.glyph}}" fill="none" stroke="{{p.gc}}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+<span style="font-size: 11.5px; color: #4A4C55; text-align: center">{{p.note}}</span>
+</span>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="position: relative; display: block; height: 52px; border-radius: 10px; background: #F1EEE7"><span style="position: absolute; left: 16px; top: 14px; width: 24px; height: 24px; border-radius: 999px; background: #D8EEF1; box-shadow: 0 0 0 2px #FFFFFF"></span><span style="position: absolute; left: 44px; right: 44px; top: 25px; border-top: 2px dotted #2F55D4"></span><span style="position: absolute; right: 16px; top: 14px; width: 24px; height: 24px; border-radius: 999px; background: #E6E0FA; box-shadow: 0 0 0 2px #FFFFFF"></span><span style="position: absolute; left: 50%; top: 4px; transform: translateX(-50%); padding: 0 6px; height: 18px; border-radius: 9px; background: #FFFFFF; border: 1px solid #C5D0F6; font-size: 11px; font-weight: 700; line-height: 16px; color: #2846C2">?</span></span><span style="font-size: 12px; line-height: 17px; color: #4A4C55"><strong style="font-weight: 600; color: #17181C">Consult link.</strong> Dotted blue line with a bubble while one agent asks another.</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="position: relative; display: block; height: 52px; border-radius: 10px; background: #F1EEE7"><span style="position: absolute; left: 50%; top: 50%; width: 30px; height: 20px; transform: translate(-50%, -50%); border-radius: 4px; background: #FFFFFF; border: 1px solid #D2CDC1"></span><span style="position: absolute; left: calc(50% - 26px); top: 12px; width: 6px; height: 6px; border-radius: 999px; background: #A9BCF4"></span><span style="position: absolute; left: calc(50% + 22px); top: 10px; width: 5px; height: 5px; border-radius: 999px; background: #7D97EA"></span><span style="position: absolute; left: calc(50% + 26px); top: 34px; width: 6px; height: 6px; border-radius: 999px; background: #A9BCF4"></span><span style="position: absolute; left: calc(50% - 30px); top: 32px; width: 4px; height: 4px; border-radius: 999px; background: #7D97EA"></span></span><span style="font-size: 12px; line-height: 17px; color: #4A4C55"><strong style="font-weight: 600; color: #17181C">Handoff burst.</strong> Four blue specks for 400 ms when a packet lands.</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="position: relative; display: block; height: 52px; border-radius: 10px; background: #F1EEE7"><span style="position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; transform: translate(-50%, -50%); border-radius: 999px; background: #D63030; box-shadow: 0 0 0 5px rgba(214,48,48,0.18), 0 0 0 10px rgba(214,48,48,0.08)"></span></span><span style="font-size: 12px; line-height: 17px; color: #4A4C55"><strong style="font-weight: 600; color: #17181C">Beacon.</strong> Over a desk that needs you; also shown in the side panel.</span></div>
+</div>
+</section>
+
+<section aria-labelledby="frules-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<h2 id="frules-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">Growth and rules</h2>
+<div role="img" aria-label="The base room holds 6 desks; a second wing opens at 7 employees and a third at 13" style="display: flex; gap: 8px; height: 88px">
+<span style="flex: 2 1 0; border-radius: 8px; background: #F1EEE7; border: 2px solid #2B2D33; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">Base · 6 desks</span>
+<span style="flex: 1 1 0; border-radius: 8px; border: 1.5px dashed #8A867B; background: rgba(255,255,255,0.4); display: flex; align-items: center; justify-content: center; font-size: 12px; color: #4A4C55; text-align: center">Wing 2<br>at 7</span>
+<span style="flex: 1 1 0; border-radius: 8px; border: 1.5px dashed #BDB8AC; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #4A4C55; text-align: center">Wing 3<br>at 13</span>
+</div>
+<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; line-height: 18px">
+<li>Tiles are 32 px. Desks snap to 4 × 2 tiles with a one-tile aisle in front.</li>
+<li>A new wing opens past 6, 12 and 18 employees. Open desks show as dashed outlines you can click to hire.</li>
+<li>Paths are routed around furniture and never cross a desk; two walkers never share a tile.</li>
+<li>Draw order: floor, zones, furniture, paths, avatars, name tags, beacons.</li>
+<li>Below 75% zoom, name tags give way to tokens; below 50%, tokens become state dots.</li>
+</ul>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const surfaces = [
+      { title: 'Floor and walls', desc: '32 px tiles at 4.5% ink. Outer walls 8 px, inner 6 px, windows in pale blue, doors with a dashed swing.', isWall: true },
+      { title: 'Zones', desc: 'Washes, not walls: your office, the library, the corridor and Sam’s board area.', isZones: true },
+      { title: 'Open desk', desc: 'Dashed outline on a light wash. The click target is the whole desk.', isWing: true },
+      { title: 'Handoff path', desc: 'Dotted 2.5 px blue route with an arrival chevron; the walker carries the packet.', isPath: true }
+    ].map((s) => Object.assign({ isWall: false, isZones: false, isWing: false, isPath: false }, s));
+    const desks = [
+      { label: 'Idle', screen: '#3FBF6E', glow: '0 0 8px 1px rgba(46,155,85,0.45)', bg: '#FFFFFF', border: '1px solid #D2CDC1', op: '1', papers: false },
+      { label: 'Working', screen: '#F2B533', glow: '0 0 10px 2px rgba(227,160,8,0.55)', bg: '#FFFFFF', border: '1px solid #D2CDC1', op: '1', papers: true },
+      { label: 'Waiting', screen: '#FF8A47', glow: '0 0 8px 1px rgba(238,106,31,0.5)', bg: '#FFFFFF', border: '1px solid #D2CDC1', op: '1', papers: false },
+      { label: 'Error', screen: '#F25555', glow: '0 0 10px 2px rgba(214,48,48,0.55)', bg: '#FFFFFF', border: '1px solid #D2CDC1', op: '1', papers: true },
+      { label: 'Paused', screen: '#44474E', glow: 'none', bg: '#FFFFFF', border: '1px solid #D2CDC1', op: '0.72', papers: false },
+      { label: 'Open', screen: 'transparent', glow: 'none', bg: 'rgba(255,255,255,0.5)', border: '1.5px dashed #A8A397', op: '1', papers: false }
+    ];
+    const tone = [['#BDB8AC', '#F4F3EF', '#DAD6CC'], ['#BDB8AC', '#F4F3EF', '#DAD6CC'], ['#E3A008', '#FFF4D6', '#E9C46A'], ['#5374DF', '#E9EEFD', '#9AB0F0'], ['#D63030', '#FDE4E4', '#E8A0A0'], ['#2E9B55', '#E4F4EA', '#9ED3B1']];
+    const counts = [3, 2, 2, 2, 1, 3];
+    const wallCols = counts.map((n, i) => ({ head: tone[i][0], bg: tone[i][1], bd: tone[i][2], bars: Array.from({ length: n }, (_, j) => j) }));
+    const people = [
+      { name: 'Lena', role: 'UI/UX', initial: 'L', tint: '#FADFEA', ring: '#2E9B55', halo: 'none', glyph: 'M3.2 6.3 5.2 8.3 8.8 4.4', gc: '#FFFFFF', note: 'At the desk' },
+      { name: 'Kai', role: 'Frontend', initial: 'K', tint: '#D8EEF1', ring: '#E3A008', halo: '0 0 0 5px rgba(227,160,8,0.20)', glyph: 'M3.4 6h.01M6 6h.01M8.6 6h.01', gc: '#3D2A00', note: 'Halo while streaming' },
+      { name: 'Sara', role: 'Security', initial: 'S', tint: '#F6DADF', ring: '#EE6A1F', halo: '0 0 0 5px rgba(238,106,31,0.16)', glyph: 'M6 3.4V6.2L7.9 7.4', gc: '#FFFFFF', note: 'Waiting on Ravi' },
+      { name: 'Ravi', role: 'Backend', initial: 'R', tint: '#E3EAD6', ring: '#D63030', halo: '0 0 0 5px rgba(214,48,48,0.18)', glyph: 'M6 3.3V6.6M6 8.7h.01', gc: '#FFFFFF', note: 'Needs you' }
+    ];
+    return { surfaces, desks, wallCols, people };
+  }
+}
+</script>
+</body>
+</html>

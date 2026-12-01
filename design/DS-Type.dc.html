@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Typography</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 1600px; box-sizing: border-box; padding: 64px 72px; background: #F4F3EF; color: #17181C; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; line-height: 20px; display: flex; flex-direction: column; gap: 36px">
+
+<header style="display: flex; flex-direction: column; gap: 10px; max-width: 880px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #63656E">Office Core DS · 02 Foundations</span>
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 48px; line-height: 54px; font-weight: 600; letter-spacing: -0.02em">Typography</h1>
+<p style="margin: 0; font-size: 16px; line-height: 25px; color: #4A4C55; text-wrap: pretty">Three faces with separate jobs. Space Grotesk gives titles a technical edge, Inter carries the interface, and JetBrains Mono makes every figure, ID and path line up.</p>
+</header>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<article style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 72px; line-height: 76px; font-weight: 600; letter-spacing: -0.03em">Aa</span>
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Space Grotesk</h2>
+<p style="margin: 0; font-size: 13px; line-height: 19px; color: #4A4C55">Page, dialog, card and section titles. 500, 600 and 700. Never for body copy or numbers in tables.</p>
+<span style="font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 18px; line-height: 26px">How work moves between desks</span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">'Space Grotesk', Inter, system-ui, sans-serif</span>
+</article>
+<article style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 72px; line-height: 76px; font-weight: 500; letter-spacing: -0.03em">Aa</span>
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Inter</h2>
+<p style="margin: 0; font-size: 13px; line-height: 19px; color: #4A4C55">Everything you read and click: labels, rows, buttons, briefings. 400, 500, 600 and 700.</p>
+<span style="font-size: 16px; line-height: 26px">Kai paused at a safe step boundary.</span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif</span>
+</article>
+<article style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 64px; line-height: 76px; font-weight: 500; letter-spacing: -0.02em">0.42</span>
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">JetBrains Mono</h2>
+<p style="margin: 0; font-size: 13px; line-height: 19px; color: #4A4C55">Costs, timers, task IDs, model IDs, paths, commands and streamed code. 400, 500 and 600.</p>
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 14px; line-height: 26px">TSK-108 · $0.19 · 14:10:05</span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace</span>
+</article>
+</div>
+
+<section aria-labelledby="scale-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; overflow: hidden">
+<h2 id="scale-h" style="margin: 0; padding: 18px 24px 12px; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 22px; line-height: 28px; font-weight: 600">Scale</h2>
+<table style="width: 100%; border-collapse: collapse">
+<thead><tr style="background: #F8F7F4">
+<th scope="col" style="text-align: left; padding: 9px 24px; font-size: 11.5px; font-weight: 600; color: #4A4C55; width: 120px">Token</th>
+<th scope="col" style="text-align: left; padding: 9px 12px; font-size: 11.5px; font-weight: 600; color: #4A4C55">Specimen</th>
+<th scope="col" style="text-align: left; padding: 9px 12px; font-size: 11.5px; font-weight: 600; color: #4A4C55; width: 210px">Size · line · weight</th>
+<th scope="col" style="text-align: left; padding: 9px 24px; font-size: 11.5px; font-weight: 600; color: #4A4C55; width: 260px">Used for</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{scale}}" as="s" hint-placeholder-count="12">
+<tr style="border-top: 1px solid #F0EEE9">
+<th scope="row" style="text-align: left; padding: 10px 24px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 600">{{s.token}}</th>
+<td style="padding: 10px 12px"><span style="font-family: {{s.family}}; font-size: {{s.size}}px; line-height: {{s.line}}px; font-weight: {{s.weight}}; letter-spacing: {{s.track}}; text-transform: {{s.transform}}; color: {{s.color}}">{{s.sample}}</span></td>
+<td style="padding: 10px 12px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: #4A4C55">{{s.spec}}</td>
+<td style="padding: 10px 24px; font-size: 13px; color: #4A4C55">{{s.use}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</section>
+
+<section aria-labelledby="rules-h" style="display: flex; flex-direction: column; gap: 14px">
+<h2 id="rules-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 22px; line-height: 28px; font-weight: 600">Rules</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{rules}}" as="r" hint-placeholder-count="6">
+<div style="padding: 16px 18px; background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 12px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 14px; font-weight: 600">{{r.title}}</span>
+<span style="font-size: 13px; line-height: 19px; color: #4A4C55">{{r.body}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const SG = "'Space Grotesk', Inter, system-ui, sans-serif", IN = "Inter, system-ui, sans-serif", JB = "'JetBrains Mono', ui-monospace, Menlo, monospace";
+    const R = (token, family, size, line, weight, track, sample, use, extra) => Object.assign({ token, family, size, line, weight, track, sample, use, transform: 'none', color: '#17181C',
+      spec: size + ' / ' + line + ' · ' + weight + (track !== '0' ? ' · ' + track : '') }, extra || {});
+    const scale = [
+      R('display', SG, 48, 54, 600, '-0.02em', 'Watching AI work', 'System and launch pages only'),
+      R('title.xl', SG, 30, 36, 600, '-0.02em', 'Set up your office', 'First-run and empty screens'),
+      R('title.lg', SG, 24, 30, 600, '-0.01em', 'Costs and budget', 'Page titles'),
+      R('title.md', SG, 20, 26, 600, '0', 'Budget cap reached', 'Dialog and drawer titles'),
+      R('title.sm', SG, 16, 22, 600, '0', 'Who works on it', 'Card and section titles'),
+      R('body.lg', IN, 15, 23, 400, '0', '6 of 17 tasks are done and the front end is on track.', 'Briefings and long reading'),
+      R('body', IN, 14, 20, 400, '0', 'Agents can read and write only inside this folder.', 'Default interface text'),
+      R('body.sm', IN, 13, 19, 500, '0', 'Hire a second Backend Dev', 'Dense rows, buttons, tabs'),
+      R('caption', IN, 12, 16, 400, '0', 'Waiting on TSK-108 · idle 6 min', 'Meta, helper text, secondary lines', { color: '#4A4C55' }),
+      R('overline', IN, 11, 16, 600, '0.06em', 'Recommended next steps', 'Group labels above lists', { transform: 'uppercase', color: '#63656E' }),
+      R('mono.md', JB, 13, 20, 500, '0', '$1.42 / $5.00 · 18:40', 'Gauges, tiles and timers'),
+      R('mono.sm', JB, 11.5, 16, 400, '0', 'ai-office/task-108 · 14:10:05', 'IDs, timestamps, paths, commands', { color: '#4A4C55' })
+    ];
+    const rules = [
+      { title: 'Every number is monospaced', body: 'Dollars, tokens, timers and counts use JetBrains Mono so they align in columns and do not jitter while streaming.' },
+      { title: 'Sentence case, always', body: 'Buttons, titles and labels read like speech: “Hire a debugger”, not “Hire A Debugger”. Overlines are the only uppercase.' },
+      { title: 'Never below 11 px', body: 'The smallest text is the overline at 11 px. Captions and meta stay at 12 px and pass 4.5:1 on every surface.' },
+      { title: 'Emphasis by weight', body: 'Make names and key figures 600 instead of coloring them. Color in text is reserved for links and status words.' },
+      { title: 'One line in rows, the whole thing in inspectors', body: 'Lists truncate with an ellipsis; the desk inspector, tooltips and tables show the full text.' },
+      { title: 'Readable measure', body: 'Reading views such as briefings, PRDs and the library keep lines under about 75 characters.' }
+    ];
+    return { scale, rules };
+  }
+}
+</script>
+</body>
+</html>

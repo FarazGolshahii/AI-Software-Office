@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Color</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 1900px; box-sizing: border-box; padding: 64px 72px; background: #F4F3EF; color: #17181C; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; line-height: 20px; display: flex; flex-direction: column; gap: 36px">
+
+<header style="display: flex; flex-direction: column; gap: 10px; max-width: 880px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #63656E">Office Core DS · 01 Foundations</span>
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 48px; line-height: 54px; font-weight: 600; letter-spacing: -0.02em">Color</h1>
+<p style="margin: 0; font-size: 16px; line-height: 25px; color: #4A4C55; text-wrap: pretty">Every color has one job. Warm neutrals hold the work, blue is for actions, violet is for your decisions, and five status colors say what each agent is doing. Text pairs listed here pass WCAG AA (4.5:1); controls pass 3:1.</p>
+</header>
+
+<sc-for list="{{strips}}" as="g" hint-placeholder-count="2">
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: baseline; gap: 12px"><h2 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 22px; line-height: 28px; font-weight: 600">{{g.title}}</h2><span style="font-size: 13px; color: #4A4C55">{{g.desc}}</span></div>
+<div style="display: grid; grid-template-columns: repeat({{g.cols}}, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{g.tokens}}" as="t" hint-placeholder-count="10">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="display: block; height: 64px; border-radius: 10px; background: {{t.hex}}; box-shadow: inset 0 0 0 1px rgba(23,24,28,0.08)"></span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; line-height: 15px; font-weight: 600">{{t.token}}</span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; line-height: 14px; color: #63656E">{{t.hex}}</span>
+<span style="font-size: 12px; line-height: 16px; color: #4A4C55">{{t.use}}</span>
+<sc-if value="{{t.hasRatio}}" hint-placeholder-val="{{false}}"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; line-height: 14px; font-weight: 600; color: #1C6B3A">{{t.ratio}}</span></sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-for>
+
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: baseline; gap: 12px"><h2 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 22px; line-height: 28px; font-weight: 600">Status</h2><span style="font-size: 13px; color: #4A4C55">Reserved for agent and task state. Always shown with a glyph and a word, never color alone.</span></div>
+<div style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 14px; overflow: hidden">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px">
+<thead><tr style="background: #F8F7F4">
+<th scope="col" style="text-align: left; padding: 10px 16px; font-size: 11.5px; font-weight: 600; color: #4A4C55">State</th>
+<sc-for list="{{statusCols}}" as="c" hint-placeholder-count="7"><th scope="col" style="text-align: left; padding: 10px 12px; font-size: 11.5px; font-weight: 600; color: #4A4C55">{{c}}</th></sc-for>
+</tr></thead>
+<tbody>
+<sc-for list="{{status}}" as="s" hint-placeholder-count="5">
+<tr style="border-top: 1px solid #F0EEE9">
+<th scope="row" style="text-align: left; padding: 10px 16px"><span style="display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px 0 3px; border-radius: 999px; background: {{s.tint}}; color: {{s.text}}; font-size: 11.5px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="{{s.ring}}"></circle><path d="{{s.glyph}}" fill="none" stroke="{{s.gc}}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{s.label}}</span></th>
+<sc-for list="{{s.cells}}" as="c" hint-placeholder-count="7">
+<td style="padding: 10px 12px"><span style="display: flex; align-items: center; gap: 8px"><span style="flex: none; display: block; width: 22px; height: 22px; border-radius: 6px; background: {{c.hex}}; box-shadow: inset 0 0 0 1px rgba(23,24,28,0.1)"></span><span style="display: flex; flex-direction: column"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px">{{c.hex}}</span><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; color: #63656E">{{c.note}}</span></span></span></td>
+</sc-for>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">Working amber is too light for 3:1 on white on its own (2.3:1), so it always carries the dark glyph (6.1:1) and a text label. Ratios under each ink are against its tint.</p>
+</section>
+
+<div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px">
+<section style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">Data</h2>
+<div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 12px 16px; align-items: center; font-size: 12.5px">
+<span style="color: #4A4C55">Single series</span><span style="display: flex; align-items: center; gap: 10px"><span style="display: block; width: 120px; height: 14px; border-radius: 0 4px 4px 0; background: #2F55D4"></span><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px">#2F55D4 · 2 px lines, bars ≤ 24 px</span></span>
+<span style="color: #4A4C55">Ordered ramp, light</span><span style="display: flex; gap: 4px"><sc-for list="{{rampL}}" as="r" hint-placeholder-count="5"><span title="{{r}}" style="display: block; width: 48px; height: 28px; border-radius: 6px; background: {{r}}"></span></sc-for></span>
+<span style="color: #4A4C55">Ordered ramp, dark</span><span style="display: flex; gap: 4px; padding: 4px; border-radius: 8px; background: #16181D; width: max-content"><sc-for list="{{rampD}}" as="r" hint-placeholder-count="4"><span title="{{r}}" style="display: block; width: 48px; height: 28px; border-radius: 6px; background: {{r}}"></span></sc-for></span>
+<span style="color: #4A4C55">Thresholds</span><span style="display: flex; flex-direction: column; gap: 6px"><span style="display: flex; align-items: center; gap: 8px"><span style="display: block; width: 120px; height: 2px; background: #E3A008"></span><span>Soft warning · 80% of a cap</span></span><span style="display: flex; align-items: center; gap: 8px"><span style="display: block; width: 120px; height: 2px; background: #D63030"></span><span>Hard cap · everyone pauses</span></span></span>
+<span style="color: #4A4C55">Area wash</span><span style="display: flex; align-items: center; gap: 10px"><span style="display: block; width: 120px; height: 28px; border-radius: 6px; background: rgba(47,85,212,0.1); border-top: 2px solid #2F55D4"></span><span>Series color at 10%</span></span>
+</div>
+<p style="margin: 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">Status colors never stand in for a series. Values and labels use ink tokens; only marks carry data color.</p>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">Avatar tints</h2>
+<p style="margin: 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">Identity, not state: a tint stays with an employee for life. Initials sit in ink at 12:1 or better. Navy is reserved for the Scrum Master.</p>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 8px">
+<sc-for list="{{tints}}" as="a" hint-placeholder-count="9">
+<span style="display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="width: 44px; height: 44px; border-radius: 999px; background: {{a.hex}}; color: {{a.ink}}; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600">{{a.initial}}</span><span style="font-size: 11.5px; font-weight: 600">{{a.name}}</span><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; color: #63656E">{{a.hex}}</span></span>
+</sc-for>
+</div>
+</section>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: baseline; gap: 12px"><h2 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 22px; line-height: 28px; font-weight: 600">Dark theme</h2><span style="font-size: 13px; color: #4A4C55">Chosen step by step against the dark surface, not inverted.</span></div>
+<div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; align-items: stretch">
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; padding: 18px; border-radius: 14px; background: #0F1115">
+<sc-for list="{{dark}}" as="t" hint-placeholder-count="14">
+<span style="display: flex; flex-direction: column; gap: 5px">
+<span style="display: block; height: 48px; border-radius: 8px; background: {{t.hex}}; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1)"></span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; line-height: 14px; font-weight: 600; color: #EEEEF0">{{t.token}}</span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 13px; color: #B4B7BF">{{t.hex}}</span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 13px; color: #7FDCA0">{{t.ratio}}</span>
+</span>
+</sc-for>
+</div>
+<div style="padding: 18px; border-radius: 14px; background: #0F1115; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #8B8F99">Preview</span>
+<div style="background: #16181D; border: 1px solid #2C3039; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px">
+<span style="display: flex; align-items: center; gap: 10px">
+<span style="flex: none; display: block; width: 32px; height: 32px; box-sizing: border-box; border-radius: 999px; border: 2px solid #F2B533; padding: 2px; background: #16181D"><span style="display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 999px; background: #D8EEF1; color: #17181C; font-size: 11px; font-weight: 600">K</span></span>
+<span style="flex: 1 1 auto; display: flex; flex-direction: column"><span style="font-size: 13px; font-weight: 600; color: #EEEEF0">Kai <span style="font-weight: 400; color: #8B8F99">Frontend</span></span><span style="font-size: 12px; color: #B4B7BF">TSK-111 · Task board UI</span></span>
+<span style="display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; background: #352A0E; color: #F7CB62; font-size: 11.5px; font-weight: 600">Working</span>
+</span>
+<span style="display: block; height: 4px; border-radius: 999px; background: #24305C"><span style="display: block; width: 28%; height: 4px; border-radius: 999px; background: #8EA2FF"></span></span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; background: #4766EA; color: #FFFFFF; font-size: 12.5px; font-weight: 600">Assign</span>
+<span style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; background: #7E57E0; color: #FFFFFF; font-size: 12.5px; font-weight: 600">Approve</span>
+<span style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid #676D7B; color: #EEEEF0; font-size: 12.5px; font-weight: 500">Inspect</span>
+<span style="display: inline-flex; align-items: center; height: 32px; padding: 0 4px; color: #8EA2FF; font-size: 12.5px; font-weight: 500">View ledger</span>
+</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const T = (token, hex, use, ratio) => ({ token, hex, use, ratio: ratio || '', hasRatio: !!ratio });
+    const strips = [
+      { title: 'Neutrals', desc: 'Warm, low-saturation grays. Surfaces step up from the canvas; ink steps down from near-black.', cols: 11, tokens: [
+        T('canvas', '#F4F3EF', 'App and floor background'), T('surface', '#FFFFFF', 'Cards, panels, dialogs'), T('surface.subtle', '#F8F7F4', 'Code blocks, table heads'), T('surface.muted', '#EFEDE7', 'Selected tab, chips'),
+        T('divider', '#F0EEE9', 'Rows inside a card'), T('border', '#E8E5DE', 'Card and panel edges'), T('border.strong', '#DAD6CC', 'Secondary buttons'), T('border.control', '#8A867B', 'Inputs, switches off', '3.6:1'),
+        T('ink', '#17181C', 'Primary text, dark buttons', '17.7:1'), T('ink.secondary', '#4A4C55', 'Body copy, labels', '8.6:1'), T('ink.muted', '#63656E', 'Meta, captions, axes', '5.8:1')
+      ] },
+      { title: 'Action and decision', desc: 'Blue moves work forward. Violet marks every choice that belongs to you. Red is only for removal.', cols: 10, tokens: [
+        T('action', '#2F55D4', 'Primary buttons, selection', '6.2:1 white'), T('action.ink', '#2846C2', 'Links, active labels', '7.7:1'), T('action.strong', '#1E3A99', 'Pressed, emphasis bars', '9.9:1'), T('action.subtle', '#E9EEFD', 'Selected rows, done steps'), T('action.track', '#DCE4FB', 'Meter and progress tracks'),
+        T('decision', '#7445D6', 'Approve, gates, overrides', '5.9:1 white'), T('decision.ink', '#6236BE', 'Gate labels and badges', '7.5:1'), T('decision.subtle', '#F1EBFD', 'Gate chips, step numbers'), T('danger', '#C42828', 'Dismiss, delete', '5.7:1 white'), T('danger.border', '#F1C9C9', 'Critical alert edges')
+      ] }
+    ];
+    const statusCols = ['Ring and fill', 'Tint', 'Ink on tint', 'Glyph', 'Dark ring', 'Dark tint', 'Dark ink'];
+    const S = [
+      ['Idle', '#2E9B55', '#E4F4EA', '#1C6B3A', '5.7:1', '#FFFFFF', '#3FBF6E', '#15301F', '#7FDCA0', '8.6:1', 'M3.2 6.3 5.2 8.3 8.8 4.4'],
+      ['Working', '#E3A008', '#FFF4D6', '#7F5600', '5.9:1', '#3D2A00', '#F2B533', '#352A0E', '#F7CB62', '9.2:1', 'M3.4 6h.01M6 6h.01M8.6 6h.01'],
+      ['Waiting', '#EE6A1F', '#FFE9DB', '#A23F08', '5.5:1', '#FFFFFF', '#FF8A47', '#3A2213', '#FFAA73', '7.9:1', 'M6 3.4V6.2L7.9 7.4'],
+      ['Error', '#D63030', '#FDE4E4', '#A31919', '6.4:1', '#FFFFFF', '#F25555', '#3B1717', '#FF8A8A', '7.0:1', 'M6 3.3V6.6M6 8.7h.01'],
+      ['Paused', '#8B9099', '#EEEFF1', '#4F545C', '6.6:1', '#FFFFFF', '#8D929C', '#24272D', '#B4B8C0', '7.5:1', 'M4.6 3.8V8.2M7.4 3.8V8.2']
+    ];
+    const status = S.map((s) => ({ label: s[0], ring: s[1], tint: s[2], text: s[3], gc: s[5], glyph: s[10],
+      cells: [{ hex: s[1], note: '' }, { hex: s[2], note: '' }, { hex: s[3], note: s[4] }, { hex: s[5], note: '' }, { hex: s[6], note: '' }, { hex: s[7], note: '' }, { hex: s[8], note: s[9] }] }));
+    const tints = [['Sky', '#DDE7FB', 'N'], ['Lavender', '#E6E0FA', 'O'], ['Pink', '#FADFEA', 'L'], ['Teal', '#D8EEF1', 'K'], ['Sage', '#E3EAD6', 'R'], ['Sand', '#F6E4CF', 'M'], ['Rose', '#F6DADF', 'S'], ['Stone', '#E9E4D8', 'T'], ['Navy', '#26304D', 'S']]
+      .map((a) => ({ name: a[0], hex: a[1], initial: a[2], ink: a[1] === '#26304D' ? '#FFFFFF' : '#17181C' }));
+    const D = (token, hex, ratio) => ({ token, hex, ratio: ratio || '' });
+    const dark = [
+      D('canvas', '#0F1115'), D('surface', '#16181D'), D('surface.subtle', '#1B1E24'), D('surface.muted', '#23262E'), D('border', '#2C3039'), D('border.control', '#676D7B', '3.4:1'), D('ink', '#EEEEF0', '15.3:1'),
+      D('ink.secondary', '#B4B7BF', '8.9:1'), D('ink.muted', '#8B8F99', '5.5:1'), D('action', '#4766EA', '4.8:1 white'), D('action.ink', '#8EA2FF', '7.4:1'), D('action.track', '#24305C'), D('decision', '#7E57E0', '4.9:1 white'), D('decision.ink', '#B79CFF', '7.8:1')
+    ];
+    return { strips, statusCols, status, tints, dark,
+      rampL: ['#A9BCF4', '#7D97EA', '#5374DF', '#2F55D4', '#1E3A99'], rampD: ['#3E5BD6', '#5F7CF0', '#8EA2FF', '#BAC6FF'] };
+  }
+}
+</script>
+</body>
+</html>

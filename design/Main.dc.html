@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Office floor — live</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes mn-caret{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes mn-live{0%{box-shadow:0 0 0 0 rgba(46,155,85,0.5)}70%{box-shadow:0 0 0 6px rgba(46,155,85,0)}100%{box-shadow:0 0 0 0 rgba(46,155,85,0)}}
+.mn-caret{animation:mn-caret 1s steps(1) infinite}
+.mn-live{animation:mn-live 1.8s ease-out infinite}
+.mn-zoom{transition:transform 240ms cubic-bezier(0.2,0.7,0.2,1)}
+@media (prefers-reduced-motion: reduce){.mn-caret,.mn-live{animation:none}.mn-zoom{transition:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: {{c.page}}; color: {{c.ink}}; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; line-height: 20px">
+<dc-import name="TopBar" active="office" theme="{{theme}}" budget="{{budget}}" alerts="3" running="{{running}}" sub="{{projectSub}}" hint-size="100%,56px"></dc-import>
+<div style="flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: stretch; gap: 24px; padding: 24px 28px 28px; box-sizing: border-box">
+
+<main style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px">
+<div style="min-width: 0">
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.01em">Office floor</h1>
+<p style="margin: 4px 0 0; font-size: 13px; line-height: 18px; color: {{c.ink3}}">{{statusLine}}</p>
+</div>
+<nav aria-label="Project pipeline" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-bottom: 1px">
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="6">
+<sc-if value="{{st.gate}}" hint-placeholder-val="{{false}}"><svg width="12" height="12" viewBox="0 0 12 12" role="img" aria-label="Approval gate passed"><path d="M6 0.8 11.2 6 6 11.2 0.8 6z" fill="{{c.violet}}"></path></svg></sc-if>
+<sc-if value="{{st.step}}" hint-placeholder-val="{{true}}"><span aria-current="{{st.current}}" style="display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: {{st.weight}}; color: {{st.fg}}; white-space: nowrap"><span aria-hidden="true" style="width: 8px; height: 8px; box-sizing: border-box; border-radius: 999px; background: {{st.dot}}; border: 1.5px solid {{st.dotBd}}; box-shadow: {{st.glow}}"></span>{{st.label}}</span></sc-if>
+<sc-if value="{{st.line}}" hint-placeholder-val="{{true}}"><span aria-hidden="true" style="width: 16px; height: 1.5px; border-radius: 2px; background: {{st.lineBg}}"></span></sc-if>
+</sc-for>
+</nav>
+</header>
+
+<section aria-label="Office floor" style="position: relative; flex: 1 1 auto; border-radius: 24px; overflow: hidden; background: {{c.stage}}; border: 1px solid {{c.stageBd}}; box-shadow: {{c.stageShadow}}; padding: 28px 32px 24px; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+<div class="mn-zoom" style="width: 100%; max-width: 1080px; transform: scale({{zoomScale}}); transform-origin: 50% 46%">
+<dc-import name="Office-Iso" scene="{{scene}}" theme="{{theme}}" selected="{{sel}}" on-pick="{{pickAgent}}" hint-size="100%,592px"></dc-import>
+</div>
+
+<div style="position: absolute; top: 16px; right: 16px; display: flex; gap: 8px">
+<div role="group" aria-label="Office lighting" style="display: inline-flex; gap: 2px; padding: 3px; border-radius: 12px; background: {{c.hud}}; border: 1px solid {{c.hudBd}}; backdrop-filter: blur(10px)">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+<button type="button" onClick="{{m.pick}}" aria-pressed="{{m.pressed}}" aria-label="{{m.label}}" title="{{m.label}}" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 9px; background: {{m.bg}}; color: {{m.fg}}; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="{{m.icon}}"></path></svg></button>
+</sc-for>
+</div>
+<div role="group" aria-label="Zoom" style="display: inline-flex; gap: 2px; padding: 3px; border-radius: 12px; background: {{c.hud}}; border: 1px solid {{c.hudBd}}; backdrop-filter: blur(10px)">
+<button type="button" onClick="{{zoomOut}}" aria-label="Zoom out" aria-disabled="{{zoomOutOff}}" title="Zoom out" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 9px; background: transparent; opacity: {{zoomOutOpacity}}; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: {{c.ink2}}; stroke-width: 2; stroke-linecap: round"><path d="M5 12h14"></path></svg></button>
+<button type="button" onClick="{{zoomIn}}" aria-label="Zoom in" aria-disabled="{{zoomInOff}}" title="Zoom in" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 9px; background: transparent; opacity: {{zoomInOpacity}}; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: {{c.ink2}}; stroke-width: 2; stroke-linecap: round"><path d="M12 5v14M5 12h14"></path></svg></button>
+</div>
+</div>
+
+<a href="{{toast.href}}" style="position: absolute; left: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 12px; padding: 8px 8px 8px 10px; border-radius: 14px; background: {{c.toastBg}}; border: 1px solid {{c.toastBd}}; color: {{c.ink}}; text-decoration: none; box-shadow: {{c.toastShadow}}; backdrop-filter: blur(10px)">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 9px; background: {{c.errTint}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: {{c.errInk}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="{{toast.icon}}"></path></svg></span>
+<span style="display: flex; flex-direction: column; line-height: 17px"><span style="font-size: 13px; font-weight: 600">{{toast.title}}</span><span style="font-size: 12px; color: {{c.ink3}}">{{toast.sub}}</span></span>
+<span style="display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 9px; background: {{toast.ctaBg}}; color: {{toast.ctaFg}}; font-size: 12.5px; font-weight: 600">{{toast.cta}}</span>
+</a>
+</section>
+
+<div role="group" aria-label="Status legend" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px">
+<sc-for list="{{legend}}" as="lg" hint-placeholder-count="5">
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: {{c.ink3}}"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: {{lg.ring}}"></span>{{lg.label}}</span>
+</sc-for>
+</div>
+</main>
+
+<aside aria-label="Details" style="flex: 1 1 360px; min-width: 0; box-sizing: border-box; padding: 20px; border-radius: 24px; background: {{c.panel}}; border: 1px solid {{c.panelBd}}; display: flex; flex-direction: column; gap: 24px">
+<div role="tablist" aria-label="Side panel" style="display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: {{c.muted}}">
+<sc-for list="{{panels}}" as="p" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{p.selected}}" onClick="{{p.pick}}" style="flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; border: 0; border-radius: 9px; background: {{p.bg}}; color: {{p.fg}}; box-shadow: {{p.shadow}}; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{p.label}}<sc-if value="{{p.hasCount}}" hint-placeholder-val="{{false}}"><span aria-label="{{p.countAria}}" style="min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #D63030; color: #FFFFFF; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center">{{p.count}}</span></sc-if></button>
+</sc-for>
+</div>
+
+<sc-if value="{{showInspector}}" hint-placeholder-val="{{true}}">
+<div role="tabpanel" aria-label="Inspector" style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: center; gap: 14px">
+<span style="flex: none; display: block; width: 52px; height: 52px; box-sizing: border-box; border-radius: 999px; border: 3px solid {{ins.ring}}; padding: 3px; background: {{c.panel}}; box-shadow: {{ins.halo}}"><span style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 999px; background: {{ins.tint}}; color: {{ins.initialInk}}; font-size: 16px; font-weight: 600">{{ins.initial}}</span></span>
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">{{ins.name}}</h2>
+<span style="display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px; background: {{ins.stTint}}; color: {{ins.stText}}; font-size: 12px; font-weight: 600; white-space: nowrap"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 999px; background: {{ins.ring}}"></span>{{ins.stLabel}}</span>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 18px; color: {{c.ink3}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ins.role}} · {{ins.model}}</p>
+</div>
+</div>
+
+<sc-if value="{{ins.hasTask}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px">
+<span style="font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: {{c.ink3}}">Current task</span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; line-height: 16px; color: {{c.ink3}}">{{ins.task}}</span>
+</div>
+<span style="font-size: 15px; line-height: 22px; font-weight: 600">{{ins.title}}</span>
+<sc-if value="{{ins.hasProgress}}" hint-placeholder-val="{{true}}">
+<span role="progressbar" aria-label="Task progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ins.pctNum}}" style="display: block; height: 6px; border-radius: 999px; background: {{c.track}}; overflow: hidden"><span style="display: block; height: 6px; width: {{ins.pct}}; border-radius: 999px; background: {{c.accent}}"></span></span>
+<span style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 12.5px; line-height: 18px; color: {{c.ink2}}"><span>{{ins.step}}</span><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: {{c.ink3}}; white-space: nowrap">{{ins.meta}}</span></span>
+</sc-if>
+<sc-if value="{{ins.noProgress}}" hint-placeholder-val="{{false}}">
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; line-height: 18px; color: {{ins.metaFg}}">{{ins.meta}}</span>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ins.isWork}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: {{c.ink3}}">Live work</span>
+<div role="tablist" aria-label="Live work view" style="display: inline-flex; gap: 2px">
+<sc-for list="{{streamTabs}}" as="sw" hint-placeholder-count="2">
+<button type="button" role="tab" aria-selected="{{sw.selected}}" onClick="{{sw.pick}}" style="height: 28px; padding: 0 10px; border: 0; border-radius: 8px; background: {{sw.bg}}; color: {{sw.fg}}; font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer">{{sw.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="border-radius: 14px; overflow: hidden; background: {{c.code}}; border: 1px solid {{c.codeBd}}">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; border-bottom: 1px solid #1F232B"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; line-height: 16px; color: #8B8F99; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{streamHead}}</span><span style="flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; line-height: 16px; font-weight: 600; color: {{streamFg}}"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 999px; background: {{streamDot}}"></span>{{streamState}}</span></div>
+<div style="padding: 12px 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; line-height: 21px">
+<sc-for list="{{lines}}" as="ln" hint-placeholder-count="5">
+<span style="display: block; padding: 0 14px; white-space: pre-wrap; color: {{ln.fg}}; background: {{ln.bg}}">{{ln.text}}</span>
+</sc-for>
+<span style="display: block; padding: 0 14px"><span class="mn-caret" aria-hidden="true" style="display: inline-block; width: 7px; height: 14px; vertical-align: -2px; background: #8EA2FF"></span></span>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<a href="Tap-Shoulder.dc.html" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; border-radius: 10px; background: {{c.violet}}; color: #FFFFFF; font-size: 13.5px; font-weight: 600; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #FFFFFF; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10M12 9.5a1.5 1.5 0 0 1 3 0v1M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.6-2.2L4.5 16a1.5 1.5 0 0 1 2.3-2L9 16"></path></svg>Tap {{ins.name}} on the shoulder</a>
+<a href="Desk-Inspector.dc.html" style="display: inline-flex; align-items: center; justify-content: center; height: 42px; box-sizing: border-box; border-radius: 10px; border: 1px solid {{c.btnBd}}; background: {{c.btnBg}}; color: {{c.ink}}; font-size: 13.5px; font-weight: 500; text-decoration: none">Open the full inspector</a>
+</div>
+</sc-if>
+
+<sc-if value="{{ins.isError}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 14px; background: {{c.errWash}}; border: 1px solid {{c.errBd}}">
+<span style="font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: {{c.errInk}}">Defect report from Mia</span>
+<span style="font-size: 14px; line-height: 21px">{{ins.defect}}</span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; line-height: 18px; color: {{c.ink3}}">{{ins.where}}</span>
+<span style="font-size: 13px; line-height: 19px; color: {{c.ink2}}"><strong style="font-weight: 600; color: {{c.ink}}">Expected fix:</strong> {{ins.fix}}</span>
+<a href="Alerts.dc.html" style="align-self: flex-start; font-size: 13px; line-height: 19px; font-weight: 600; color: {{c.errInk}}; text-decoration: underline; text-underline-offset: 3px">Open the full report</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<a href="Tap-Shoulder.dc.html" style="display: inline-flex; align-items: center; justify-content: center; height: 42px; border-radius: 10px; background: {{c.violet}}; color: #FFFFFF; font-size: 13.5px; font-weight: 600; text-decoration: none">Tap Ravi on the shoulder</a>
+<a href="Hire-Identity.dc.html" style="display: inline-flex; align-items: center; justify-content: center; height: 42px; box-sizing: border-box; border-radius: 10px; border: 1px solid {{c.btnBd}}; background: {{c.btnBg}}; color: {{c.ink}}; font-size: 13.5px; font-weight: 500; text-decoration: none">Hire a senior debugger</a>
+</div>
+</sc-if>
+
+<sc-if value="{{ins.isWait}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0; font-size: 14px; line-height: 22px; color: {{c.ink2}}">{{ins.wait}}</p>
+<a href="{{ins.waitHref}}" style="display: inline-flex; align-items: center; justify-content: center; height: 42px; box-sizing: border-box; border-radius: 10px; border: 1px solid {{ins.waitBd}}; background: {{ins.waitBg}}; color: {{ins.waitFg}}; font-size: 13.5px; font-weight: 600; text-decoration: none">{{ins.waitCta}}</a>
+</sc-if>
+
+<sc-if value="{{ins.isIdle}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0; font-size: 14px; line-height: 22px; color: {{c.ink2}}">{{ins.idle}}</p>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: {{c.ink3}}">Sam suggests</span>
+<span style="display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 14px; background: {{c.subtle}}; border: 1px solid {{c.panelBd}}"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; line-height: 18px; color: {{c.ink3}}">{{ins.sugId}}</span><span style="font-size: 14px; line-height: 20px; font-weight: 600">{{ins.sugTitle}}</span></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<button type="button" style="height: 42px; border: 0; border-radius: 10px; background: {{c.accent}}; color: #FFFFFF; font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer">Assign to {{ins.name}}</button>
+<a href="Kanban.dc.html" style="display: inline-flex; align-items: center; justify-content: center; height: 42px; box-sizing: border-box; border-radius: 10px; border: 1px solid {{c.btnBd}}; background: {{c.btnBg}}; color: {{c.ink}}; font-size: 13.5px; font-weight: 500; text-decoration: none">Pick from the backlog</a>
+</div>
+</sc-if>
+
+<sc-if value="{{ins.isPaused}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0; font-size: 14px; line-height: 22px; color: {{c.ink2}}">{{ins.paused}}</p>
+<a href="{{ins.pausedHref}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; border-radius: 10px; background: {{ins.pausedBg}}; color: #FFFFFF; font-size: 13.5px; font-weight: 600; text-decoration: none"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill: #FFFFFF"><path d="M8 5.5v13l10.5-6.5z"></path></svg>{{ins.pausedCta}}</a>
+</sc-if>
+
+<sc-if value="{{ins.isLead}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0; font-size: 14px; line-height: 22px; color: {{c.ink2}}">{{ins.lead}}</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{leadStats}}" as="ls" hint-placeholder-count="3"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 24px; line-height: 30px; font-weight: 600">{{ls.v}}</span><span style="font-size: 12px; line-height: 16px; color: {{c.ink3}}">{{ls.k}}</span></span></sc-for>
+</div>
+<a href="Standup.dc.html" style="display: inline-flex; align-items: center; justify-content: center; height: 42px; border-radius: 10px; background: {{c.strongBg}}; color: {{c.strongFg}}; font-size: 13.5px; font-weight: 600; text-decoration: none">Ask Sam for a briefing</a>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{showTeam}}" hint-placeholder-val="{{false}}">
+<div role="tabpanel" aria-label="Team" style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<div role="group" aria-label="Filter team" style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{chips}}" as="h" hint-placeholder-count="3">
+<button type="button" onClick="{{h.pick}}" aria-pressed="{{h.pressed}}" style="height: 30px; padding: 0 12px; border-radius: 999px; font-family: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer; border: 1px solid {{h.bd}}; background: {{h.bg}}; color: {{h.fg}}">{{h.label}}</button>
+</sc-for>
+</div>
+<a href="Team.dc.html" style="font-size: 13px; font-weight: 600; color: {{c.accentInk}}; text-decoration: none">Manage</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="9">
+<button type="button" onClick="{{r.pick}}" aria-label="{{r.aria}}" style="display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; padding: 10px; border-radius: 12px; border: 0; background: {{r.bg}}; font-family: inherit; text-align: left; color: {{c.ink}}; cursor: pointer">
+<span style="flex: none; display: block; width: 36px; height: 36px; box-sizing: border-box; border-radius: 999px; border: 2px solid {{r.ring}}; padding: 2px; background: {{c.panel}}; opacity: {{r.dim}}"><span style="display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 999px; background: {{r.tint}}; color: {{r.ink}}; font-size: 12px; font-weight: 600">{{r.initial}}</span></span>
+<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+<span style="font-size: 13.5px; line-height: 19px; font-weight: 600">{{r.name}} <span style="font-weight: 400; color: {{c.ink3}}">{{r.role}}</span></span>
+<span style="font-size: 12.5px; line-height: 17px; color: {{c.ink2}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.task}}</span>
+</span>
+<span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 999px; background: {{r.ring}}"></span>
+</button>
+</sc-for>
+<sc-if value="{{emptyFilter}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 12px 10px; font-size: 13px; color: {{c.ink3}}">No one matches this filter right now.</p></sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showActivity}}" hint-placeholder-val="{{false}}">
+<div role="tabpanel" aria-label="Activity" style="display: flex; flex-direction: column; gap: 20px">
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; line-height: 18px; font-weight: 600; color: {{c.liveInk}}"><span class="mn-live" aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: {{liveDot}}"></span>{{liveLabel}}</span>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px">
+<sc-for list="{{events}}" as="e" hint-placeholder-count="6">
+<li style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: baseline">
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: {{c.ink3}}">{{e.t}}</span>
+<span style="font-size: 13.5px; line-height: 20px; color: {{c.ink2}}"><strong style="font-weight: 600; color: {{c.ink}}">{{e.who}}</strong> {{e.what}}</span>
+</li>
+</sc-for>
+</ol>
+<a href="Alerts.dc.html" style="display: inline-flex; align-items: center; justify-content: center; height: 42px; box-sizing: border-box; border-radius: 10px; border: 1px solid {{c.btnBd}}; background: {{c.btnBg}}; color: {{c.ink}}; font-size: 13.5px; font-weight: 500; text-decoration: none">Open alerts and approvals</a>
+</div>
+</sc-if>
+</aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scene":{"editor":"enum","options":["live","tap","frozen"],"default":"live"},"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { filter: 'all', sel: 'kai', tab: 'code', theme: null, panel: 'inspector', zoom: 0 };
+  }
+  renderVals() {
+    const scene = this.props.scene ?? 'live';
+    const theme = this.state.theme || this.props.theme || 'day';
+    const night = theme === 'night';
+    const frozen = scene === 'frozen';
+    const c = night ? {
+      page: '#0B0D11', panel: '#14171D', panelBd: '#232833', ink: '#EEEEF0', ink2: '#B4B7BF', ink3: '#8B8F99', subtle: '#1A1E26', muted: '#1D2129',
+      accent: '#4766EA', accentInk: '#8EA2FF', track: '#24305C', violet: '#7E57E0',
+      stage: 'radial-gradient(120% 100% at 50% 30%, #1C2335 0%, #11141C 62%, #0C0E13 100%)', stageBd: '#1F2430', stageShadow: '0 24px 60px rgba(0,0,0,0.45)',
+      hud: 'rgba(20,23,29,0.78)', hudBd: '#2C3240', todoRing: '#4A5163', toastBg: 'rgba(20,23,29,0.9)', toastBd: '#3A2326', toastShadow: '0 10px 30px rgba(0,0,0,0.4)',
+      errTint: '#3B1717', errInk: '#FF8A8A', errBd: '#4A2326', errWash: '#1C1416',
+      strongBg: '#EEEEF0', strongFg: '#14171D', btnBd: '#343A47', btnBg: '#1A1E26', code: '#0B0D12', codeBd: '#232833',
+      rowSel: '#1C2233', chipOnBg: '#EEEEF0', chipOnFg: '#14171D', chipBd: '#343A47', chipFg: '#B4B7BF', liveInk: '#7FDCA0', tabOn: '#2A3142', tabShadow: '0 1px 3px rgba(0,0,0,0.4)'
+    } : {
+      page: '#F4F3EF', panel: '#FFFFFF', panelBd: '#ECE9E2', ink: '#17181C', ink2: '#4A4C55', ink3: '#63656E', subtle: '#F8F7F4', muted: '#F1EFEA',
+      accent: '#2F55D4', accentInk: '#2846C2', track: '#DCE4FB', violet: '#7445D6',
+      stage: 'radial-gradient(120% 100% at 50% 30%, #FFFFFF 0%, #F5F1EA 60%, #ECE6DB 100%)', stageBd: '#E6E1D7', stageShadow: '0 1px 2px rgba(23,24,28,0.04), 0 18px 44px rgba(23,24,28,0.07)',
+      hud: 'rgba(255,255,255,0.86)', hudBd: '#E8E5DE', todoRing: '#BDB8AC', toastBg: 'rgba(255,255,255,0.95)', toastBd: '#F1D3D3', toastShadow: '0 8px 24px rgba(23,24,28,0.10)',
+      errTint: '#FDE4E4', errInk: '#A31919', errBd: '#F1C9C9', errWash: '#FFF8F8',
+      strongBg: '#17181C', strongFg: '#FFFFFF', btnBd: '#DAD6CC', btnBg: '#FFFFFF', code: '#0F1115', codeBd: '#1F232B',
+      rowSel: '#F3F5FD', chipOnBg: '#17181C', chipOnFg: '#FFFFFF', chipBd: '#DAD6CC', chipFg: '#4A4C55', liveInk: '#1C6B3A', tabOn: '#FFFFFF', tabShadow: '0 1px 3px rgba(23,24,28,0.12)'
+    };
+    const ST = {
+      idle:    { label: 'Idle',      ring: '#2E9B55', tint: night ? '#15301F' : '#E4F4EA', text: night ? '#7FDCA0' : '#1C6B3A', halo: 'none' },
+      working: { label: 'Working',   ring: '#E3A008', tint: night ? '#352A0E' : '#FFF4D6', text: night ? '#F7CB62' : '#7F5600', halo: '0 0 0 6px rgba(227,160,8,0.16)' },
+      waiting: { label: 'Waiting',   ring: '#EE6A1F', tint: night ? '#3A2213' : '#FFE9DB', text: night ? '#FFAA73' : '#A23F08', halo: '0 0 0 6px rgba(238,106,31,0.14)' },
+      error:   { label: 'Needs you', ring: '#D63030', tint: night ? '#3B1717' : '#FDE4E4', text: night ? '#FF8A8A' : '#A31919', halo: '0 0 0 6px rgba(214,48,48,0.16)' },
+      paused:  { label: 'Paused',    ring: '#8B9099', tint: night ? '#24272D' : '#EEEFF1', text: night ? '#B4B8C0' : '#4F545C', halo: 'none' }
+    };
+    const team = [
+      { id: 'kai', name: 'Kai', role: 'Frontend', initial: 'K', tint: '#D8EEF1', st: 'working', task: 'TSK-111 · Task board UI' },
+      { id: 'omar', name: 'Omar', role: 'Architect', initial: 'O', tint: '#E6E0FA', st: 'working', task: 'TSK-112 · API contract v3' },
+      { id: 'ravi', name: 'Ravi', role: 'Backend', initial: 'R', tint: '#E3EAD6', st: 'error', task: 'TSK-108 · failed QA 3×' },
+      { id: 'mia', name: 'Mia', role: 'QA Tester', initial: 'M', tint: '#F6E4CF', st: 'working', task: 'Taking a bug report to Ravi' },
+      { id: 'sara', name: 'Sara', role: 'Security', initial: 'S', tint: '#F6DADF', st: 'waiting', task: 'Waiting on TSK-108' },
+      { id: 'lena', name: 'Lena', role: 'UI/UX', initial: 'L', tint: '#FADFEA', st: 'idle', task: 'Free · idle 6 min' },
+      { id: 'nora', name: 'Nora', role: 'Analyst', initial: 'N', tint: '#DDE7FB', st: 'idle', task: 'PRD v2 delivered' },
+      { id: 'theo', name: 'Theo', role: 'Docs', initial: 'T', tint: '#E9E4D8', st: 'paused', task: 'Benched by you' },
+      { id: 'sam', name: 'Sam', role: 'Scrum Master', initial: 'S', tint: '#26304D', st: 'working', task: 'Watching 17 tasks' }
+    ];
+    if (scene === 'tap') team.forEach((m) => { if (m.id === 'kai') { m.st = 'waiting'; m.task = 'Paused · waiting for you'; } });
+    if (frozen) team.forEach((m) => { m.st = 'paused'; m.task = 'Paused at the budget cap'; });
+    const sel = team.find((m) => m.id === this.state.sel) ? this.state.sel : 'kai';
+    const needs = (m) => m.st === 'error' || (scene === 'tap' && m.id === 'kai');
+    const f = this.state.filter;
+    const shown = team.filter((m) => f === 'all' ? true : f === 'idle' ? m.st === 'idle' : needs(m));
+    const rows = shown.map((m) => {
+      const s = ST[m.st], on = m.id === sel;
+      return { name: m.name, role: m.role, initial: m.initial, tint: m.tint, ink: m.tint === '#26304D' ? '#FFFFFF' : '#17181C', task: m.task,
+        ring: s.ring, dim: m.st === 'paused' ? '0.7' : '1', bg: on ? c.rowSel : 'transparent', aria: m.name + ', ' + m.role + ', ' + s.label + '. Show in the inspector',
+        pick: () => this.setState({ sel: m.id, panel: 'inspector' }) };
+    });
+    const needCount = team.filter(needs).length;
+    const chipDefs = [{ key: 'all', label: 'All ' + team.length }, { key: 'idle', label: 'Idle ' + team.filter((m) => m.st === 'idle').length }, { key: 'needs', label: 'Needs you ' + needCount }];
+    const chips = chipDefs.map((h) => { const on = h.key === f; return { label: h.label, pressed: on ? 'true' : 'false', bg: on ? c.chipOnBg : 'transparent', fg: on ? c.chipOnFg : c.chipFg, bd: on ? c.chipOnBg : c.chipBd, pick: () => this.setState({ filter: h.key }) }; });
+
+    const INS = {
+      kai: { model: 'DeepSeek V4', kind: 'work', task: 'TSK-111', title: 'Task board UI with drag and drop', meta: '06:12 · $0.21', step: 'Step 4 of 6 · drag and drop', pct: 66, head: 'src/web/board/TaskBoard.tsx',
+        code: [['+ const onDragEnd = (e: DragEnd) => {', 'add'], ['+   const { active, over } = e', 'add'], ['+   if (!over) return', 'add'], ['+   move(active.id, over.id, version)', 'add'], ['+ }', 'add']],
+        think: ['Contract v3 adds a version field, so every move sends it.', 'On a 409 the card snaps back and a toast says why.', 'Next: keyboard moves, so the board works without a mouse.'] },
+      omar: { model: 'Claude Sonnet 5', kind: 'work', task: 'TSK-112', title: 'API contract v3: pagination and errors', meta: '02:40 · $0.10', step: 'Step 2 of 4 · error codes', pct: 45, head: 'docs/API_CONTRACTS.md',
+        code: [['- ?page=2&per_page=50', 'del'], ['+ ?cursor=…&limit=50', 'add'], ['+ 200 → { items, next_cursor }', 'add'], ['+ 409 → { code: "STALE_VERSION" }', 'add'], ['+ 429 → { code: "RATE_LIMITED" }', 'add']],
+        think: ['Kai asked whether task.status is an enum. Yes: todo, doing, done.', 'Cursor pagination stops rows being skipped while cards move.', 'Every error gets a stable code the UI can map to copy.'] },
+      mia: { model: 'Gemini Flash-Lite', kind: 'work', task: 'TSK-108', title: 'QA: auth API and token rotation', meta: 'Rework 3 of 3', step: 'Taking the report to Ravi', pct: 100, head: 'npm test -- auth.refresh.race',
+        code: [['✓ login returns a token pair', 'ctx'], ['✓ refresh rotates the token', 'ctx'], ['✕ concurrent refresh succeeds twice', 'del'], ['  expected 401, received 200', 'del'], ['13 passed · 1 failed', 'hunk']],
+        think: ['Third failure on the same race condition.', 'Routing stops after three rework rounds, so you are told too.', 'Attaching lines 41–58 of refresh.ts and the repro command.'] },
+      ravi: { model: 'DeepSeek V4', kind: 'error', task: 'TSK-108', title: 'Auth API: login and refresh-token rotation', meta: 'Failed QA 3× · $0.19',
+        defect: 'Refresh-token lookup and invalidation are not atomic, so two concurrent refreshes can both succeed.', where: 'src/api/auth/refresh.ts · lines 41–58', fix: 'wrap lookup and rotation in one SQLite transaction.' },
+      sara: { model: 'Claude Sonnet 5', kind: 'wait', task: 'TSK-113', title: 'Security audit of the auth module', meta: 'Blocked by TSK-108', wait: 'Sara starts the moment Ravi’s fix passes QA. Waiting costs nothing.', waitHref: 'Kanban.dc.html', waitCta: 'See what she is waiting on' },
+      lena: { model: 'DeepSeek V4', kind: 'idle', idle: 'Lena has been free for 6 minutes. Her board wireframes were approved at the gate.', sugId: 'TSK-116', sugTitle: 'Onboarding and empty-state copy' },
+      nora: { model: 'Claude Sonnet 5', kind: 'idle', idle: 'Nora has been free for 14 minutes, since you approved PRD v2.', sugId: 'TSK-117', sugTitle: 'README and API reference' },
+      theo: { model: 'Gemini Flash-Lite', kind: 'paused', paused: 'Benched by you until the build phase ends. Theo keeps his desk and costs nothing.', pausedHref: 'Team.dc.html', pausedCta: 'Bring Theo back' },
+      sam: { model: 'Gemini Flash-Lite', kind: 'lead', lead: 'Sam watches every desk and every card, and tells you about loops, bottlenecks and idle time before they cost you.' }
+    };
+    const BLANK = { task: '', title: '', meta: '', step: '', pct: 0, head: '', code: [], think: [], defect: '', where: '', fix: '', wait: '', waitHref: 'Kanban.dc.html', waitCta: '', idle: '', sugId: '', sugTitle: '', paused: '', pausedHref: 'Team.dc.html', pausedCta: '', lead: '' };
+    const m = team.find((x) => x.id === sel);
+    let d = Object.assign({}, BLANK, INS[sel]);
+    const tapKai = scene === 'tap' && sel === 'kai';
+    if (tapKai) d = Object.assign(d, { kind: 'wait', meta: 'Paused · waiting for you', wait: 'Kai stopped at a safe step boundary. Two uncommitted edits are on hold until you give a directive.', waitHref: 'Tap-Shoulder.dc.html', waitCta: 'Write the directive' });
+    if (frozen) d = Object.assign(d, { kind: 'paused', paused: 'Stopped at the $5.00 budget cap. Nothing is lost; work resumes the moment you raise the cap.', pausedHref: 'Budget-Frozen.dc.html', pausedCta: 'Raise the cap' });
+    const s = ST[m.st];
+    const ins = Object.assign({}, d, {
+      name: m.name, role: m.role, initial: m.initial, tint: m.tint, initialInk: m.tint === '#26304D' ? '#FFFFFF' : '#17181C',
+      ring: s.ring, halo: s.halo, stTint: s.tint, stText: s.text, stLabel: s.label,
+      pct: d.pct + '%', pctNum: String(d.pct),
+      hasTask: !!d.task, hasProgress: d.kind === 'work', noProgress: !!d.task && d.kind !== 'work', metaFg: d.kind === 'error' ? c.errInk : c.ink3,
+      isWork: d.kind === 'work', isError: d.kind === 'error', isWait: d.kind === 'wait', isIdle: d.kind === 'idle', isPaused: d.kind === 'paused', isLead: d.kind === 'lead',
+      waitBg: tapKai ? c.violet : c.btnBg, waitFg: tapKai ? '#FFFFFF' : c.ink, waitBd: tapKai ? c.violet : c.btnBd,
+      pausedBg: frozen ? c.violet : c.accent
+    });
+    const tab = this.state.tab;
+    const LC = { add: ['#7FDCA0', 'rgba(63,191,110,0.10)'], del: ['#FF8A8A', 'rgba(242,85,85,0.10)'], hunk: ['#8EA2FF', 'transparent'], ctx: ['#B4B7BF', 'transparent'] };
+    const lines = d.kind === 'work' ? (tab === 'code' ? d.code.map((l) => ({ text: l[0], fg: LC[l[1]][0], bg: LC[l[1]][1] })) : d.think.map((t) => ({ text: '› ' + t, fg: '#D5D8DE', bg: 'transparent' }))) : [];
+    const streamTabs = [{ key: 'code', label: sel === 'mia' ? 'Tests' : 'Code' }, { key: 'think', label: 'Reasoning' }].map((t) => {
+      const on = t.key === tab;
+      return { label: t.label, selected: on ? 'true' : 'false', bg: on ? c.muted : 'transparent', fg: on ? c.ink : c.ink3, pick: () => this.setState({ tab: t.key }) };
+    });
+
+    const pnl = this.state.panel;
+    const panels = [{ key: 'inspector', label: 'Inspector' }, { key: 'team', label: 'Team', count: needCount }, { key: 'activity', label: 'Activity' }].map((p) => {
+      const on = p.key === pnl;
+      return { label: p.label, selected: on ? 'true' : 'false', bg: on ? c.tabOn : 'transparent', fg: on ? c.ink : c.ink3, shadow: on ? c.tabShadow : 'none',
+        hasCount: !!p.count, count: String(p.count || ''), countAria: (p.count || 0) + ' need you', pick: () => this.setState({ panel: p.key }) };
+    });
+
+    const stepDefs = [['Discovery', 'done'], ['Blueprint', 'done'], ['gate', 'done'], [frozen ? 'Build · paused' : 'Build', 'current'], ['Verify', 'todo'], ['Deliver', 'todo']];
+    const cur = frozen ? '#8B9099' : c.accent;
+    const steps = stepDefs.map((p, i) => ({
+      gate: p[0] === 'gate', step: p[0] !== 'gate', label: p[0] === 'gate' ? '' : p[0], current: p[1] === 'current' ? 'step' : 'false',
+      dot: p[1] === 'todo' ? 'transparent' : p[1] === 'current' ? cur : c.accent, dotBd: p[1] === 'todo' ? c.todoRing : p[1] === 'current' ? cur : c.accent,
+      glow: p[1] === 'current' && !frozen ? '0 0 0 4px ' + (night ? 'rgba(71,102,234,0.25)' : 'rgba(47,85,212,0.16)') : 'none',
+      weight: p[1] === 'current' ? '600' : '500', fg: p[1] === 'todo' ? c.ink3 : p[1] === 'current' ? c.ink : c.ink2,
+      line: i < stepDefs.length - 1, lineBg: i < 3 ? c.accent : c.todoRing
+    }));
+    const SUN = 'M12 3.5V2M12 22v-1.5M3.5 12H2M22 12h-1.5M6 6 4.9 4.9M19.1 19.1 18 18M6 18l-1.1 1.1M19.1 4.9 18 6M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0';
+    const MOON = 'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z';
+    const modes = [{ key: 'day', label: 'Day lighting', icon: SUN }, { key: 'night', label: 'Night lighting', icon: MOON }].map((md) => {
+      const on = md.key === theme;
+      return { label: md.label, icon: md.icon, pressed: on ? 'true' : 'false', bg: on ? (night ? '#2A3142' : '#17181C') : 'transparent', fg: on ? '#FFFFFF' : c.ink2, pick: () => this.setState({ theme: md.key }) };
+    });
+    const ZOOM = [1, 1.12, 1.25];
+    const z = Math.max(0, Math.min(ZOOM.length - 1, this.state.zoom || 0));
+    const legend = ['idle', 'working', 'waiting', 'error', 'paused'].map((k) => ({ label: ST[k].label, ring: ST[k].ring }));
+    const toast = frozen
+      ? { title: 'Budget cap reached', sub: 'Everyone paused at $5.00', cta: 'Raise cap', href: 'Budget-Frozen.dc.html', icon: 'M9 6v12M15 6v12', ctaBg: c.violet, ctaFg: '#FFFFFF' }
+      : { title: 'Ravi is stuck on TSK-108', sub: 'Failed QA three times · 14:10', cta: 'Review', href: 'Alerts.dc.html', icon: 'M12 4 2.8 19.5h18.4zM12 10v4.5M12 17.2h.01', ctaBg: c.strongBg, ctaFg: c.strongFg };
+    const events = frozen ? [
+      { t: '14:31', who: 'Budget', what: 'hit the $5.00 cap. Every agent paused cleanly.' },
+      { t: '14:25', who: 'Sam', what: 'warned at 80% of the budget.' },
+      { t: '14:22', who: 'Mia', what: 'passed TSK-109, workspace endpoints.' },
+      { t: '14:18', who: 'Ravi', what: 'fixed TSK-108 after your directive.' }
+    ] : [
+      { t: '14:10', who: 'Mia', what: 'sent TSK-108 back to Ravi. Third rework round.' },
+      { t: '14:10', who: 'Sam', what: 'stopped automatic routing on TSK-108.' },
+      { t: '14:09', who: 'Kai', what: 'asked Omar whether task status is an enum.' },
+      { t: '14:08', who: 'Omar', what: 'started TSK-112, API contract v3.' },
+      { t: '14:05', who: 'You', what: 'hired Sara as Security Auditor.' },
+      { t: '14:02', who: 'You', what: 'approved the blueprint gate.' }
+    ];
+    return {
+      c, theme, scene, sel, rows, chips, emptyFilter: rows.length === 0,
+      budget: frozen ? 'frozen' : 'live', running: frozen ? 'false' : 'true',
+      projectSub: frozen ? 'Paused · budget cap' : 'Build · 18 min elapsed',
+      statusLine: frozen ? 'Paused at the budget cap · 13 of 17 tasks done' : scene === 'tap' ? 'Kai is paused for your directive · 6 of 17 tasks done' : 'Build phase · 18 minutes in · 6 of 17 tasks done',
+      pickAgent: (id) => this.setState({ sel: id, panel: 'inspector' }),
+      panels, showInspector: pnl === 'inspector', showTeam: pnl === 'team', showActivity: pnl === 'activity',
+      ins, lines, streamTabs, streamHead: d.kind === 'work' ? (tab === 'code' ? d.head : 'Reasoning · live') : '',
+      streamState: 'Streaming', streamFg: '#F7CB62', streamDot: '#F2B533',
+      leadStats: [{ v: '17', k: 'tasks' }, { v: frozen ? '13' : '6', k: 'done' }, { v: frozen ? '0' : '1', k: 'blocked' }],
+      liveDot: frozen ? '#8B9099' : '#2E9B55', liveLabel: frozen ? 'Paused · newest first' : 'Live · newest first',
+      steps, modes, legend, toast, events,
+      zoomScale: String(ZOOM[z]), zoomOutOff: z === 0 ? 'true' : 'false', zoomInOff: z === ZOOM.length - 1 ? 'true' : 'false',
+      zoomOutOpacity: z === 0 ? '0.4' : '1', zoomInOpacity: z === ZOOM.length - 1 ? '0.4' : '1',
+      zoomOut: () => this.setState({ zoom: Math.max(0, z - 1) }), zoomIn: () => this.setState({ zoom: Math.min(ZOOM.length - 1, z + 1) })
+    };
+  }
+}
+</script>
+</body>
+</html>

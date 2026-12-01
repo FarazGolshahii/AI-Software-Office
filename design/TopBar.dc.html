@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Top bar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<header style="min-height: 56px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 8px 16px; background: {{k.bg}}; border-bottom: 1px solid {{k.bd}}; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: {{k.ink}}; font-size: 14px; line-height: 20px">
+
+<div style="display: flex; align-items: center; gap: 12px; min-width: 0">
+<a href="Main.dc.html" aria-label="AI Office — back to the floor" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: {{k.ink}}">
+<span style="flex: none; width: 28px; height: 28px; border-radius: 8px; background: {{k.logoBg}}; display: flex; align-items: center; justify-content: center">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7.4 15H3V3h12v12h-3.4" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><rect x="5.6" y="5.6" width="2.6" height="2.6" rx="0.6" fill="#FFFFFF"></rect><rect x="9.8" y="5.6" width="2.6" height="2.6" rx="0.6" fill="#E3A008"></rect><rect x="5.6" y="9.8" width="2.6" height="2.6" rx="0.6" fill="#FFFFFF"></rect><rect x="9.8" y="9.8" width="2.6" height="2.6" rx="0.6" fill="#FFFFFF"></rect></svg>
+</span>
+<span style="font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap">AI Office</span>
+</a>
+<span aria-hidden="true" style="width: 1px; height: 24px; background: {{k.bd}}"></span>
+<a href="Kickoff.dc.html" aria-label="Switch project or start a new one" style="display: flex; align-items: center; gap: 8px; padding: 4px 8px; margin-left: -4px; border-radius: 8px; text-decoration: none; color: {{k.ink}}; min-width: 0">
+<span style="display: flex; flex-direction: column; line-height: 16px; min-width: 0">
+<span style="font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{project}}</span>
+<span style="font-size: 11.5px; color: {{k.ink3}}; white-space: nowrap">{{sub}}</span>
+</span>
+<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; fill: none; stroke: {{k.ink3}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M6 9l6 6 6-6"></path></svg>
+</a>
+</div>
+
+<nav aria-label="Primary" style="display: flex; align-items: center; gap: 2px; flex-wrap: wrap">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<a href="{{t.href}}" aria-current="{{t.current}}" style="height: 36px; display: flex; align-items: center; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 13.5px; white-space: nowrap; font-weight: {{t.weight}}; color: {{t.fg}}; background: {{t.bg}}">{{t.label}}</a>
+</sc-for>
+</nav>
+
+<div aria-hidden="true" style="flex: 1 1 0px"></div>
+
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+<button type="button" aria-label="{{runAria}}" style="flex: none; width: 36px; height: 36px; box-sizing: border-box; border: 1px solid {{k.btnBd}}; border-radius: 8px; background: {{k.btnBg}}; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<sc-if value="{{isRunning}}" hint-placeholder-val="{{true}}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: {{k.icon}}; stroke-width: 2; stroke-linecap: round"><path d="M9 6v12M15 6v12"></path></svg></sc-if>
+<sc-if value="{{isStopped}}" hint-placeholder-val="{{false}}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: {{k.icon}}; stroke: {{k.icon}}; stroke-width: 1.5; stroke-linejoin: round"><path d="M8 5.5v13l10.5-6.5z"></path></svg></sc-if>
+</button>
+
+<a href="Budget.dc.html" aria-label="{{gaugeAria}}" style="flex: none; width: 212px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 12px; border: 1px solid {{k.bd}}; border-radius: 8px; text-decoration: none; color: {{k.ink}}; background: {{k.btnBg}}">
+<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; fill: none; stroke: {{k.icon2}}; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round"><path d="M4 7h15a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 19 20H5.5A1.5 1.5 0 0 1 4 18.5z"></path><path d="M4 7V6.2A2.2 2.2 0 0 1 6.2 4H16"></path><path d="M16.5 13.5h.01"></path></svg>
+<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+<span style="display: flex; align-items: baseline; justify-content: space-between; gap: 6px; font-size: 12px; line-height: 14px; white-space: nowrap">
+<span><strong style="font-weight: 600; font-size: 13px">{{spent}}</strong><span style="color: {{k.ink3}}"> / {{limit}}</span></span>
+<span style="font-weight: 500; color: {{noteColor}}">{{note}}</span>
+</span>
+<span style="display: block; height: 4px; border-radius: 999px; background: {{track}}; overflow: hidden"><span style="display: block; height: 4px; border-radius: 999px; width: {{pct}}%; background: {{fill}}"></span></span>
+</span>
+</a>
+
+<a href="Alerts.dc.html" aria-label="Alerts, {{alerts}} need you" style="position: relative; flex: none; width: 36px; height: 36px; box-sizing: border-box; border: 1px solid {{k.btnBd}}; border-radius: 8px; display: flex; align-items: center; justify-content: center; text-decoration: none; background: {{k.btnBg}}">
+<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: {{k.icon}}; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z"></path><path d="M10 20.5h4"></path></svg>
+<sc-if value="{{hasAlerts}}" hint-placeholder-val="{{true}}"><span style="position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; box-sizing: border-box; padding: 0 4px; border-radius: 999px; border: 2px solid {{k.bg}}; background: #C42828; color: #FFFFFF; font-size: 10px; font-weight: 700; line-height: 14px; text-align: center">{{alerts}}</span></sc-if>
+</a>
+
+<a href="Standup.dc.html" style="flex: none; height: 36px; box-sizing: border-box; display: flex; align-items: center; gap: 6px; padding: 0 12px; border: 1px solid {{k.btnBd}}; border-radius: 8px; background: {{k.btnBg}}; color: {{k.ink}}; text-decoration: none; font-size: 13px; font-weight: 500; white-space: nowrap">
+<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: {{k.icon}}; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round"><path d="M5 5h14v10H9.5L5 19z"></path><path d="M10.2 8.6a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1"></path><path d="M12 13.3h.01"></path></svg>Ask Scrum Master</a>
+
+<a href="Hire-Identity.dc.html" style="flex: none; height: 36px; box-sizing: border-box; display: flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 8px; background: {{k.primary}}; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap">
+<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #FFFFFF; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M14.5 19c0-2.8-2.5-5-5.5-5s-5.5 2.2-5.5 5"></path><path d="M9 11a3.3 3.3 0 1 0 0-6.6A3.3 3.3 0 0 0 9 11z"></path><path d="M19 8v6M16 11h6"></path></svg>Hire agent</a>
+
+<a href="Settings.dc.html" aria-label="Settings" style="flex: none; width: 36px; height: 36px; box-sizing: border-box; border: 1px solid {{k.btnBd}}; border-radius: 8px; display: flex; align-items: center; justify-content: center; text-decoration: none; background: {{k.btnBg}}">
+<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: {{k.icon}}; stroke-width: 1.75; stroke-linecap: round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path><path d="M15 5v4M9 15v4"></path></svg>
+</a>
+</div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["office","board","library","costs","team","none"],"default":"office"},"budget":{"editor":"enum","options":["live","draft","gate","warning","frozen","done"],"default":"live"},"theme":{"editor":"enum","options":["day","night"],"default":"day"},"alerts":{"editor":null,"default":"3"},"running":{"editor":null,"default":"true"},"project":{"editor":null,"default":"Task Management SaaS MVP"},"sub":{"editor":null,"default":"Build · 18 min elapsed"},"$preview":{"width":1440,"height":56}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'office';
+    const budget = this.props.budget ?? 'live';
+    const night = (this.props.theme ?? 'day') === 'night';
+    const running = String(this.props.running ?? 'true') !== 'false';
+    const k = night ? {
+      bg: '#14171D', bd: '#262B36', ink: '#EEEEF0', ink2: '#B4B7BF', ink3: '#8B8F99', tabOn: '#262B36', btnBd: '#343A47', btnBg: '#1A1E26',
+      icon: '#EEEEF0', icon2: '#B4B7BF', logoBg: '#2A3142', primary: '#4766EA'
+    } : {
+      bg: '#FFFFFF', bd: '#E8E5DE', ink: '#17181C', ink2: '#4A4C55', ink3: '#63656E', tabOn: '#EFEDE7', btnBd: '#DAD6CC', btnBg: '#FFFFFF',
+      icon: '#17181C', icon2: '#4A4C55', logoBg: '#17181C', primary: '#2F55D4'
+    };
+    const defs = [
+      { key: 'office', label: 'Office', href: 'Main.dc.html' },
+      { key: 'board', label: 'Board', href: 'Kanban.dc.html' },
+      { key: 'library', label: 'Library', href: 'Library.dc.html' },
+      { key: 'costs', label: 'Costs', href: 'Budget.dc.html' },
+      { key: 'team', label: 'Team', href: 'Team.dc.html' }
+    ];
+    const tabs = defs.map((d) => {
+      const on = d.key === active;
+      return { label: d.label, href: d.href, current: on ? 'page' : 'false', weight: on ? '600' : '500', fg: on ? k.ink : k.ink2, bg: on ? k.tabOn : 'transparent' };
+    });
+    const blue = night ? { fill: '#8EA2FF', track: '#24305C' } : { fill: '#2F55D4', track: '#DCE4FB' };
+    const G = {
+      live:    { spent: '$1.42', limit: '$5.00', pct: 28,  fill: blue.fill, track: blue.track, note: '$4.56/h',     noteColor: k.ink3 },
+      draft:   { spent: '$0.00', limit: '$5.00', pct: 0,   fill: blue.fill, track: blue.track, note: 'Not started', noteColor: k.ink3 },
+      gate:    { spent: '$0.61', limit: '$5.00', pct: 12,  fill: blue.fill, track: blue.track, note: 'On hold',     noteColor: night ? '#B79CFF' : '#6236BE' },
+      warning: { spent: '$4.12', limit: '$5.00', pct: 82,  fill: night ? '#F2B533' : '#E3A008', track: night ? '#3D3214' : '#FBEBC2', note: 'Soft cap 80%', noteColor: night ? '#F7CB62' : '#7F5600' },
+      frozen:  { spent: '$5.00', limit: '$5.00', pct: 100, fill: night ? '#F25555' : '#D63030', track: night ? '#3B1717' : '#F8D3D3', note: 'Paused',      noteColor: night ? '#FF8A8A' : '#A31919' },
+      done:    { spent: '$2.85', limit: '$5.00', pct: 57,  fill: blue.fill, track: blue.track, note: 'Complete',    noteColor: night ? '#7FDCA0' : '#1C6B3A' }
+    };
+    const g = G[budget] || G.live;
+    return {
+      k, tabs,
+      project: this.props.project ?? 'Task Management SaaS MVP',
+      sub: this.props.sub ?? 'Build · 18 min elapsed',
+      alerts: this.props.alerts ?? '3',
+      hasAlerts: String(this.props.alerts ?? '3') !== '0',
+      isRunning: running, isStopped: !running,
+      runAria: running ? 'Pause all agents' : 'Resume all agents',
+      spent: g.spent, limit: g.limit, pct: g.pct, fill: g.fill, track: g.track, note: g.note, noteColor: g.noteColor,
+      gaugeAria: 'Budget: ' + g.spent + ' of ' + g.limit + ' spent, ' + g.pct + ' percent. Open costs'
+    };
+  }
+}
+</script>
+</body>
+</html>

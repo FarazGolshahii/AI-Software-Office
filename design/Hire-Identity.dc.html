@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hire · Identity and desk</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; min-height: 100vh; overflow: hidden; background: #F4F3EF; color: #17181C; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; line-height: 20px">
+<div style="position: absolute; inset: 0; overflow: hidden"><dc-import name="Main" hint-size="100%,900px"></dc-import></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(23,24,28,0.42)"></div>
+<div style="position: absolute; inset: 0; overflow: auto; display: flex; align-items: flex-start; justify-content: center; padding: 40px 16px 24px; box-sizing: border-box">
+<section role="dialog" aria-modal="true" aria-labelledby="hire-title" style="width: 1080px; max-width: 100%; box-sizing: border-box; background: #FFFFFF; border-radius: 16px; box-shadow: 0 24px 64px rgba(23,24,28,0.22), 0 4px 12px rgba(23,24,28,0.08); display: flex; flex-direction: column">
+
+<header style="display: flex; align-items: center; gap: 12px; padding: 16px 22px 10px">
+<div style="flex: 1 1 auto; min-width: 0">
+<h2 id="hire-title" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">Hire an employee</h2>
+<p style="margin: 0; font-size: 12.5px; color: #63656E">Draft saved 14:04 · nothing is spent until the desk is filled</p>
+</div>
+<a href="Main.dc.html" aria-label="Close without hiring" style="flex: none; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 8px; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #4A4C55; stroke-width: 1.9; stroke-linecap: round"><path d="M6 6l12 12M18 6 6 18"></path></svg></a>
+</header>
+<nav aria-label="Hiring steps" style="display: flex; gap: 2px; padding: 0 14px; border-bottom: 1px solid #E8E5DE; overflow-x: auto">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<a href="{{t.href}}" aria-current="{{t.current}}" style="flex: none; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 10px; border-bottom: 2px solid {{t.line}}; margin-bottom: -1px; text-decoration: none; color: {{t.fg}}; font-size: 13px; font-weight: {{t.weight}}; white-space: nowrap"><span style="width: 20px; height: 20px; border-radius: 999px; background: {{t.numBg}}; color: {{t.numFg}}; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">{{t.n}}</span>{{t.label}}</a>
+</sc-for>
+</nav>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 22px; padding: 18px 22px 20px">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+
+<fieldset style="margin: 0; padding: 0; border: 0">
+<legend style="padding: 0; margin-bottom: 8px; font-size: 13px; font-weight: 600">Start from</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{templates}}" as="p" hint-placeholder-count="10">
+<button type="button" onClick="{{p.pick}}" aria-pressed="{{p.pressed}}" style="height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: {{p.fg}}; font-family: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer">{{p.label}}</button>
+</sc-for>
+</div>
+<p style="margin: 8px 0 0; font-size: 12px; color: #63656E">Templates only fill in the next tabs. Every field stays yours to rewrite.</p>
+</fieldset>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 14px 16px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="h-name" style="font-size: 13px; font-weight: 600">Name</label><input id="h-name" type="text" value="Sara" style="height: 38px; box-sizing: border-box; padding: 0 12px; border: 1px solid #8A867B; border-radius: 8px; font-family: inherit; font-size: 14px; color: #17181C"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="h-title" style="font-size: 13px; font-weight: 600">Job title</label><input id="h-title" type="text" value="Security &amp; Auth Lead" style="height: 38px; box-sizing: border-box; padding: 0 12px; border: 1px solid #8A867B; border-radius: 8px; font-family: inherit; font-size: 14px; color: #17181C"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="h-key" style="font-size: 13px; font-weight: 600">Role key</label><input id="h-key" type="text" value="SECURITY_AUDITOR" style="height: 38px; box-sizing: border-box; padding: 0 12px; border: 1px solid #8A867B; border-radius: 8px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 13px; color: #17181C"><span style="font-size: 12px; color: #63656E">Routing rules and board cards refer to this key.</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="h-cat" style="font-size: 13px; font-weight: 600">Group</label><select id="h-cat" style="height: 38px; box-sizing: border-box; padding: 0 10px; border: 1px solid #8A867B; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 14px; color: #17181C"><option>Engineering / Security</option><option>Engineering / Frontend</option><option>Engineering / Backend</option><option>Product</option><option>Design</option><option>Quality</option><option>Operations</option><option>Docs</option></select></div>
+</div>
+
+<fieldset style="margin: 0; padding: 0; border: 0">
+<legend style="padding: 0; margin-bottom: 8px; font-size: 13px; font-weight: 600">Avatar color</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{tints}}" as="c" hint-placeholder-count="8">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" aria-label="{{c.name}}" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: 999px; border: 2px solid {{c.ring}}; padding: 3px; background: #FFFFFF; cursor: pointer"><span style="display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px; background: {{c.hex}}; font-size: 14px; font-weight: 600; color: #17181C">S</span></button>
+</sc-for>
+</div>
+</fieldset>
+</div>
+
+<aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<section aria-labelledby="seat-h" style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><h3 id="seat-h" style="margin: 0; font-size: 13px; font-weight: 600">Desk on the floor</h3><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">{{seatCoords}}</span></div>
+<div style="padding: 10px; border-radius: 12px; background: #F1EEE7; border: 1px solid #E2DED5; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{seats}}" as="s" hint-placeholder-count="10">
+<sc-if value="{{s.taken}}" hint-placeholder-val="{{true}}"><span title="{{s.who}}" style="height: 44px; border-radius: 6px; background: #FFFFFF; border: 1px solid #D2CDC1; display: flex; align-items: center; justify-content: center"><span style="width: 24px; height: 24px; border-radius: 999px; background: {{s.tint}}; color: {{s.ink}}; display: flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 600">{{s.initial}}</span></span></sc-if>
+<sc-if value="{{s.open}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" aria-label="{{s.aria}}" style="height: 44px; box-sizing: border-box; border-radius: 6px; border: 1.5px dashed {{s.bd}}; background: {{s.bg}}; display: flex; align-items: center; justify-content: center; font-family: inherit; font-size: 11px; font-weight: 600; color: {{s.fg}}; cursor: pointer">{{s.label}}</button></sc-if>
+</sc-for>
+</div>
+<span style="font-size: 12px; color: #63656E">Past 12 employees the office adds a new wing automatically.</span>
+</section>
+
+<section aria-labelledby="pv-h" style="border: 1px solid #E8E5DE; border-radius: 12px; padding: 14px; background: #F8F7F4; display: flex; flex-direction: column; gap: 12px">
+<h3 id="pv-h" style="margin: 0; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Desk preview</h3>
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="flex: none; display: block; width: 46px; height: 46px; box-sizing: border-box; border-radius: 999px; border: 3px solid #2E9B55; padding: 2px; background: #FFFFFF"><span style="display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 999px; background: {{tint}}; font-size: 15px; font-weight: 600">S</span></span>
+<span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 14px; font-weight: 600">Sara <span style="font-weight: 400; color: #4A4C55">· Security &amp; Auth Lead</span></span><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">SECURITY_AUDITOR</span></span>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 6px 10px; font-size: 12.5px; line-height: 18px">
+<dt style="color: #4A4C55">Template</dt><dd style="margin: 0">{{template}}</dd>
+<dt style="color: #4A4C55">Model</dt><dd style="margin: 0">Claude Sonnet 5</dd>
+<dt style="color: #4A4C55">Hands off to</dt><dd style="margin: 0">Mia, or back to the sender</dd>
+<dt style="color: #4A4C55">Desk</dt><dd style="margin: 0">{{seatName}}</dd>
+</dl>
+</section>
+</aside>
+</div>
+
+<footer style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 22px; border-top: 1px solid #E8E5DE">
+<button type="button" style="height: 38px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; font-family: inherit; font-size: 13px; font-weight: 500; color: #2846C2; cursor: pointer">Save as template</button>
+<span style="flex: 1 1 auto; font-size: 12.5px; color: #63656E; text-align: right">Step 1 of 5</span>
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border: 1px solid #DAD6CC; border-radius: 8px; color: #17181C; font-size: 13px; font-weight: 500; text-decoration: none">Cancel</a>
+<a href="Hire-Prompt.dc.html" style="display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 16px; border-radius: 8px; background: #2F55D4; color: #FFFFFF; font-size: 13px; font-weight: 600; text-decoration: none">Next: Prompt &amp; duties<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #FFFFFF; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</footer>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tpl: 'Security Auditor', tint: '#F6DADF', seat: 'e1' };
+  }
+  renderVals() {
+    const st = this.state;
+    const cur = 0;
+    const T = [['Identity & desk', 'Hire-Identity.dc.html'], ['Prompt & duties', 'Hire-Prompt.dc.html'], ['Collaboration & routing', 'Hire-Routing.dc.html'], ['Model & cost', 'Hire-Model.dc.html'], ['Tools & permissions', 'Hire-Tools.dc.html']];
+    const tabs = T.map((t, i) => ({ n: String(i + 1), label: t[0], href: t[1], current: i === cur ? 'step' : 'false', line: i === cur ? '#2F55D4' : 'transparent', fg: i === cur ? '#17181C' : '#4A4C55', weight: i === cur ? '600' : '500',
+      numBg: i < cur ? '#E9EEFD' : i === cur ? '#2F55D4' : '#EFEDE7', numFg: i < cur ? '#2846C2' : i === cur ? '#FFFFFF' : '#4A4C55' }));
+    const templates = ['Blank', 'PM Analyst', 'Architect', 'UI Designer', 'Frontend Dev', 'Backend Dev', 'QA Tester', 'Security Auditor', 'DevOps', 'Technical Writer'].map((l) => {
+      const on = l === st.tpl;
+      return { label: l, pressed: on ? 'true' : 'false', bd: on ? '#17181C' : '#DAD6CC', bg: on ? '#17181C' : '#FFFFFF', fg: on ? '#FFFFFF' : '#17181C', pick: () => this.setState({ tpl: l }) };
+    });
+    const tints = [['Rose', '#F6DADF'], ['Sky', '#DDE7FB'], ['Teal', '#D8EEF1'], ['Sage', '#E3EAD6'], ['Sand', '#F6E4CF'], ['Lavender', '#E6E0FA'], ['Pink', '#FADFEA'], ['Stone', '#E9E4D8']].map((c) => {
+      const on = c[1] === st.tint;
+      return { name: c[0], hex: c[1], pressed: on ? 'true' : 'false', ring: on ? '#2F55D4' : 'transparent', pick: () => this.setState({ tint: c[1] }) };
+    });
+    const who = [['N', '#DDE7FB', 'Nora'], ['O', '#E6E0FA', 'Omar'], ['L', '#FADFEA', 'Lena'], ['T', '#E9E4D8', 'Theo'], null, ['K', '#D8EEF1', 'Kai'], ['R', '#E3EAD6', 'Ravi'], ['M', '#F6E4CF', 'Mia'], ['S', '#26304D', 'Sam'], null];
+    let openN = 0;
+    const seats = who.map((w) => {
+      if (w) return { taken: true, open: false, initial: w[0], tint: w[1], ink: w[1] === '#26304D' ? '#FFFFFF' : '#17181C', who: w[2] };
+      openN += 1;
+      const id = 'e' + openN, on = id === st.seat;
+      return { taken: false, open: true, label: on ? 'Sara' : 'Open', pressed: on ? 'true' : 'false', aria: 'East wing, seat ' + openN,
+        bd: on ? '#2F55D4' : '#A8A397', bg: on ? '#E9EEFD' : 'rgba(255,255,255,0.55)', fg: on ? '#2846C2' : '#4A4C55', pick: () => this.setState({ seat: id }) };
+    });
+    const n = st.seat === 'e1' ? 1 : 2;
+    return {
+      tabs, templates, tints, seats, tint: st.tint, template: st.tpl,
+      seatName: 'East wing, seat ' + n, seatCoords: n === 1 ? 'x 14 · y 8' : 'x 14 · y 10'
+    };
+  }
+}
+</script>
+</body>
+</html>

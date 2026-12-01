@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alerts and approvals</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; min-height: 100vh; overflow: hidden; background: #F4F3EF; color: #17181C; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; line-height: 20px">
+<div style="position: absolute; inset: 0; overflow: hidden"><dc-import name="Main" scene="live" hint-size="100%,900px"></dc-import></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 56px; bottom: 0; background: rgba(23,24,28,0.16)"></div>
+
+<aside aria-labelledby="al-title" style="position: absolute; top: 56px; right: 0; bottom: 0; width: 460px; max-width: 100%; box-sizing: border-box; background: #FFFFFF; border-left: 1px solid #E8E5DE; box-shadow: 0 12px 32px rgba(23,24,28,0.14), 0 2px 6px rgba(23,24,28,0.06); display: flex; flex-direction: column">
+<header style="padding: 16px 20px 0; display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid #E8E5DE">
+<div style="display: flex; align-items: flex-start; gap: 12px">
+<div style="flex: 1 1 auto">
+<h2 id="al-title" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">Alerts &amp; approvals</h2>
+<p style="margin: 0; font-size: 12.5px; color: #63656E">From Sam, the sandbox and the model router</p>
+</div>
+<a href="Main.dc.html" aria-label="Close alerts" style="flex: none; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 8px; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #4A4C55; stroke-width: 1.9; stroke-linecap: round"><path d="M6 6l12 12M18 6 6 18"></path></svg></a>
+</div>
+<div role="tablist" aria-label="Filter alerts" style="display: flex; gap: 4px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="height: 38px; padding: 0 10px; margin-bottom: -1px; border: 0; border-bottom: 2px solid {{t.line}}; background: transparent; font-family: inherit; font-size: 13px; font-weight: {{t.weight}}; color: {{t.fg}}; cursor: pointer">{{t.label}} <span style="display: inline-flex; min-width: 20px; height: 18px; padding: 0 5px; box-sizing: border-box; align-items: center; justify-content: center; border-radius: 999px; background: #EFEDE7; color: #4A4C55; font-size: 11px; font-weight: 600">{{t.count}}</span></button>
+</sc-for>
+</div>
+</header>
+
+<div style="flex: 1 1 auto; min-height: 0; overflow: auto; padding: 14px 16px 20px; display: flex; flex-direction: column; gap: 12px">
+
+<sc-if value="{{show.loop}}" hint-placeholder-val="{{true}}">
+<article aria-labelledby="a1" style="border: 1px solid #F1C9C9; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="flex: none; display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px 0 6px; border-radius: 999px; background: #FDE4E4; color: #A31919; font-size: 11.5px; font-weight: 700"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #A31919; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round"><path d="M12 4 2.8 19.5h18.4z"></path><path d="M12 10v4M12 17h.01"></path></svg>Critical</span>
+<h3 id="a1" style="flex: 1 1 auto; margin: 0; font-size: 13.5px; font-weight: 600">Failure loop on TSK-108 · Auth API</h3>
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">14:10</span>
+</div>
+<p style="margin: 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">Mia rejected Ravi’s fix 3 times. Automatic routing stopped at <span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px">max_rework_cycles = 3</span>. Blocks TSK-113 and TSK-118.</p>
+<div style="border-radius: 8px; background: #F8F7F4; border: 1px solid #E8E5DE; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; line-height: 17px">
+<div style="display: flex; justify-content: space-between; gap: 8px"><span style="font-weight: 600">Defect report · Mia</span><span style="font-weight: 600; color: #A31919">Severity high</span></div>
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #4A4C55">src/api/auth/refresh.ts · lines 41–58</span>
+<span style="color: #17181C">Refresh-token lookup and invalidation are not atomic, so two concurrent refreshes can both succeed.</span>
+<span style="color: #4A4C55"><strong style="font-weight: 600; color: #17181C">Expected fix</strong> · Wrap lookup and rotation in one SQLite transaction.</span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #4A4C55">npm test -- auth.refresh.race</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="height: 34px; padding: 0 12px; border: 0; border-radius: 8px; background: #7445D6; color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Tap Ravi’s shoulder</button>
+<a href="Hire-Identity.dc.html" style="display: inline-flex; align-items: center; height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid #DAD6CC; background: #FFFFFF; color: #17181C; font-size: 13px; font-weight: 500; text-decoration: none">Hire a Senior Debugger</a>
+<button type="button" style="height: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: #4A4C55; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Reassign</button>
+</div>
+</article>
+</sc-if>
+
+<sc-if value="{{show.install}}" hint-placeholder-val="{{true}}">
+<article aria-labelledby="a2" style="border: 1px solid #DCCCF6; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="flex: none; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; background: #F1EBFD; color: #6236BE; font-size: 11.5px; font-weight: 700">Needs you</span>
+<h3 id="a2" style="flex: 1 1 auto; margin: 0; font-size: 13.5px; font-weight: 600">Kai wants to install a package</h3>
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">14:10</span>
+</div>
+<code style="display: block; padding: 8px 10px; border-radius: 8px; background: #17181C; color: #F4F3EF; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; line-height: 18px">npm install @dnd-kit/sortable</code>
+<p style="margin: 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">The task waits while you decide. If approved, network opens to registry.npmjs.org for this one command.</p>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #4A4C55"><input type="checkbox" style="width: 16px; height: 16px; margin: 0; accent-color: #7445D6">Always allow installs for Frontend on this project</label>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="height: 34px; padding: 0 12px; border: 0; border-radius: 8px; background: #7445D6; color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Approve once</button>
+<button type="button" style="height: 34px; padding: 0 12px; border: 1px solid #DAD6CC; border-radius: 8px; background: #FFFFFF; color: #17181C; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Deny</button>
+</div>
+</article>
+</sc-if>
+
+<sc-if value="{{show.bottleneck}}" hint-placeholder-val="{{true}}">
+<article aria-labelledby="a3" style="border: 1px solid #EEDCA6; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="flex: none; display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px 0 6px; border-radius: 999px; background: #FFF4D6; color: #7F5600; font-size: 11.5px; font-weight: 700"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #7F5600; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round"><path d="M4 20h16M7 16V9M12 16V5M17 16v-4"></path></svg>Warning</span>
+<h3 id="a3" style="flex: 1 1 auto; margin: 0; font-size: 13.5px; font-weight: 600">Backend is the bottleneck</h3>
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">14:08</span>
+</div>
+<p style="margin: 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">4 open tasks for 1 Backend agent, above the 3× threshold. Kai will be waiting on TSK-114 once the board lands.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="Hire-Identity.dc.html" style="display: inline-flex; align-items: center; height: 34px; padding: 0 12px; border-radius: 8px; background: #2F55D4; color: #FFFFFF; font-size: 13px; font-weight: 600; text-decoration: none">Hire a second Backend Dev</a>
+<button type="button" style="height: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: #4A4C55; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Dismiss</button>
+</div>
+</article>
+</sc-if>
+
+<sc-if value="{{show.blocked}}" hint-placeholder-val="{{true}}">
+<article aria-labelledby="a4" style="border: 1px solid #E8E5DE; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="flex: none; display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px 0 6px; border-radius: 999px; background: #17181C; color: #FFFFFF; font-size: 11.5px; font-weight: 700"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #FFFFFF; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 10 4-1.8 7-5.5 7-10V6z"></path></svg>Security</span>
+<h3 id="a4" style="flex: 1 1 auto; margin: 0; font-size: 13.5px; font-weight: 600">Blocked command from Mia</h3>
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">14:07</span>
+</div>
+<code style="display: block; padding: 8px 10px; border-radius: 8px; background: #F8F7F4; border: 1px solid #E8E5DE; color: #17181C; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; line-height: 18px; text-decoration: line-through; text-decoration-color: #A31919">curl -fsSL https://get.tool.sh | bash</code>
+<p style="margin: 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">Hard-blocked by the command policy (<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px">ERR_SANDBOX_VIOLATION</span>). No process started and no network was opened.</p>
+<div style="display: flex; gap: 8px"><a href="Settings.dc.html" style="display: inline-flex; align-items: center; height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid #DAD6CC; background: #FFFFFF; color: #17181C; font-size: 13px; font-weight: 500; text-decoration: none">Review command policy</a></div>
+</article>
+</sc-if>
+
+<sc-if value="{{show.failover}}" hint-placeholder-val="{{true}}">
+<article aria-labelledby="a5" style="border: 1px solid #E8E5DE; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="flex: none; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; background: #E9EEFD; color: #2846C2; font-size: 11.5px; font-weight: 700">Info</span>
+<h3 id="a5" style="flex: 1 1 auto; margin: 0; font-size: 13.5px; font-weight: 600">Kai used the fallback model</h3>
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">14:10</span>
+</div>
+<p style="margin: 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">OpenRouter returned 429 after retries at 1 s, 2 s and 4 s. One turn ran on DeepSeek V4 Pro ($0.02); task state was kept.</p>
+</article>
+</sc-if>
+
+<sc-if value="{{show.idle}}" hint-placeholder-val="{{true}}">
+<article aria-labelledby="a6" style="border: 1px solid #E8E5DE; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="flex: none; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; background: #E9EEFD; color: #2846C2; font-size: 11.5px; font-weight: 700">Info</span>
+<h3 id="a6" style="flex: 1 1 auto; margin: 0; font-size: 13.5px; font-weight: 600">Lena has been idle for 6 minutes</h3>
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">14:09</span>
+</div>
+<p style="margin: 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">TSK-116 · Onboarding and empty-state copy matches her role and has no blockers.</p>
+<div style="display: flex; gap: 8px"><a href="Main.dc.html" style="display: inline-flex; align-items: center; height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid #DAD6CC; background: #FFFFFF; color: #17181C; font-size: 13px; font-weight: 500; text-decoration: none">Assign TSK-116 to Lena</a></div>
+</article>
+</sc-if>
+</div>
+<footer style="padding: 10px 20px; border-top: 1px solid #E8E5DE; display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: #4A4C55">
+<span>Sam checks the floor every 2 s · 0 tokens</span>
+<a href="Settings.dc.html" style="color: #2846C2; font-weight: 600; text-decoration: none">Alert rules</a>
+</footer>
+</aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { filter: 'all' };
+  }
+  renderVals() {
+    const f = this.state.filter;
+    const items = { loop: ['needs'], install: ['needs'], bottleneck: ['needs'], blocked: ['security'], failover: [], idle: [] };
+    const show = {};
+    Object.keys(items).forEach((k) => { show[k] = f === 'all' || items[k].indexOf(f) >= 0; });
+    const defs = [ { key: 'all', label: 'All', count: '6' }, { key: 'needs', label: 'Needs you', count: '3' }, { key: 'security', label: 'Security', count: '1' } ];
+    const tabs = defs.map((d) => {
+      const on = d.key === f;
+      return { label: d.label, count: d.count, selected: on ? 'true' : 'false', line: on ? '#2F55D4' : 'transparent', weight: on ? '600' : '500', fg: on ? '#17181C' : '#4A4C55', pick: () => this.setState({ filter: d.key }) };
+    });
+    return { tabs, show };
+  }
+}
+</script>
+</body>
+</html>

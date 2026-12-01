@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shared library</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F4F3EF; color: #17181C; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; line-height: 20px">
+<dc-import name="TopBar" active="library" budget="live" hint-size="100%,56px"></dc-import>
+<main style="flex: 1 1 auto; box-sizing: border-box; width: 100%; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 16px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+<div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.01em">Shared library</h1>
+<p style="margin: 2px 0 0; font-size: 13px; color: #4A4C55">The bookshelf on the floor. Pinned docs ride along in every agent’s context; the code index answers everything else.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<label style="position: relative; display: flex; align-items: center; width: 280px; max-width: 100%">
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Search docs and code</span>
+<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: 10px; fill: none; stroke: #63656E; stroke-width: 1.9; stroke-linecap: round"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+<input type="search" placeholder="Search docs and code" style="width: 100%; height: 36px; box-sizing: border-box; padding: 0 10px 0 34px; border: 1px solid #8A867B; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 13px; color: #17181C">
+</label>
+<button type="button" style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border: 1px solid #DAD6CC; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 500; color: #17181C; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #17181C; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round"><path d="M12 16V4M7 9l5-5 5 5"></path><path d="M4 16v3.5h16V16"></path></svg>Add a document</button>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px">
+
+<nav aria-label="Documents" style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<section style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0 0 2px; padding: 0 8px; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">{{g.label}}</h2>
+<sc-for list="{{g.docs}}" as="d" hint-placeholder-count="3">
+<button type="button" onClick="{{d.pick}}" aria-pressed="{{d.pressed}}" style="display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box; padding: 8px; text-align: left; border-radius: 10px; border: 1px solid {{d.bd}}; background: {{d.bg}}; box-shadow: {{d.shadow}}; font-family: inherit; color: #17181C; cursor: pointer">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 8px; background: {{d.iconBg}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: {{d.iconFg}}; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg></span>
+<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column">
+<span style="font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{d.name}}</span>
+<span style="font-size: 12px; line-height: 16px; color: #63656E; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{d.meta}}</span>
+</span>
+<sc-if value="{{d.isDraft}}" hint-placeholder-val="{{false}}"><span style="flex: none; height: 20px; padding: 0 7px; border-radius: 999px; background: #FFF4D6; color: #7F5600; font-size: 11px; font-weight: 600; line-height: 20px">Draft</span></sc-if>
+</button>
+</sc-for>
+</section>
+</sc-for>
+</nav>
+
+<article aria-labelledby="doc-title" style="flex: 999 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 14px; box-shadow: 0 1px 2px rgba(23,24,28,0.05); display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid #E8E5DE">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: #63656E">{{doc.path}}</span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<h2 id="doc-title" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">{{doc.title}}</h2>
+<span style="display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; background: {{doc.stBg}}; color: {{doc.stFg}}; font-size: 11.5px; font-weight: 600">{{doc.status}}</span>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<label for="doc-ver" style="font-size: 12px; color: #4A4C55">Version</label>
+<select id="doc-ver" style="height: 32px; box-sizing: border-box; padding: 0 8px; border: 1px solid #8A867B; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 13px; color: #17181C">
+<sc-for list="{{doc.revs}}" as="r" hint-placeholder-count="2"><option>{{r.ver}}</option></sc-for>
+</select>
+<button type="button" aria-pressed="{{doc.pinnedAttr}}" style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid {{doc.pinBd}}; background: {{doc.pinBg}}; color: {{doc.pinFg}}; font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M9 4h6l-1 6 3 3H7l3-3z"></path><path d="M12 13v7"></path></svg>{{doc.pinLabel}}</button>
+<button type="button" style="height: 32px; padding: 0 10px; border: 1px solid #DAD6CC; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 12.5px; font-weight: 500; color: #17181C; cursor: pointer">Open in workspace</button>
+</div>
+</header>
+<div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 10px; max-width: 760px">
+<sc-for list="{{doc.blocks}}" as="b" hint-placeholder-count="6">
+<sc-if value="{{b.isH}}" hint-placeholder-val="{{false}}"><h3 style="margin: 8px 0 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 15px; line-height: 22px; font-weight: 600">{{b.text}}</h3></sc-if>
+<sc-if value="{{b.isP}}" hint-placeholder-val="{{true}}"><p style="margin: 0; font-size: 14px; line-height: 22px; color: #17181C; text-wrap: pretty">{{b.text}}</p></sc-if>
+<sc-if value="{{b.isLi}}" hint-placeholder-val="{{false}}"><div style="display: flex; gap: 10px; font-size: 14px; line-height: 22px"><span aria-hidden="true" style="flex: none; width: 5px; height: 5px; margin-top: 9px; border-radius: 999px; background: #8A867B"></span><span style="text-wrap: pretty">{{b.text}}</span></div></sc-if>
+<sc-if value="{{b.isCode}}" hint-placeholder-val="{{false}}"><pre style="margin: 0; padding: 12px 14px; border-radius: 10px; background: #F8F7F4; border: 1px solid #E8E5DE; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12.5px; line-height: 20px; color: #17181C; white-space: pre-wrap; overflow-x: auto">{{b.text}}</pre></sc-if>
+</sc-for>
+</div>
+</article>
+
+<aside aria-label="Document details" style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<section aria-labelledby="readers-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="readers-h" style="margin: 0; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Read into context</h2>
+<sc-for list="{{doc.readers}}" as="p" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="flex: none; width: 26px; height: 26px; border-radius: 999px; background: {{p.tint}}; color: {{p.ink}}; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600">{{p.initial}}</span>
+<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 13px; font-weight: 600">{{p.name}}</span><span style="font-size: 12px; line-height: 16px; color: #4A4C55">{{p.why}}</span></span>
+<span style="flex: none; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">{{p.t}}</span>
+</div>
+</sc-for>
+</section>
+<section aria-labelledby="revs-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="revs-h" style="margin: 0; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Revisions</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{doc.revs}}" as="r" hint-placeholder-count="2">
+<li style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px; align-items: baseline">
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 600; color: #17181C">{{r.ver}}</span>
+<span style="font-size: 12.5px; line-height: 18px; color: #4A4C55">{{r.note}} <span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">{{r.t}}</span></span>
+</li>
+</sc-for>
+</ol>
+</section>
+<section aria-labelledby="index-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<h2 id="index-h" style="margin: 0; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Code index</h2>
+<span style="display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; color: #1C6B3A"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 999px; background: #2E9B55"></span>Up to date</span>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; font-size: 12.5px; line-height: 18px">
+<dt style="color: #4A4C55">Files</dt><dd style="margin: 0; text-align: right; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace">38</dd>
+<dt style="color: #4A4C55">Code chunks</dt><dd style="margin: 0; text-align: right; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace">412</dd>
+<dt style="color: #4A4C55">Embeddings</dt><dd style="margin: 0; text-align: right">Local model</dd>
+<dt style="color: #4A4C55">Last change</dt><dd style="margin: 0; text-align: right; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace">TaskBoard.tsx · 14:09</dd>
+</dl>
+<p style="margin: 0; font-size: 12px; line-height: 17px; color: #4A4C55">Agents get the ten closest functions and classes, not the whole repository. Re-indexes on every file change.</p>
+</section>
+</aside>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: 'api' };
+  }
+  renderVals() {
+    const A = {
+      nora: ['N', '#DDE7FB', '#17181C', 'Nora'], omar: ['O', '#E6E0FA', '#17181C', 'Omar'], lena: ['L', '#FADFEA', '#17181C', 'Lena'],
+      kai: ['K', '#D8EEF1', '#17181C', 'Kai'], ravi: ['R', '#E3EAD6', '#17181C', 'Ravi'], mia: ['M', '#F6E4CF', '#17181C', 'Mia'],
+      sara: ['S', '#F6DADF', '#17181C', 'Sara'], sam: ['S', '#26304D', '#FFFFFF', 'Sam']
+    };
+    const ST = { ok: ['#E4F4EA', '#1C6B3A'], gate: ['#F1EBFD', '#6236BE'], draft: ['#FFF4D6', '#7F5600'], neutral: ['#F4F3EF', '#4A4C55'] };
+    const H = (text) => ({ text, isH: true }), P = (text) => ({ text, isP: true }), L = (text) => ({ text, isLi: true }), C = (text) => ({ text, isCode: true });
+    const docs = [
+      { id: 'prd', group: 'pinned', name: 'PRD.md', path: 'docs/PRD.md', title: 'Product requirements', ver: 'v2', by: 'nora', t: '13:56', status: 'Approved by you', st: 'ok', pinned: true,
+        readers: [['omar', 'Blueprint input', '13:57'], ['lena', 'Blueprint input', '13:57'], ['mia', 'Acceptance criteria', '14:06']],
+        revs: [['v2', 'Approved by you', '13:56'], ['v1', 'Nora asked you two questions', '13:54']],
+        blocks: [P('A web app where small teams create tasks, move them across a board and track the time spent on each.'), H('User stories'), L('As a member, I create a task with a title, a description and an assignee.'), L('As a member, I drag a task between To do, Doing and Done.'), L('As a member, I start and stop a timer on a task and see its total.'), L('As an owner, I export a workspace’s tasks and time entries as CSV.'), H('Out of scope'), L('Billing, single sign-on and mobile apps.')] },
+      { id: 'arch', group: 'pinned', name: 'ARCHITECTURE.md', path: 'docs/ARCHITECTURE.md', title: 'System architecture', ver: 'v2', by: 'omar', t: '14:02', status: 'Approved at gate', st: 'gate', pinned: true,
+        readers: [['kai', 'Task start · TSK-111', '14:03'], ['ravi', 'Task start · TSK-108', '14:03'], ['sara', 'Hired · first read', '14:05']],
+        revs: [['v2', 'Status enum per your note · approved at the gate', '14:02'], ['v1', 'First draft', '13:58']],
+        blocks: [H('Stack'), L('Web client: React, TypeScript and Tailwind CSS in src/web.'), L('API: Node.js, Express and SQLite in src/api.'), H('Data model'), C('workspace (id, name)\ntask (id, workspace_id, title, status, assignee_id)\n  status: todo | doing | done\ntime_entry (id, task_id, started_at, stopped_at)'), H('Authentication'), P('Short-lived access tokens with rotating refresh tokens, stored hashed. Every write checks workspace membership.')] },
+      { id: 'api', group: 'pinned', name: 'API_CONTRACTS.md', path: 'docs/API_CONTRACTS.md', title: 'API contracts', ver: 'v3 draft', by: 'omar', t: '14:08', status: 'Draft · Omar is editing', st: 'draft', pinned: true,
+        readers: [['kai', 'Consult: is task.status an enum?', '14:09'], ['ravi', 'Task start · TSK-109', '14:04'], ['mia', 'Writing contract tests', '14:06']],
+        revs: [['v3 draft', 'TSK-112 · pagination and error codes', '14:08'], ['v2', 'Approved at the gate', '14:02'], ['v1', 'First draft', '13:59']],
+        blocks: [P('Changed in v3: cursor pagination replaces page numbers, and every error carries a stable code.'), H('GET /api/tasks'), P('Lists the tasks in a workspace, newest first.'), C('?workspace_id=ws_1&cursor=…&limit=50\n200 → { items: Task[], next_cursor: string | null }'), H('Errors'), C('401 → { code: "AUTH_EXPIRED" }\n404 → { code: "NOT_FOUND" }\n409 → { code: "STALE_VERSION" }\n429 → { code: "RATE_LIMITED", retry_after: 30 }')] },
+      { id: 'sec', group: 'pinned', name: 'SECURITY_POLICY.md', path: 'docs/security/SECURITY_POLICY.md', title: 'Security policy', ver: 'v1', by: 'sara', t: '14:06', status: 'Current', st: 'neutral', pinned: true,
+        readers: [['ravi', 'Consult from Sara', '14:07'], ['omar', 'Read-only consult', '14:07']],
+        revs: [['v1', 'Written by Sara on her first task', '14:06']],
+        blocks: [L('Never log tokens or secrets. The redaction filter is a backstop, not the plan.'), L('Refresh tokens rotate on every use; reusing an old one revokes the whole family.'), L('Rotation runs inside one database transaction.'), L('Passwords are hashed with Argon2id.')] },
+      { id: 'tokens', group: 'design', name: 'tokens.css', path: 'src/web/styles/tokens.css', title: 'Design tokens', ver: 'v1', by: 'lena', t: '14:01', status: 'Co-owned with Kai', st: 'neutral', pinned: false,
+        readers: [['kai', 'Co-working · edits sync', '14:06']],
+        revs: [['v1', 'Lena wrote it; Kai co-edits by turns', '14:01']],
+        blocks: [P('Shared by Lena and Kai. A write lease lets one of them edit at a time; the other is told on their next turn.'), C(':root {\n  --color-surface: #FFFFFF;\n  --color-accent: #3D5AFE;\n  --radius-card: 12px;\n  --space-2: 8px;\n}')] },
+      { id: 'wire', group: 'design', name: 'wireframes.md', path: 'docs/design/wireframes.md', title: 'Board and timer wireframes', ver: 'v1', by: 'lena', t: '14:01', status: 'Approved at gate', st: 'gate', pinned: false,
+        readers: [['kai', 'Task start · TSK-111', '14:03']],
+        revs: [['v1', 'Approved at the gate', '14:01']],
+        blocks: [H('Board'), L('Three columns with counts in the header; cards show title, assignee and a running timer.'), L('Drag a card to change its status; a failed save snaps it back with a toast.'), H('Timer'), L('One running timer per member. Starting a second one stops the first.')] },
+      { id: 'log', group: 'decisions', name: 'DECISION_LOG.md', path: 'docs/DECISION_LOG.md', title: 'Decision log', ver: 'auto', by: 'sam', t: '14:11', status: 'Written automatically', st: 'neutral', pinned: true,
+        readers: [['sam', 'Standup source', '14:11']],
+        revs: [['auto', 'Appended on every decision you make', '14:11']],
+        blocks: [P('Every approval, override and staffing change you make lands here, so agents and future-you can see why.'), L('14:11 · Kai: use Zustand for board state instead of Redux. Saved to Kai’s rules as prompt v4.'), L('14:05 · Hired Sara as Security Auditor between Backend and QA.'), L('14:03 · Benched Theo until the build phase ends.'), L('14:02 · Approved the blueprint with one note: keep task status a strict enum.'), L('13:56 · Approved PRD v2.')] }
+    ];
+    const sel = this.state.sel;
+    const shape = (d) => {
+      const on = d.id === sel;
+      const a = A[d.by];
+      return {
+        name: d.name, meta: d.ver + ' · ' + a[3] + ' · ' + d.t, isDraft: d.st === 'draft',
+        pressed: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', bd: on ? '#E8E5DE' : 'transparent',
+        shadow: on ? '0 1px 3px rgba(23,24,28,0.08)' : 'none', iconBg: on ? '#E9EEFD' : '#EFEDE7', iconFg: on ? '#2846C2' : '#4A4C55',
+        pick: () => this.setState({ sel: d.id })
+      };
+    };
+    const groups = [
+      { key: 'pinned', label: 'Pinned for every agent' }, { key: 'design', label: 'Design' }, { key: 'decisions', label: 'Decisions' }
+    ].map((g) => ({ label: g.label, docs: docs.filter((d) => d.group === g.key).map(shape) }));
+    const d = docs.find((x) => x.id === sel) || docs[0];
+    const st = ST[d.st];
+    const doc = {
+      path: d.path, title: d.title, status: d.status, stBg: st[0], stFg: st[1],
+      pinnedAttr: d.pinned ? 'true' : 'false', pinLabel: d.pinned ? 'Pinned' : 'Pin for every agent',
+      pinBd: d.pinned ? '#C5D0F6' : '#DAD6CC', pinBg: d.pinned ? '#E9EEFD' : '#FFFFFF', pinFg: d.pinned ? '#2846C2' : '#17181C',
+      blocks: d.blocks,
+      revs: d.revs.map((r) => ({ ver: r[0], note: r[1], t: r[2] })),
+      readers: d.readers.map((r) => { const a = A[r[0]]; return { initial: a[0], tint: a[1], ink: a[2], name: a[3], why: r[1], t: r[2] }; })
+    };
+    return { groups, doc };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hire · Tools and permissions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; min-height: 100vh; overflow: hidden; background: #F4F3EF; color: #17181C; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; line-height: 20px">
+<div style="position: absolute; inset: 0; overflow: hidden"><dc-import name="Main" hint-size="100%,900px"></dc-import></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(23,24,28,0.42)"></div>
+<div style="position: absolute; inset: 0; overflow: auto; display: flex; align-items: flex-start; justify-content: center; padding: 40px 16px 24px; box-sizing: border-box">
+<section role="dialog" aria-modal="true" aria-labelledby="hire-title" style="width: 1080px; max-width: 100%; box-sizing: border-box; background: #FFFFFF; border-radius: 16px; box-shadow: 0 24px 64px rgba(23,24,28,0.22), 0 4px 12px rgba(23,24,28,0.08); display: flex; flex-direction: column">
+
+<header style="display: flex; align-items: center; gap: 12px; padding: 16px 22px 10px">
+<div style="flex: 1 1 auto; min-width: 0">
+<h2 id="hire-title" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">Hire an employee</h2>
+<p style="margin: 0; font-size: 12.5px; color: #63656E">Sara · Security &amp; Auth Lead · draft saved 14:04</p>
+</div>
+<a href="Main.dc.html" aria-label="Close without hiring" style="flex: none; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 8px; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #4A4C55; stroke-width: 1.9; stroke-linecap: round"><path d="M6 6l12 12M18 6 6 18"></path></svg></a>
+</header>
+<nav aria-label="Hiring steps" style="display: flex; gap: 2px; padding: 0 14px; border-bottom: 1px solid #E8E5DE; overflow-x: auto">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<a href="{{t.href}}" aria-current="{{t.current}}" style="flex: none; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 10px; border-bottom: 2px solid {{t.line}}; margin-bottom: -1px; text-decoration: none; color: {{t.fg}}; font-size: 13px; font-weight: {{t.weight}}; white-space: nowrap"><span style="width: 20px; height: 20px; border-radius: 999px; background: {{t.numBg}}; color: {{t.numFg}}; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">{{t.n}}</span>{{t.label}}</a>
+</sc-for>
+</nav>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 22px; padding: 16px 22px 18px">
+<div style="flex: 999 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+
+<fieldset style="margin: 0; padding: 0; border: 0">
+<legend style="padding: 0; margin-bottom: 8px; font-size: 13px; font-weight: 600">Tools</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 6px">
+<sc-for list="{{tools}}" as="t" hint-placeholder-count="8">
+<label style="display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border-radius: 10px; border: 1px solid {{t.bd}}; background: {{t.bg}}; cursor: pointer">
+<input type="checkbox" checked="{{t.on}}" onChange="{{t.flip}}" style="flex: none; width: 16px; height: 16px; margin: 2px 0 0; accent-color: #2F55D4">
+<span style="display: flex; flex-direction: column; min-width: 0"><span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px"><span style="font-size: 13px; font-weight: 600">{{t.name}}</span><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; color: #63656E">{{t.id}}</span></span><span style="font-size: 12px; line-height: 16px; color: #4A4C55">{{t.desc}}</span></span>
+</label>
+</sc-for>
+</div>
+</fieldset>
+
+<section aria-labelledby="paths-h" style="display: flex; flex-direction: column; gap: 6px">
+<h3 id="paths-h" style="margin: 0; font-size: 13px; font-weight: 600">Folder access</h3>
+<div style="border: 1px solid #E8E5DE; border-radius: 10px; overflow-x: auto">
+<table style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 13px">
+<tbody>
+<sc-for list="{{paths}}" as="p" hint-placeholder-count="5">
+<tr style="border-top: 1px solid {{p.line}}">
+<th scope="row" style="text-align: left; padding: 7px 12px; font-weight: 400"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12.5px">{{p.path}}</span></th>
+<td style="padding: 6px 10px; text-align: right">
+<sc-if value="{{p.editable}}" hint-placeholder-val="{{true}}">
+<span role="group" aria-label="Access for {{p.path}}" style="display: inline-flex; padding: 2px; border-radius: 8px; background: #EFEDE7">
+<sc-for list="{{p.opts}}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{o.pressed}}" style="height: 26px; padding: 0 10px; border: 0; border-radius: 6px; background: {{o.bg}}; box-shadow: {{o.shadow}}; font-family: inherit; font-size: 12px; font-weight: {{o.weight}}; color: {{o.fg}}; cursor: pointer">{{o.label}}</button></sc-for>
+</span>
+</sc-if>
+<sc-if value="{{p.locked}}" hint-placeholder-val="{{false}}"><span style="display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px; border-radius: 999px; background: #EFEDE7; color: #4A4C55; font-size: 12px; font-weight: 600"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg>Always hidden</span></sc-if>
+</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="beh-h" style="display: flex; flex-direction: column; gap: 2px">
+<h3 id="beh-h" style="margin: 0 0 4px; font-size: 13px; font-weight: 600">Behavior</h3>
+<sc-for list="{{flags}}" as="g" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 10px; padding: 5px 0">
+<button type="button" role="switch" aria-checked="{{g.on}}" aria-labelledby="{{g.id}}" onClick="{{g.flip}}" style="flex: none; position: relative; width: 36px; height: 22px; border: 0; border-radius: 999px; padding: 0; background: {{g.track}}; cursor: pointer"><span aria-hidden="true" style="position: absolute; top: 3px; left: {{g.knob}}; width: 16px; height: 16px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(23,24,28,0.3)"></span></button>
+<span id="{{g.id}}" style="font-size: 13px">{{g.label}}</span>
+</div>
+</sc-for>
+</section>
+</div>
+
+<aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<section aria-labelledby="pol-h" style="border: 1px solid #E8E5DE; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<h3 id="pol-h" style="margin: 0; font-size: 13px; font-weight: 600">Commands Sara may run</h3>
+<sc-for list="{{policy}}" as="c" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: {{c.fg}}"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: {{c.dot}}"></span>{{c.label}}</span>
+<span style="display: flex; flex-wrap: wrap; gap: 4px"><sc-for list="{{c.cmds}}" as="k" hint-placeholder-count="3"><span style="height: 22px; padding: 0 7px; border-radius: 6px; background: {{c.bg}}; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; line-height: 22px; color: #17181C">{{k}}</span></sc-for></span>
+</div>
+</sc-for>
+<a href="Settings.dc.html" style="font-size: 12.5px; font-weight: 500; color: #2846C2; text-decoration: none">Edit the policy in Settings</a>
+</section>
+<section aria-labelledby="ready-h" style="border: 1px solid #E8E5DE; border-radius: 12px; padding: 14px; background: #F8F7F4; display: flex; flex-direction: column; gap: 8px">
+<h3 id="ready-h" style="margin: 0; font-size: 13px; font-weight: 600">Ready to hire</h3>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ready}}" as="r" hint-placeholder-count="5">
+<li style="display: flex; gap: 8px; font-size: 12.5px; line-height: 18px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="8" cy="8" r="7" fill="#E9EEFD"></circle><path d="M4.8 8.2 7 10.3 11.2 6" fill="none" stroke="#2846C2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span><strong style="font-weight: 600">{{r.k}}</strong> <span style="color: #4A4C55">{{r.v}}</span></span></li>
+</sc-for>
+</ul>
+</section>
+</aside>
+</div>
+
+<footer style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 22px; border-top: 1px solid #E8E5DE">
+<button type="button" style="height: 38px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; font-family: inherit; font-size: 13px; font-weight: 500; color: #2846C2; cursor: pointer">Save as template</button>
+<span style="flex: 1 1 auto; font-size: 12.5px; color: #63656E; text-align: right">Her desk appears in the east wing</span>
+<a href="Hire-Model.dc.html" style="display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border: 1px solid #DAD6CC; border-radius: 8px; color: #17181C; font-size: 13px; font-weight: 500; text-decoration: none">Back</a>
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 16px; border-radius: 8px; background: #2F55D4; color: #FFFFFF; font-size: 13px; font-weight: 600; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #FFFFFF; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M14.5 19c0-2.8-2.5-5-5.5-5s-5.5 2.2-5.5 5"></path><path d="M9 11a3.3 3.3 0 1 0 0-6.6A3.3 3.3 0 0 0 9 11z"></path><path d="M19 8v6M16 11h6"></path></svg>Hire Sara</a>
+</footer>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { fs_read: true, fs_write: true, ast_search: true, git_diff: true, terminal_test: true, browser_preview: false, wiki_write: true, mcp_semgrep: true, sub: true, auto: true, pkg: false };
+  }
+  renderVals() {
+    const st = this.state;
+    const cur = 4;
+    const T = [['Identity & desk', 'Hire-Identity.dc.html'], ['Prompt & duties', 'Hire-Prompt.dc.html'], ['Collaboration & routing', 'Hire-Routing.dc.html'], ['Model & cost', 'Hire-Model.dc.html'], ['Tools & permissions', 'Hire-Tools.dc.html']];
+    const tabs = T.map((t, i) => ({ n: String(i + 1), label: t[0], href: t[1], current: i === cur ? 'step' : 'false', line: i === cur ? '#2F55D4' : 'transparent', fg: i === cur ? '#17181C' : '#4A4C55', weight: i === cur ? '600' : '500',
+      numBg: i < cur ? '#E9EEFD' : i === cur ? '#2F55D4' : '#EFEDE7', numFg: i < cur ? '#2846C2' : i === cur ? '#FFFFFF' : '#4A4C55' }));
+    const tools = [
+      ['fs_read', 'Read files', 'Inside the workspace only.'],
+      ['fs_write', 'Write files', 'Only where the table below allows.'],
+      ['ast_search', 'Code search', 'Functions, classes and symbols.'],
+      ['git_diff', 'Git diff', 'See what changed on the task branch.'],
+      ['terminal_test', 'Run tests', 'In the sandbox, under the command policy.'],
+      ['browser_preview', 'Browser preview', 'Open the running app and take screenshots.'],
+      ['wiki_write', 'Write to the library', 'Add or update shared docs.'],
+      ['mcp_semgrep', 'Semgrep', 'Static analysis through an MCP server.']
+    ].map((t) => {
+      const on = !!st[t[0]];
+      return { id: t[0], name: t[1], desc: t[2], on, bd: on ? '#C5D0F6' : '#E8E5DE', bg: on ? '#F7F9FF' : '#FFFFFF', flip: () => this.setState({ [t[0]]: !on }) };
+    });
+    const seg = (pick) => ['None', 'Read', 'Read & write'].map((l) => {
+      const on = l === pick;
+      return { label: l, pressed: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', shadow: on ? '0 1px 2px rgba(23,24,28,0.12)' : 'none', weight: on ? '600' : '500', fg: on ? '#17181C' : '#4A4C55' };
+    });
+    const paths = [
+      ['docs/security/**', 'Read & write'], ['tests/security/**', 'Read & write'], ['src/**', 'Read'], ['Everything else', 'None'],
+      ['.env*  *.pem  *.key  .git/config  .virtual-office/**', null]
+    ].map((p, i) => ({ path: p[0], editable: !!p[1], locked: !p[1], opts: p[1] ? seg(p[1]) : [], line: i === 0 ? 'transparent' : '#F0EEE9' }));
+    const sw = (key, id, label) => {
+      const on = !!st[key];
+      return { id, label, on: on ? 'true' : 'false', track: on ? '#2F55D4' : '#8A867B', knob: on ? '17px' : '3px', flip: () => this.setState({ [key]: !on }) };
+    };
+    const flags = [
+      sw('sub', 'f-sub', 'Can split a review into subtasks'),
+      sw('auto', 'f-auto', 'Picks up queued work on her own'),
+      sw('pkg', 'f-pkg', 'May request package installs (you approve each one)')
+    ];
+    const policy = [
+      { label: 'Runs right away', dot: '#2E9B55', fg: '#1C6B3A', bg: '#E4F4EA', cmds: ['npm test', 'npx tsc --noEmit', 'npm run lint'] },
+      { label: 'Asks you first', dot: '#7445D6', fg: '#6236BE', bg: '#F1EBFD', cmds: ['npm install <pkg>', 'rm -rf <dir>'] },
+      { label: 'Always blocked', dot: '#D63030', fg: '#A31919', bg: '#FDE4E4', cmds: ['sudo', 'curl | bash', 'ssh', 'git push --force'] }
+    ];
+    const n = tools.filter((t) => t.on).length;
+    const ready = [
+      { k: 'Identity', v: 'Sara · SECURITY_AUDITOR · east wing' },
+      { k: 'Prompt', v: 'v1, three sections' },
+      { k: 'Routes', v: '3 sources, 2 consults, 2 handoffs' },
+      { k: 'Model', v: 'Claude Sonnet 5, DeepSeek fallback' },
+      { k: 'Access', v: n + ' tools · writes in 2 folders' }
+    ];
+    return { tabs, tools, paths, flags, policy, ready };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sprint board</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F4F3EF; color: #17181C; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; line-height: 20px">
+<dc-import name="TopBar" active="board" budget="live" hint-size="100%,56px"></dc-import>
+<main style="flex: 1 1 auto; min-width: 0; box-sizing: border-box; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 16px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+<div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.01em">Sprint board</h1>
+<p style="margin: 2px 0 0; font-size: 13px; color: #4A4C55">17 tasks · 6 done · drag a card to reprioritize it or drop it on an idle agent</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<div role="group" aria-label="View" style="display: flex; padding: 3px; border-radius: 9px; background: #EFEDE7">
+<a href="Kanban.dc.html" aria-current="page" style="display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 7px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(23,24,28,0.08); color: #17181C; font-size: 13px; font-weight: 600; text-decoration: none">Board</a>
+<a href="Workflow.dc.html" style="display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 7px; color: #4A4C55; font-size: 13px; font-weight: 500; text-decoration: none">Graph</a>
+</div>
+<button type="button" style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border: 1px solid #DAD6CC; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 13px; color: #17181C; cursor: pointer">Role: All<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #63656E; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M6 9l6 6 6-6"></path></svg></button>
+<button type="button" style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border: 1px solid #DAD6CC; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 13px; color: #17181C; cursor: pointer">Priority: All<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #63656E; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M6 9l6 6 6-6"></path></svg></button>
+<label style="position: relative; display: flex; align-items: center">
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Search tasks</span>
+<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: 10px; fill: none; stroke: #63656E; stroke-width: 1.9; stroke-linecap: round"><circle cx="11" cy="11" r="6.5"></circle><path d="M20 20l-4-4"></path></svg>
+<input type="search" placeholder="Search tasks" style="width: 200px; height: 36px; box-sizing: border-box; padding: 0 10px 0 34px; border: 1px solid #8A867B; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 13px; color: #17181C">
+</label>
+<a href="Standup.dc.html" style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 8px; background: #17181C; color: #FFFFFF; font-size: 13px; font-weight: 600; text-decoration: none">Status briefing</a>
+</div>
+</div>
+
+<section aria-label="Scrum Master advisories" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px">
+<article style="display: flex; gap: 12px; padding: 12px 14px; border-radius: 12px; background: #FFFFFF; border: 1px solid #F1C9C9">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 9px; background: #FDE4E4; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #A31919; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round"><path d="M12 4 2.8 19.5h18.4z"></path><path d="M12 10v4.5M12 17.2h.01"></path></svg></span>
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-size: 13.5px; font-weight: 600">Failure loop on TSK-108</h2>
+<p style="margin: 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">Rejected 3 times by QA on refresh rotation. Routing halted.</p>
+<a href="Alerts.dc.html" style="align-self: flex-start; font-size: 12.5px; font-weight: 600; color: #2846C2; text-decoration: none">Review defect</a>
+</div>
+</article>
+<article style="display: flex; gap: 12px; padding: 12px 14px; border-radius: 12px; background: #FFFFFF; border: 1px solid #EEDCA6">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 9px; background: #FFF4D6; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #7F5600; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round"><path d="M4 20h16M7 16V9M12 16V5M17 16v-4"></path></svg></span>
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-size: 13.5px; font-weight: 600">Backend is the bottleneck</h2>
+<p style="margin: 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">4 open tasks on 1 agent, above the 3× threshold.</p>
+<a href="Hire-Identity.dc.html" style="align-self: flex-start; font-size: 12.5px; font-weight: 600; color: #2846C2; text-decoration: none">Hire a second Backend Dev</a>
+</div>
+</article>
+<article style="display: flex; gap: 12px; padding: 12px 14px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E8E5DE">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 9px; background: #E4F4EA; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #1C6B3A; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5v4.8l3 1.8"></path></svg></span>
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-size: 13.5px; font-weight: 600">Lena idle for 6 minutes</h2>
+<p style="margin: 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">TSK-116 fits her role and has no blockers.</p>
+<a href="Main.dc.html" style="align-self: flex-start; font-size: 12.5px; font-weight: 600; color: #2846C2; text-decoration: none">Assign to Lena</a>
+</div>
+</article>
+</section>
+
+<div style="overflow-x: auto; padding-bottom: 4px">
+<div style="display: grid; grid-template-columns: repeat(6, minmax(216px, 1fr)); gap: 12px; align-items: start">
+<sc-for list="{{cols}}" as="col" hint-placeholder-count="6">
+<section aria-label="{{col.name}}" style="display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 12px; background: #EBE8E1">
+<div style="display: flex; align-items: center; gap: 8px; height: 24px; padding: 0 2px">
+<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: {{col.dot}}"></span>
+<h2 style="margin: 0; font-size: 12.5px; font-weight: 600; letter-spacing: 0.01em">{{col.name}}</h2>
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #4A4C55">{{col.count}}</span>
+</div>
+<sc-for list="{{col.cards}}" as="c" hint-placeholder-count="2">
+<article style="background: #FFFFFF; border: 1px solid {{c.border}}; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 1px 2px rgba(23,24,28,0.05)">
+<div style="display: flex; align-items: center; gap: 6px; min-height: 20px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; color: #63656E">{{c.id}}</span>
+<span style="display: inline-flex; align-items: center; height: 18px; padding: 0 6px; box-sizing: border-box; border-radius: 4px; font-size: 10.5px; font-weight: 700; border: 1px solid {{c.priBorder}}; background: {{c.priBg}}; color: {{c.priFg}}">{{c.pri}}</span>
+<span style="flex: 1 1 auto"></span>
+<sc-if value="{{c.hasTag}}" hint-placeholder-val="{{false}}"><span style="display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; background: {{c.tagBg}}; color: {{c.tagFg}}">{{c.tag}}</span></sc-if>
+</div>
+<h3 style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: {{c.titleColor}}">{{c.title}}</h3>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #4A4C55">
+<span aria-hidden="true" style="flex: none; width: 22px; height: 22px; box-sizing: border-box; border-radius: 999px; border: 2px solid {{c.ring}}; display: flex; align-items: center; justify-content: center; background: {{c.tint}}; font-size: 10px; font-weight: 600; color: #17181C">{{c.initial}}</span>
+<span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{c.who}}</span>
+<span style="flex: 1 1 auto"></span>
+<sc-if value="{{c.hasTime}}" hint-placeholder-val="{{false}}"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px">{{c.time}}</span></sc-if>
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #17181C">{{c.cost}}</span>
+</div>
+<sc-if value="{{c.hasLink}}" hint-placeholder-val="{{false}}"><a href="{{c.href}}" style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #2846C2; text-decoration: none">{{c.linkLabel}}</a></sc-if>
+</article>
+</sc-for>
+</section>
+</sc-for>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      kai: { initial: 'K', tint: '#D8EEF1' }, ravi: { initial: 'R', tint: '#E3EAD6' }, omar: { initial: 'O', tint: '#E6E0FA' },
+      lena: { initial: 'L', tint: '#FADFEA' }, nora: { initial: 'N', tint: '#DDE7FB' }, mia: { initial: 'M', tint: '#F6E4CF' },
+      sara: { initial: 'S', tint: '#F6DADF' }, theo: { initial: 'T', tint: '#E9E4D8' }, none: { initial: '?', tint: '#FFFFFF' }
+    };
+    const RING = { idle: '#2E9B55', working: '#E3A008', waiting: '#EE6A1F', error: '#D63030', paused: '#8B9099', none: '#BDB8AC' };
+    const TAG = {
+      streaming: ['#FFF4D6', '#7F5600'], rework: ['#FDE4E4', '#A31919'], qa: ['#E9EEFD', '#2846C2'], waiting: ['#FFE9DB', '#A23F08'],
+      paused: ['#EEEFF1', '#4F545C'], neutral: ['#F4F3EF', '#4A4C55'], done: ['#E4F4EA', '#1C6B3A']
+    };
+    const PRI = { P1: ['#17181C', '#17181C', '#FFFFFF'], P2: ['#DAD6CC', '#EFEDE7', '#17181C'], P3: ['#DAD6CC', '#FFFFFF', '#4A4C55'] };
+    const card = (id, title, who, person, ring, pri, cost, extra) => {
+      const p = P[person];
+      const e = extra || {};
+      const t = e.tag ? TAG[e.tagKind] : null;
+      const pr = PRI[pri];
+      return {
+        id, title, who, initial: p.initial, tint: p.tint, ring: RING[ring], pri, cost,
+        priBorder: pr[0], priBg: pr[1], priFg: pr[2],
+        hasTag: !!e.tag, tag: e.tag || '', tagBg: t ? t[0] : '', tagFg: t ? t[1] : '',
+        hasTime: !!e.time, time: e.time || '',
+        hasLink: !!e.href, href: e.href || '', linkLabel: e.linkLabel || '',
+        border: e.border || '#E8E5DE', titleColor: e.muted ? '#4A4C55' : '#17181C'
+      };
+    };
+    const cols = [
+      { name: 'Backlog', dot: '#A8A397', cards: [
+        card('TSK-113', 'Security audit of the auth module', 'Sara · Security', 'sara', 'waiting', 'P1', '$0.00', { tag: 'Waiting on 108', tagKind: 'waiting' }),
+        card('TSK-116', 'Onboarding and empty-state copy', 'UI/UX · unassigned', 'none', 'none', 'P3', '—'),
+        card('TSK-117', 'README and API reference', 'Theo · Docs', 'theo', 'paused', 'P3', '$0.00', { tag: 'Benched', tagKind: 'paused' }),
+        card('TSK-118', 'Release verification', 'Mia · QA', 'mia', 'working', 'P1', '—', { tag: '5 deps', tagKind: 'neutral' })
+      ] },
+      { name: 'Ready', dot: '#8A867B', cards: [
+        card('TSK-114', 'CSV export endpoint', 'Ravi · Backend', 'ravi', 'error', 'P2', '—', { tag: 'Queued', tagKind: 'neutral' }),
+        card('TSK-115', 'Timer controls UI', 'Kai · Frontend', 'kai', 'working', 'P2', '—', { tag: 'Queued', tagKind: 'neutral' })
+      ] },
+      { name: 'In progress', dot: '#E3A008', cards: [
+        card('TSK-111', 'Task board UI with drag and drop', 'Kai · Frontend', 'kai', 'working', 'P1', '$0.21', { tag: 'Streaming', tagKind: 'streaming', time: '06:12', href: 'Desk-Inspector.dc.html', linkLabel: 'Inspect Kai’s desk' }),
+        card('TSK-112', 'API contract v3: pagination and errors', 'Omar · Architect', 'omar', 'working', 'P2', '$0.10', { time: '02:40' })
+      ] },
+      { name: 'In review / QA', dot: '#5374DF', cards: [
+        card('TSK-109', 'Workspace CRUD endpoints', 'Ravi → Mia', 'ravi', 'error', 'P1', '$0.05', { tag: 'In QA', tagKind: 'qa', time: '01:05' }),
+        card('TSK-110', 'Task timer API', 'Ravi → Mia', 'ravi', 'error', 'P2', '$0.03', { tag: 'Queued for QA', tagKind: 'neutral' })
+      ] },
+      { name: 'Blocked', dot: '#D63030', cards: [
+        card('TSK-108', 'Auth API: login and refresh-token rotation', 'Ravi · Backend', 'ravi', 'error', 'P1', '$0.19', { tag: 'Rework 3/3', tagKind: 'rework', href: 'Alerts.dc.html', linkLabel: 'Review defect report', border: '#F1C9C9' })
+      ] },
+      { name: 'Done', dot: '#2E9B55', cards: [
+        card('TSK-101', 'PRD and user stories', 'Nora · Analyst', 'nora', 'idle', 'P1', '$0.12', { muted: true }),
+        card('TSK-102', 'System architecture and data model', 'Omar · Architect', 'omar', 'working', 'P1', '$0.21', { muted: true }),
+        card('TSK-103', 'API contracts (openapi.yaml)', 'Omar · Architect', 'omar', 'working', 'P1', '$0.14', { muted: true }),
+        card('TSK-104', 'Design tokens and UI kit', 'Lena · UI/UX', 'lena', 'idle', 'P2', '$0.09', { muted: true }),
+        card('TSK-105', 'Board and timer wireframes', 'Lena · UI/UX', 'lena', 'idle', 'P2', '$0.05', { muted: true }),
+        card('TSK-106', 'DB schema and migrations', 'Ravi · Backend', 'ravi', 'error', 'P1', '$0.11', { muted: true })
+      ] }
+    ];
+    cols.forEach((c) => { c.count = String(c.cards.length); });
+    return { cols };
+  }
+}
+</script>
+</body>
+</html>

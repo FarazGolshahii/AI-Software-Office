@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hire · Collaboration and routing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; min-height: 100vh; overflow: hidden; background: #F4F3EF; color: #17181C; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; line-height: 20px">
+<div style="position: absolute; inset: 0; overflow: hidden"><dc-import name="Main" hint-size="100%,900px"></dc-import></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(23,24,28,0.42)"></div>
+<div style="position: absolute; inset: 0; overflow: auto; display: flex; align-items: flex-start; justify-content: center; padding: 40px 16px 24px; box-sizing: border-box">
+<section role="dialog" aria-modal="true" aria-labelledby="hire-title" style="width: 1080px; max-width: 100%; box-sizing: border-box; background: #FFFFFF; border-radius: 16px; box-shadow: 0 24px 64px rgba(23,24,28,0.22), 0 4px 12px rgba(23,24,28,0.08); display: flex; flex-direction: column">
+
+<header style="display: flex; align-items: center; gap: 12px; padding: 16px 22px 10px">
+<div style="flex: 1 1 auto; min-width: 0">
+<h2 id="hire-title" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">Hire an employee</h2>
+<p style="margin: 0; font-size: 12.5px; color: #63656E">Sara · Security &amp; Auth Lead · draft saved 14:04</p>
+</div>
+<a href="Main.dc.html" aria-label="Close without hiring" style="flex: none; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 8px; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #4A4C55; stroke-width: 1.9; stroke-linecap: round"><path d="M6 6l12 12M18 6 6 18"></path></svg></a>
+</header>
+<nav aria-label="Hiring steps" style="display: flex; gap: 2px; padding: 0 14px; border-bottom: 1px solid #E8E5DE; overflow-x: auto">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<a href="{{t.href}}" aria-current="{{t.current}}" style="flex: none; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 10px; border-bottom: 2px solid {{t.line}}; margin-bottom: -1px; text-decoration: none; color: {{t.fg}}; font-size: 13px; font-weight: {{t.weight}}; white-space: nowrap"><span style="width: 20px; height: 20px; border-radius: 999px; background: {{t.numBg}}; color: {{t.numFg}}; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">{{t.n}}</span>{{t.label}}</a>
+</sc-for>
+</nav>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 22px; padding: 16px 22px 18px">
+<div style="flex: 999 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+
+<section aria-labelledby="in-h" style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><h3 id="in-h" style="margin: 0; font-size: 13px; font-weight: 600">Receives work from</h3><button type="button" style="height: 28px; padding: 0 8px; border: 0; background: transparent; font-family: inherit; font-size: 12.5px; font-weight: 500; color: #2846C2; cursor: pointer">+ Add a source</button></div>
+<sc-for list="{{sources}}" as="r" hint-placeholder-count="3">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 6px 6px 10px; border: 1px solid #E8E5DE; border-radius: 10px">
+<select aria-label="Who sends work" style="flex: 1 1 180px; min-width: 0; height: 32px; padding: 0 8px; border: 1px solid #8A867B; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 13px; color: #17181C"><option>{{r.who}}</option></select>
+<span style="font-size: 12.5px; color: #4A4C55">when</span>
+<select aria-label="Trigger" style="flex: 1 1 160px; min-width: 0; height: 32px; padding: 0 8px; border: 1px solid #8A867B; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 13px; color: #17181C"><option>{{r.when}}</option></select>
+<button type="button" aria-label="{{r.remove}}" style="flex: none; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #4A4C55; stroke-width: 1.9; stroke-linecap: round"><path d="M7 7l10 10M17 7 7 17"></path></svg></button>
+</div>
+</sc-for>
+</section>
+
+<section aria-labelledby="peer-h" style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><h3 id="peer-h" style="margin: 0; font-size: 13px; font-weight: 600">Consults with <span style="font-weight: 400; color: #63656E">· quick questions, no handoff</span></h3><button type="button" style="height: 28px; padding: 0 8px; border: 0; background: transparent; font-family: inherit; font-size: 12.5px; font-weight: 500; color: #2846C2; cursor: pointer">+ Add a colleague</button></div>
+<sc-for list="{{peers}}" as="p" hint-placeholder-count="2">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid #E8E5DE; border-radius: 10px">
+<select aria-label="Colleague" style="flex: 1 1 170px; min-width: 0; height: 32px; padding: 0 8px; border: 1px solid #8A867B; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 13px; color: #17181C"><option>{{p.who}}</option></select>
+<select aria-label="How they work together" style="flex: 1 1 150px; min-width: 0; height: 32px; padding: 0 8px; border: 1px solid #8A867B; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 13px; color: #17181C"><option>{{p.mode}}</option></select>
+<span style="flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 6px; align-items: center"><span style="font-size: 12px; color: #4A4C55">Shared files</span><sc-for list="{{p.files}}" as="f" hint-placeholder-count="2"><span style="height: 22px; padding: 0 7px; border-radius: 6px; background: #EFEDE7; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; line-height: 22px; color: #17181C">{{f}}</span></sc-for></span>
+</div>
+</sc-for>
+</section>
+
+<section aria-labelledby="out-h" style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><h3 id="out-h" style="margin: 0; font-size: 13px; font-weight: 600">Hands off to</h3><button type="button" style="height: 28px; padding: 0 8px; border: 0; background: transparent; font-family: inherit; font-size: 12.5px; font-weight: 500; color: #2846C2; cursor: pointer">+ Add a route</button></div>
+<sc-for list="{{routes}}" as="o" hint-placeholder-count="2">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid #E8E5DE; border-radius: 10px">
+<span style="font-size: 12.5px; color: #4A4C55">If</span>
+<select aria-label="Outcome" style="flex: 1 1 140px; min-width: 0; height: 32px; padding: 0 8px; border: 1px solid #8A867B; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 13px; color: #17181C"><option>{{o.cond}}</option></select>
+<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; fill: none; stroke: #4A4C55; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+<select aria-label="Send to" style="flex: 1 1 160px; min-width: 0; height: 32px; padding: 0 8px; border: 1px solid #8A867B; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 13px; color: #17181C"><option>{{o.to}}</option></select>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span id="{{o.id}}" style="font-size: 12px; color: #4A4C55">Ask me first</span><button type="button" role="switch" aria-checked="{{o.on}}" aria-labelledby="{{o.id}}" onClick="{{o.flip}}" style="flex: none; position: relative; width: 36px; height: 22px; border: 0; border-radius: 999px; padding: 0; background: {{o.track}}; cursor: pointer"><span aria-hidden="true" style="position: absolute; top: 3px; left: {{o.knob}}; width: 16px; height: 16px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(23,24,28,0.3)"></span></button></span>
+<span style="flex: 1 1 100%; font-size: 12px; color: #63656E">Sent as <span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; color: #4A4C55">{{o.type}}</span></span>
+</div>
+</sc-for>
+</section>
+
+<label style="display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 10px; background: #F7F9FF; border: 1px solid #C5D0F6; font-size: 13px; line-height: 19px"><input type="checkbox" checked style="flex: none; width: 16px; height: 16px; margin: 2px 0 0; accent-color: #2F55D4"><span>Put Sara between Backend and QA. <span style="color: #4A4C55">Ravi’s “approved” route moves from Mia to Sara, so no code reaches QA unreviewed.</span></span></label>
+</div>
+
+<aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<section aria-labelledby="flow-h" style="display: flex; flex-direction: column; gap: 8px">
+<h3 id="flow-h" style="margin: 0; font-size: 13px; font-weight: 600">Route preview</h3>
+<div role="img" aria-label="Ravi hands code to Sara. Sara approves it to Mia, or sends it back to Ravi as rework." style="position: relative; padding: 16px 12px 40px; border-radius: 12px; background: #F8F7F4; border: 1px solid #E8E5DE">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 4px">
+<sc-for list="{{nodes}}" as="n" hint-placeholder-count="3">
+<span style="display: flex; flex-direction: column; align-items: center; gap: 4px; width: 72px">
+<span style="display: block; width: 40px; height: 40px; box-sizing: border-box; border-radius: 999px; border: 2px solid {{n.ring}}; padding: 2px; background: #FFFFFF"><span style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 999px; background: {{n.tint}}; font-size: 13px; font-weight: 600">{{n.initial}}</span></span>
+<span style="font-size: 12px; font-weight: 600">{{n.name}}</span>
+<span style="font-size: 11px; line-height: 14px; color: #63656E">{{n.role}}</span>
+</span>
+<sc-if value="{{n.arrow}}" hint-placeholder-val="{{true}}"><svg width="28" height="10" viewBox="0 0 28 10" aria-hidden="true" style="flex: none; margin-top: -30px"><path d="M1 5H22" stroke="#4A4C55" stroke-width="2" stroke-linecap="round"></path><path d="M21 1.5 26 5 21 8.5Z" fill="#4A4C55"></path></svg></sc-if>
+</sc-for>
+</div>
+<span aria-hidden="true" style="position: absolute; left: 47px; width: calc(50% - 47px); bottom: 18px; height: 18px; box-sizing: border-box; border: 1.5px dashed #8A867B; border-top: 0; border-radius: 0 0 10px 10px"></span>
+<span aria-hidden="true" style="position: absolute; left: 42px; bottom: 33px; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 7px solid #8A867B"></span>
+<span style="position: absolute; left: 50%; bottom: 10px; padding-left: 8px; font-size: 11px; color: #4A4C55">rework, max 3 rounds</span>
+</div>
+</section>
+<div style="display: flex; gap: 8px; padding: 10px 12px; border-radius: 10px; background: #E4F4EA"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M3.5 8.4 6.4 11.2 12.5 5" fill="none" stroke="#1C6B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-size: 12.5px; line-height: 18px; color: #1C6B3A">No unguarded loops. After 3 rejected rounds the task stops and comes to you.</span></div>
+<section aria-labelledby="roster-h" style="display: flex; flex-direction: column; gap: 6px">
+<h3 id="roster-h" style="margin: 0; font-size: 13px; font-weight: 600">What Ravi’s next task will say</h3>
+<pre style="margin: 0; padding: 10px 12px; border-radius: 10px; background: #17181C; color: #EEEEF0; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; line-height: 18px; white-space: pre-wrap">Downstream: SECURITY_AUDITOR (Sara).
+When your implementation is complete,
+hand it to Sara for review.
+Consult: FRONTEND_DEV (Kai), SECURITY_AUDITOR (Sara).</pre>
+<span style="font-size: 12px; color: #63656E">Layer 3 is rebuilt from these routes on every task start.</span>
+</section>
+</aside>
+</div>
+
+<footer style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 22px; border-top: 1px solid #E8E5DE">
+<button type="button" style="height: 38px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; font-family: inherit; font-size: 13px; font-weight: 500; color: #2846C2; cursor: pointer">Save as template</button>
+<span style="flex: 1 1 auto; font-size: 12.5px; color: #63656E; text-align: right">Step 3 of 5</span>
+<a href="Hire-Prompt.dc.html" style="display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border: 1px solid #DAD6CC; border-radius: 8px; color: #17181C; font-size: 13px; font-weight: 500; text-decoration: none">Back</a>
+<a href="Hire-Model.dc.html" style="display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 16px; border-radius: 8px; background: #2F55D4; color: #FFFFFF; font-size: 13px; font-weight: 600; text-decoration: none">Next: Model &amp; cost<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #FFFFFF; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</footer>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { gateOk: false, gateBad: false };
+  }
+  renderVals() {
+    const st = this.state;
+    const cur = 2;
+    const T = [['Identity & desk', 'Hire-Identity.dc.html'], ['Prompt & duties', 'Hire-Prompt.dc.html'], ['Collaboration & routing', 'Hire-Routing.dc.html'], ['Model & cost', 'Hire-Model.dc.html'], ['Tools & permissions', 'Hire-Tools.dc.html']];
+    const tabs = T.map((t, i) => ({ n: String(i + 1), label: t[0], href: t[1], current: i === cur ? 'step' : 'false', line: i === cur ? '#2F55D4' : 'transparent', fg: i === cur ? '#17181C' : '#4A4C55', weight: i === cur ? '600' : '500',
+      numBg: i < cur ? '#E9EEFD' : i === cur ? '#2F55D4' : '#EFEDE7', numFg: i < cur ? '#2846C2' : i === cur ? '#FFFFFF' : '#4A4C55' }));
+    const sources = [
+      { who: 'Backend Dev · Ravi', when: 'Code is submitted', remove: 'Remove Ravi as a source' },
+      { who: 'Architect · Omar', when: 'A spec is ready', remove: 'Remove Omar as a source' },
+      { who: 'You', when: 'You assign it', remove: 'Remove manual assignment' }
+    ];
+    const peers = [
+      { who: 'Backend Dev · Ravi', mode: 'Ask and advise', files: ['src/api/auth/**', 'ARCHITECTURE.md'] },
+      { who: 'Architect · Omar', mode: 'Read-only consult', files: ['SECURITY_POLICY.md'] }
+    ];
+    const sw = (on) => ({ on: on ? 'true' : 'false', track: on ? '#7445D6' : '#8A867B', knob: on ? '17px' : '3px' });
+    const routes = [
+      Object.assign({ id: 'gate-ok', cond: 'Approved', to: 'QA Tester · Mia', type: 'SECURITY_SIGNED_OFF', flip: () => this.setState({ gateOk: !st.gateOk }) }, sw(st.gateOk)),
+      Object.assign({ id: 'gate-bad', cond: 'Vulnerability found', to: 'Back to the sender', type: 'REWORK_REQUESTED', flip: () => this.setState({ gateBad: !st.gateBad }) }, sw(st.gateBad))
+    ];
+    const nodes = [
+      { initial: 'R', tint: '#E3EAD6', name: 'Ravi', role: 'Backend', ring: '#DAD6CC', arrow: true },
+      { initial: 'S', tint: '#F6DADF', name: 'Sara', role: 'Security', ring: '#2F55D4', arrow: true },
+      { initial: 'M', tint: '#F6E4CF', name: 'Mia', role: 'QA Tester', ring: '#DAD6CC', arrow: false }
+    ];
+    return { tabs, sources, peers, routes, nodes };
+  }
+}
+</script>
+</body>
+</html>

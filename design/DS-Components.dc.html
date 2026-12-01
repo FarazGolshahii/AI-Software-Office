@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Core components</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 1800px; box-sizing: border-box; padding: 64px 72px; background: #F4F3EF; color: #17181C; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; line-height: 20px; display: flex; flex-direction: column; gap: 28px">
+
+<header style="display: flex; flex-direction: column; gap: 10px; max-width: 900px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #63656E">Office Core DS · 06 Components</span>
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 48px; line-height: 54px; font-weight: 600; letter-spacing: -0.02em">Core components</h1>
+<p style="margin: 0; font-size: 16px; line-height: 25px; color: #4A4C55; text-wrap: pretty">Real buttons, inputs and links, sized for a desktop pointer: 36 px controls by default, 32 px in dense rows, 40 px for the main action of a dialog. Every control shows the same focus ring.</p>
+</header>
+
+<section aria-labelledby="btn-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<h2 id="btn-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">Buttons</h2>
+<table style="width: 100%; border-collapse: collapse; font-size: 12.5px">
+<thead><tr><th scope="col" style="text-align: left; padding: 0 0 10px; font-size: 11.5px; font-weight: 600; color: #4A4C55; width: 170px">Variant</th><th scope="col" style="text-align: left; padding: 0 0 10px; font-size: 11.5px; font-weight: 600; color: #4A4C55">Default</th><th scope="col" style="text-align: left; padding: 0 0 10px; font-size: 11.5px; font-weight: 600; color: #4A4C55">Hover</th><th scope="col" style="text-align: left; padding: 0 0 10px; font-size: 11.5px; font-weight: 600; color: #4A4C55">Focus</th><th scope="col" style="text-align: left; padding: 0 0 10px; font-size: 11.5px; font-weight: 600; color: #4A4C55">Disabled</th><th scope="col" style="text-align: left; padding: 0 0 10px; font-size: 11.5px; font-weight: 600; color: #4A4C55; width: 300px">Use for</th></tr></thead>
+<tbody>
+<sc-for list="{{buttons}}" as="b" hint-placeholder-count="6">
+<tr style="border-top: 1px solid #F0EEE9">
+<th scope="row" style="text-align: left; padding: 12px 0; font-size: 13px; font-weight: 600">{{b.name}}</th>
+<td style="padding: 12px 8px 12px 0"><button type="button" style="height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid {{b.bd}}; background: {{b.bg}}; color: {{b.fg}}; font-family: inherit; font-size: 13px; font-weight: {{b.weight}}; cursor: pointer">{{b.label}}</button></td>
+<td style="padding: 12px 8px 12px 0"><button type="button" style="height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid {{b.hbd}}; background: {{b.hbg}}; color: {{b.hfg}}; font-family: inherit; font-size: 13px; font-weight: {{b.weight}}; cursor: pointer">{{b.label}}</button></td>
+<td style="padding: 12px 8px 12px 0"><button type="button" style="height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid {{b.bd}}; background: {{b.bg}}; color: {{b.fg}}; font-family: inherit; font-size: 13px; font-weight: {{b.weight}}; box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #2F55D4; cursor: pointer">{{b.label}}</button></td>
+<td style="padding: 12px 8px 12px 0"><button type="button" disabled style="height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid {{b.dbd}}; background: {{b.dbg}}; color: #63656E; font-family: inherit; font-size: 13px; font-weight: {{b.weight}}">{{b.label}}</button></td>
+<td style="padding: 12px 0; color: #4A4C55">{{b.use}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding-top: 8px; border-top: 1px solid #F0EEE9">
+<span style="display: flex; align-items: center; gap: 8px"><button type="button" style="height: 32px; padding: 0 12px; border: 0; border-radius: 8px; background: #2F55D4; color: #FFFFFF; font-family: inherit; font-size: 12.5px; font-weight: 600">Assign</button><button type="button" style="height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: #2F55D4; color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 600">Assign</button><button type="button" style="height: 40px; padding: 0 18px; border: 0; border-radius: 8px; background: #2F55D4; color: #FFFFFF; font-family: inherit; font-size: 13.5px; font-weight: 600">Assign</button><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">32 · 36 · 40</span></span>
+<span style="display: flex; align-items: center; gap: 8px"><button type="button" style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: #2F55D4; color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #FFFFFF; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M14.5 19c0-2.8-2.5-5-5.5-5s-5.5 2.2-5.5 5M9 11a3.3 3.3 0 1 0 0-6.6A3.3 3.3 0 0 0 9 11zM19 8v6M16 11h6"></path></svg>Hire agent</button><span style="font-size: 12px; color: #4A4C55">Leading icon, 16 px, 6 px gap</span></span>
+<span style="display: flex; align-items: center; gap: 8px"><button type="button" aria-label="Pause all agents" style="width: 36px; height: 36px; border: 1px solid #DAD6CC; border-radius: 8px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #17181C; stroke-width: 2; stroke-linecap: round"><path d="M9 6v12M15 6v12"></path></svg></button><button type="button" aria-label="Close" style="width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #4A4C55; stroke-width: 1.9; stroke-linecap: round"><path d="M6 6l12 12M18 6 6 18"></path></svg></button><span style="font-size: 12px; color: #4A4C55">Icon buttons always carry an accessible name</span></span>
+</div>
+</section>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
+<section aria-labelledby="in-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<h2 id="in-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">Text fields</h2>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="c-name" style="font-size: 13px; font-weight: 600">Name</label><input id="c-name" type="text" value="Sara" style="height: 38px; box-sizing: border-box; padding: 0 12px; border: 1px solid #8A867B; border-radius: 8px; font-family: inherit; font-size: 14px; color: #17181C"><span style="font-size: 12px; color: #63656E">Shown on the desk and on cards</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="c-focus" style="font-size: 13px; font-weight: 600">Focused</label><input id="c-focus" type="text" value="SECURITY_AUDITOR" style="height: 38px; box-sizing: border-box; padding: 0 12px; border: 1px solid #2F55D4; border-radius: 8px; box-shadow: 0 0 0 3px rgba(47,85,212,0.2); font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 13px; color: #17181C"><span style="font-size: 12px; color: #63656E">Blue border and a 3 px soft ring</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="c-err" style="font-size: 13px; font-weight: 600">Budget cap</label><span style="display: flex; align-items: center; height: 38px; box-sizing: border-box; border: 1px solid #C42828; border-radius: 8px; overflow: hidden"><span aria-hidden="true" style="padding: 0 6px 0 12px; color: #4A4C55; font-size: 13px">$</span><input id="c-err" type="text" value="0.00" aria-invalid="true" aria-describedby="c-err-msg" style="flex: 1 1 auto; min-width: 0; height: 36px; border: 0; padding: 0 12px 0 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 13px; color: #17181C; background: transparent"></span><span id="c-err-msg" style="display: flex; align-items: center; gap: 5px; font-size: 12px; color: #A31919; font-weight: 500"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #A31919; stroke-width: 2; stroke-linecap: round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 8v4.5M12 15.8h.01"></path></svg>Set a cap above $0.00</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="c-dis" style="font-size: 13px; font-weight: 600; color: #4A4C55">Disabled</label><input id="c-dis" type="text" value="ai-office/task-saas" disabled style="height: 38px; box-sizing: border-box; padding: 0 12px; border: 1px solid #E8E5DE; border-radius: 8px; background: #F8F7F4; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 13px; color: #63656E"><span style="font-size: 12px; color: #63656E">Set by the office</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="c-sel" style="font-size: 13px; font-weight: 600">Select</label><select id="c-sel" style="height: 38px; padding: 0 10px; border: 1px solid #8A867B; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 14px; color: #17181C"><option>Engineering / Security</option></select></div>
+<label style="position: relative; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600">Search</span><span style="position: relative; display: flex; align-items: center"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: 10px; fill: none; stroke: #63656E; stroke-width: 1.9; stroke-linecap: round"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg><input type="search" placeholder="Search docs and code" style="width: 100%; height: 38px; box-sizing: border-box; padding: 0 10px 0 34px; border: 1px solid #8A867B; border-radius: 8px; font-family: inherit; font-size: 13px; color: #17181C"></span></label>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="c-ta" style="font-size: 13px; font-weight: 600">Textarea</label><textarea id="c-ta" rows="3" style="box-sizing: border-box; padding: 10px 12px; border: 1px solid #8A867B; border-radius: 8px; font-family: inherit; font-size: 13.5px; line-height: 20px; color: #17181C; resize: vertical">Use Zustand for board state instead of Redux.</textarea></div>
+</section>
+
+<section aria-labelledby="sel-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 18px">
+<h2 id="sel-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">Selection</h2>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Checkbox</span><label style="display: flex; align-items: center; gap: 8px; font-size: 13px"><input type="checkbox" checked style="width: 16px; height: 16px; margin: 0; accent-color: #2F55D4">Code search</label><label style="display: flex; align-items: center; gap: 8px; font-size: 13px"><input type="checkbox" style="width: 16px; height: 16px; margin: 0; accent-color: #2F55D4">Browser preview</label></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Radio</span><label style="display: flex; align-items: center; gap: 8px; font-size: 13px"><input type="radio" name="c-r" checked style="width: 16px; height: 16px; margin: 0; accent-color: #2F55D4">High reasoning</label><label style="display: flex; align-items: center; gap: 8px; font-size: 13px"><input type="radio" name="c-r" style="width: 16px; height: 16px; margin: 0; accent-color: #2F55D4">Balanced</label></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Switch</span>
+<sc-for list="{{switches}}" as="s" hint-placeholder-count="3">
+<span style="display: flex; align-items: center; gap: 10px"><button type="button" role="switch" aria-checked="{{s.on}}" aria-labelledby="{{s.id}}" style="flex: none; position: relative; width: 40px; height: 24px; border: 0; border-radius: 999px; padding: 0; background: {{s.track}}"><span aria-hidden="true" style="position: absolute; top: 3px; left: {{s.knob}}; width: 18px; height: 18px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(23,24,28,0.3)"></span></button><span id="{{s.id}}" style="font-size: 13px">{{s.label}}</span></span>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Segmented</span>
+<span role="group" aria-label="Folder access" style="align-self: flex-start; display: inline-flex; padding: 2px; border-radius: 8px; background: #EFEDE7"><button type="button" aria-pressed="false" style="height: 28px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; font-family: inherit; font-size: 12.5px; font-weight: 500; color: #4A4C55">None</button><button type="button" aria-pressed="true" style="height: 28px; padding: 0 10px; border: 0; border-radius: 6px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(23,24,28,0.12); font-family: inherit; font-size: 12.5px; font-weight: 600; color: #17181C">Read</button><button type="button" aria-pressed="false" style="height: 28px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; font-family: inherit; font-size: 12.5px; font-weight: 500; color: #4A4C55">Read &amp; write</button></span>
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E; margin-top: 6px">Slider</span>
+<input type="range" min="0" max="1" step="0.1" value="0.2" aria-label="Temperature" style="width: 100%; accent-color: #2F55D4">
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Filter chips</span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px"><button type="button" aria-pressed="true" style="height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #17181C; background: #17181C; color: #FFFFFF; font-family: inherit; font-size: 12.5px; font-weight: 500">All 9</button><button type="button" aria-pressed="false" style="height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #DAD6CC; background: #FFFFFF; color: #4A4C55; font-family: inherit; font-size: 12.5px; font-weight: 500">Idle 2</button><button type="button" aria-pressed="false" style="height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #DAD6CC; background: #FFFFFF; color: #4A4C55; font-family: inherit; font-size: 12.5px; font-weight: 500">Needs you 1</button></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Choice cards</span>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
+<label style="display: flex; gap: 10px; padding: 12px; border-radius: 12px; border: 2px solid #2F55D4; background: #F7F9FF"><input type="radio" name="c-card" checked style="flex: none; margin: 2px 0 0; width: 16px; height: 16px; accent-color: #2F55D4"><span style="display: flex; flex-direction: column"><span style="font-size: 13.5px; font-weight: 600">OpenRouter</span><span style="font-size: 12px; color: #4A4C55">One key, many models</span></span></label>
+<label style="display: flex; gap: 10px; padding: 12px; border-radius: 12px; border: 1px solid #DAD6CC; background: #FFFFFF"><input type="radio" name="c-card" style="flex: none; margin: 2px 0 0; width: 16px; height: 16px; accent-color: #2F55D4"><span style="display: flex; flex-direction: column"><span style="font-size: 13.5px; font-weight: 600">Local model</span><span style="font-size: 12px; color: #4A4C55">Free and offline</span></span></label>
+</div>
+</div>
+</section>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
+<section aria-labelledby="nav-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<h2 id="nav-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">Navigation</h2>
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Top bar tabs</span>
+<nav aria-label="Example primary" style="display: flex; gap: 2px"><a href="#" aria-current="page" style="height: 36px; display: flex; align-items: center; padding: 0 12px; border-radius: 8px; background: #EFEDE7; color: #17181C; font-size: 13.5px; font-weight: 600; text-decoration: none">Office</a><a href="#" style="height: 36px; display: flex; align-items: center; padding: 0 12px; border-radius: 8px; color: #4A4C55; font-size: 13.5px; font-weight: 500; text-decoration: none">Board</a><a href="#" style="height: 36px; display: flex; align-items: center; padding: 0 12px; border-radius: 8px; color: #4A4C55; font-size: 13.5px; font-weight: 500; text-decoration: none">Library</a><a href="#" style="height: 36px; display: flex; align-items: center; padding: 0 12px; border-radius: 8px; color: #4A4C55; font-size: 13.5px; font-weight: 500; text-decoration: none">Costs</a></nav>
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Underline tabs</span>
+<div role="tablist" aria-label="Example filter" style="display: flex; gap: 4px; border-bottom: 1px solid #E8E5DE"><button type="button" role="tab" aria-selected="true" style="height: 40px; padding: 0 10px; border: 0; border-bottom: 2px solid #2F55D4; margin-bottom: -1px; background: transparent; font-family: inherit; font-size: 13px; font-weight: 600; color: #17181C">All <span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">6</span></button><button type="button" role="tab" aria-selected="false" style="height: 40px; padding: 0 10px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: transparent; font-family: inherit; font-size: 13px; font-weight: 500; color: #4A4C55">Needs you <span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">3</span></button><button type="button" role="tab" aria-selected="false" style="height: 40px; padding: 0 10px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: transparent; font-family: inherit; font-size: 13px; font-weight: 500; color: #4A4C55">Security <span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">1</span></button></div>
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Step tabs</span>
+<div style="display: flex; gap: 2px; border-bottom: 1px solid #E8E5DE"><sc-for list="{{steps}}" as="s" hint-placeholder-count="3"><span style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 10px; border-bottom: 2px solid {{s.line}}; margin-bottom: -1px; font-size: 13px; font-weight: {{s.weight}}; color: {{s.fg}}"><span style="width: 20px; height: 20px; border-radius: 999px; background: {{s.numBg}}; color: {{s.numFg}}; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">{{s.n}}</span>{{s.label}}</span></sc-for></div>
+</section>
+
+<section aria-labelledby="fb-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<h2 id="fb-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">Feedback</h2>
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Tags</span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{tags}}" as="t" hint-placeholder-count="7"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; background: {{t.bg}}; color: {{t.fg}}; font-size: 11.5px; font-weight: 600">{{t.label}}</span></sc-for></span>
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Toast and tooltip</span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+<div role="status" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: #17181C; color: #FFFFFF; box-shadow: 0 8px 24px rgba(23,24,28,0.2); font-size: 13px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4 6.4 11.2 12.5 5" fill="none" stroke="#7FDCA0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Sara hired · desk ready in the east wing<button type="button" style="height: 26px; padding: 0 8px; border: 0; border-radius: 6px; background: rgba(255,255,255,0.12); color: #FFFFFF; font-family: inherit; font-size: 12px; font-weight: 600">Undo</button></div>
+<span style="position: relative; display: inline-flex; padding: 6px 9px; border-radius: 8px; background: #17181C; color: #FFFFFF; font-size: 12px; line-height: 16px"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace">14:06</span>&nbsp;· <strong style="font-weight: 600">$0.96</strong>&nbsp;spent</span>
+</div>
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Inline notices</span>
+<div style="display: flex; gap: 8px; padding: 10px 12px; border-radius: 10px; background: #E4F4EA"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M3.5 8.4 6.4 11.2 12.5 5" fill="none" stroke="#1C6B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-size: 12.5px; line-height: 18px; color: #1C6B3A">No unguarded loops. Rework stops after 3 rounds.</span></div>
+<div style="display: flex; gap: 10px; padding: 10px 12px; border-radius: 10px; background: #F8F7F4; border: 1px solid #E8E5DE"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 2px; fill: none; stroke: #4A4C55; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round"><path d="M7 10.5h10a2 2 0 0 1 2 2v5.5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-5.5a2 2 0 0 1 2-2zM8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg><span style="font-size: 12.5px; line-height: 18px; color: #4A4C55">Keys live in your system keychain, never in project files.</span></div>
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Meters</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px"><sc-for list="{{meters}}" as="m" hint-placeholder-count="3"><span style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #4A4C55">{{m.label}}</span><span style="display: block; height: 6px; border-radius: 999px; background: {{m.track}}; overflow: hidden"><span style="display: block; height: 6px; border-radius: 999px; width: {{m.pct}}; background: {{m.fill}}"></span></span></span></sc-for></div>
+</section>
+</div>
+
+<div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px">
+<section aria-labelledby="dlg-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<h2 id="dlg-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">Dialog</h2>
+<div style="padding: 22px; border-radius: 12px; background: rgba(23,24,28,0.42)">
+<div style="max-width: 440px; margin: 0 auto; background: #FFFFFF; border-radius: 16px; box-shadow: 0 24px 64px rgba(23,24,28,0.22), 0 4px 12px rgba(23,24,28,0.08)">
+<div style="display: flex; align-items: center; gap: 10px; padding: 16px 18px 12px; border-bottom: 1px solid #E8E5DE"><span style="flex: 1 1 auto; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 18px; font-weight: 600">Dismiss Theo?</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #4A4C55; stroke-width: 1.9; stroke-linecap: round"><path d="M6 6l12 12M18 6 6 18"></path></svg></div>
+<p style="margin: 0; padding: 14px 18px; font-size: 13px; line-height: 19px; color: #4A4C55">TSK-117 returns to the backlog and his desk is cleared. His prompt stays in your templates.</p>
+<div style="display: flex; justify-content: flex-end; gap: 8px; padding: 12px 18px; border-top: 1px solid #E8E5DE"><span style="display: inline-flex; align-items: center; height: 36px; padding: 0 12px; border: 1px solid #DAD6CC; border-radius: 8px; font-size: 13px; font-weight: 500">Keep Theo</span><span style="display: inline-flex; align-items: center; height: 36px; padding: 0 12px; border-radius: 8px; background: #C42828; color: #FFFFFF; font-size: 13px; font-weight: 600">Dismiss Theo</span></div>
+</div>
+</div>
+<p style="margin: 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">Title says what happens, body says the consequence, the confirm button repeats the verb. Escape and the close icon cancel; focus starts on the safe choice.</p>
+</section>
+
+<section aria-labelledby="tbl-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<h2 id="tbl-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">Table and empty state</h2>
+<div style="border: 1px solid #E8E5DE; border-radius: 10px; overflow: hidden">
+<table style="width: 100%; border-collapse: collapse; font-size: 12.5px">
+<thead><tr style="background: #F8F7F4"><th scope="col" style="text-align: left; padding: 8px 12px; font-size: 11.5px; font-weight: 600; color: #4A4C55">Task</th><th scope="col" style="text-align: left; padding: 8px 12px; font-size: 11.5px; font-weight: 600; color: #4A4C55">Owner</th><th scope="col" style="text-align: right; padding: 8px 12px; font-size: 11.5px; font-weight: 600; color: #4A4C55">Cost</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #F0EEE9"><td style="padding: 8px 12px"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">TSK-102</span> Architecture</td><td style="padding: 8px 12px; color: #4A4C55">Omar</td><td style="padding: 8px 12px; text-align: right; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace">$0.21</td></tr>
+<tr style="border-top: 1px solid #F0EEE9; background: #F8F7F4"><td style="padding: 8px 12px"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">TSK-111</span> Task board UI</td><td style="padding: 8px 12px; color: #4A4C55">Kai</td><td style="padding: 8px 12px; text-align: right; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace">$0.21</td></tr>
+</tbody>
+</table>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px; border: 1px dashed #BDB8AC; border-radius: 12px; text-align: center">
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #4A4C55; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15zM10 20.5h4"></path></svg>
+<span style="font-size: 14px; font-weight: 600">Nothing needs you</span>
+<span style="font-size: 12.5px; color: #4A4C55">Sam checks the floor every 2 seconds and will tell you first.</span>
+</div>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const buttons = [
+      { name: 'Primary', label: 'Assign', bg: '#2F55D4', bd: '#2F55D4', fg: '#FFFFFF', hbg: '#2442AC', hbd: '#2442AC', hfg: '#FFFFFF', dbg: '#EFEDE7', dbd: '#EFEDE7', weight: '600', use: 'The one main action of a view: Hire, Start, Assign.' },
+      { name: 'Strong', label: 'Review defect', bg: '#17181C', bd: '#17181C', fg: '#FFFFFF', hbg: '#33353C', hbd: '#33353C', hfg: '#FFFFFF', dbg: '#EFEDE7', dbd: '#EFEDE7', weight: '600', use: 'Main action inside an alert or a card on color.' },
+      { name: 'Secondary', label: 'Inspect', bg: '#FFFFFF', bd: '#DAD6CC', fg: '#17181C', hbg: '#F8F7F4', hbd: '#BDB8AC', hfg: '#17181C', dbg: '#F8F7F4', dbd: '#E8E5DE', weight: '500', use: 'Everything else that sits next to a primary.' },
+      { name: 'Ghost', label: 'Save as template', bg: 'transparent', bd: 'transparent', fg: '#2846C2', hbg: '#E9EEFD', hbd: '#E9EEFD', hfg: '#1E3A99', dbg: 'transparent', dbd: 'transparent', weight: '500', use: 'Low-emphasis actions and inline links.' },
+      { name: 'Decision', label: 'Approve', bg: '#7445D6', bd: '#7445D6', fg: '#FFFFFF', hbg: '#6236BE', hbd: '#6236BE', hfg: '#FFFFFF', dbg: '#EFEDE7', dbd: '#EFEDE7', weight: '600', use: 'Your decisions only: approve a gate, raise a cap, allow an install.' },
+      { name: 'Danger', label: 'Dismiss', bg: '#C42828', bd: '#C42828', fg: '#FFFFFF', hbg: '#A31919', hbd: '#A31919', hfg: '#FFFFFF', dbg: '#EFEDE7', dbd: '#EFEDE7', weight: '600', use: 'Removing an employee or discarding work, after a confirm.' }
+    ];
+    const sw = (id, label, on, violet) => ({ id, label, on: on ? 'true' : 'false', track: on ? (violet ? '#7445D6' : '#2F55D4') : '#8A867B', knob: on ? '19px' : '3px' });
+    const switches = [sw('c-sw1', 'On', true), sw('c-sw2', 'Off', false), sw('c-sw3', 'Gate on (decision)', true, true)];
+    const steps = [
+      { n: '1', label: 'Identity', line: 'transparent', weight: '500', fg: '#4A4C55', numBg: '#E9EEFD', numFg: '#2846C2' },
+      { n: '2', label: 'Prompt', line: '#2F55D4', weight: '600', fg: '#17181C', numBg: '#2F55D4', numFg: '#FFFFFF' },
+      { n: '3', label: 'Routing', line: 'transparent', weight: '500', fg: '#4A4C55', numBg: '#EFEDE7', numFg: '#4A4C55' }
+    ];
+    const tags = [
+      { label: 'Neutral', bg: '#F4F3EF', fg: '#4A4C55' }, { label: 'In QA', bg: '#E9EEFD', fg: '#2846C2' }, { label: 'Done', bg: '#E4F4EA', fg: '#1C6B3A' },
+      { label: 'Streaming', bg: '#FFF4D6', fg: '#7F5600' }, { label: 'Waiting on 108', bg: '#FFE9DB', fg: '#A23F08' }, { label: 'Rework 3/3', bg: '#FDE4E4', fg: '#A31919' }, { label: 'Needs you', bg: '#F1EBFD', fg: '#6236BE' }
+    ];
+    const meters = [
+      { label: 'Running · 28%', pct: '28%', fill: '#2F55D4', track: '#DCE4FB' },
+      { label: 'Soft cap · 82%', pct: '82%', fill: '#E3A008', track: '#FBEBC2' },
+      { label: 'Capped · 100%', pct: '100%', fill: '#D63030', track: '#F8D3D3' }
+    ];
+    return { buttons, switches, steps, tags, meters };
+  }
+}
+</script>
+</body>
+</html>

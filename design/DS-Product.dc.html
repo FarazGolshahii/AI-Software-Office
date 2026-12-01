@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Product components</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 1800px; box-sizing: border-box; padding: 64px 72px; background: #F4F3EF; color: #17181C; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; line-height: 20px; display: flex; flex-direction: column; gap: 24px">
+
+<header style="display: flex; flex-direction: column; gap: 10px; max-width: 900px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #63656E">Office Core DS · 07 Components</span>
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 48px; line-height: 54px; font-weight: 600; letter-spacing: -0.02em">Product components</h1>
+<p style="margin: 0; font-size: 16px; line-height: 25px; color: #4A4C55; text-wrap: pretty">The pieces only this product has: employees, tasks, money, handoffs and interventions. Each is built from the core components and the status system, with the same data everywhere it appears.</p>
+</header>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start">
+
+<section style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div><h2 style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 600">AgentRow</h2><p style="margin: 2px 0 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">Token, name, role, current work, state and cost. Opens the desk inspector.</p></div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 10px; background: {{r.bg}}">
+<span style="flex: none; width: 32px; height: 32px; box-sizing: border-box; border-radius: 999px; border: 2px solid {{r.ring}}; padding: 2px; background: #FFFFFF"><span style="display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 999px; background: {{r.tint}}; font-size: 11px; font-weight: 600">{{r.initial}}</span></span>
+<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 13px"><strong style="font-weight: 600">{{r.name}}</strong> <span style="font-size: 12px; color: #63656E">{{r.role}}</span></span><span style="font-size: 12px; line-height: 16px; color: #4A4C55; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.task}}</span></span>
+<span style="flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 7px 0 3px; border-radius: 999px; background: {{r.stTint}}; color: {{r.stText}}; font-size: 11.5px; font-weight: 600"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="{{r.ring}}"></circle><path d="{{r.glyph}}" fill="none" stroke="{{r.gc}}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{r.st}}</span><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">{{r.cost}}</span></span>
+</div>
+</sc-for>
+<div style="display: flex; align-items: center; gap: 14px; padding-top: 6px; border-top: 1px solid #F0EEE9">
+<sc-for list="{{tokens}}" as="t" hint-placeholder-count="3">
+<span style="display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="position: relative; display: block; width: {{t.size}}; height: {{t.size}}; box-sizing: border-box; border-radius: 999px; border: {{t.bw}} solid #E3A008; padding: 2px; background: #FFFFFF"><span style="display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 999px; background: #D8EEF1; font-size: {{t.font}}; font-weight: 600">K</span></span><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; color: #63656E">{{t.label}}</span></span>
+</sc-for>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div><h2 style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 600">TaskCard</h2><p style="margin: 2px 0 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">ID, priority, title, owner, one tag, time and cost. Drag to reprioritize or reassign.</p></div>
+<div style="padding: 10px; border-radius: 12px; background: #F4F3EF; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="3">
+<article style="background: #FFFFFF; border: 1px solid {{c.border}}; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 1px 2px rgba(23,24,28,0.05)">
+<span style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">{{c.id}}</span><span style="height: 18px; padding: 0 6px; border-radius: 5px; border: 1px solid {{c.priBd}}; background: {{c.priBg}}; color: {{c.priFg}}; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; font-weight: 600; line-height: 16px">{{c.pri}}</span></span>
+<span style="font-size: 13px; line-height: 18px; font-weight: 600; color: {{c.titleFg}}">{{c.title}}</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 22px; height: 22px; box-sizing: border-box; border-radius: 999px; border: 2px solid {{c.ring}}; padding: 1px; background: #FFFFFF"><span style="display: flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 999px; background: {{c.tint}}; font-size: 9px; font-weight: 600">{{c.initial}}</span></span><span style="flex: 1 1 auto; font-size: 12px; color: #4A4C55">{{c.who}}</span><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #4A4C55">{{c.meta}}</span></span>
+<sc-if value="{{c.hasTag}}" hint-placeholder-val="{{true}}"><span style="align-self: flex-start; height: 20px; padding: 0 7px; border-radius: 999px; background: {{c.tagBg}}; color: {{c.tagFg}}; font-size: 11px; font-weight: 600; line-height: 20px">{{c.tag}}</span></sc-if>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div><h2 style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 600">BudgetGauge · Pipeline</h2><p style="margin: 2px 0 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">The top bar’s cost ticker, and the phase strip above the floor.</p></div>
+<sc-for list="{{gauges}}" as="g" hint-placeholder-count="3">
+<span style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 12px; border: 1px solid #E8E5DE; border-radius: 8px">
+<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; fill: none; stroke: #4A4C55; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round"><path d="M4 7h15a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 19 20H5.5A1.5 1.5 0 0 1 4 18.5zM4 7V6.2A2.2 2.2 0 0 1 6.2 4H16M16.5 13.5h.01"></path></svg>
+<span style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 5px"><span style="display: flex; justify-content: space-between; font-size: 12px; line-height: 14px"><span><strong style="font-weight: 600; font-size: 13px">{{g.spent}}</strong><span style="color: #63656E"> / $5.00</span></span><span style="font-weight: 500; color: {{g.noteFg}}">{{g.note}}</span></span><span style="display: block; height: 4px; border-radius: 999px; background: {{g.track}}; overflow: hidden"><span style="display: block; height: 4px; width: {{g.pct}}; border-radius: 999px; background: {{g.fill}}"></span></span></span>
+</span>
+</sc-for>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid #E8E5DE; border-radius: 12px">
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #4A4C55"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#E9EEFD"></circle><path d="M5.5 9.2 7.8 11.4 12.6 6.6" fill="none" stroke="#2846C2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Blueprint</span>
+<svg width="12" height="12" viewBox="0 0 12 12" role="img" aria-label="Approval gate passed"><path d="M6 0.8 11.2 6 6 11.2 0.8 6z" fill="#7445D6"></path></svg>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#FFFFFF" stroke="#2F55D4" stroke-width="2"></circle><circle cx="9" cy="9" r="3.5" fill="#2F55D4"></circle></svg>Build</span>
+<span aria-hidden="true" style="width: 14px; height: 2px; background: #DAD6CC"></span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #63656E"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="#BDB8AC" stroke-width="1.5"></circle></svg>Verify</span>
+</div>
+<span style="font-size: 12px; line-height: 17px; color: #4A4C55">Done steps are blue checks, the current step a filled ring, upcoming steps an empty ring, and your gates violet diamonds.</span>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div><h2 style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 600">ScrumAlert</h2><p style="margin: 2px 0 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">What happened, why it matters, and at most two actions.</p></div>
+<div style="border: 1px solid #F1C9C9; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+<span style="display: flex; align-items: center; gap: 8px"><span style="flex: none; width: 26px; height: 26px; border-radius: 8px; background: #FDE4E4; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #A31919; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round"><path d="M12 4 2.8 19.5h18.4zM12 10v4.5M12 17.2h.01"></path></svg></span><span style="flex: 1 1 auto; font-size: 13px; font-weight: 600">Failure loop on TSK-108</span><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">14:10</span></span>
+<span style="font-size: 12.5px; line-height: 18px; color: #4A4C55">Ravi failed QA 3 times on refresh-token rotation. Auto-routing is halted until you step in.</span>
+<span style="display: flex; gap: 8px"><span style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; background: #17181C; color: #FFFFFF; font-size: 12.5px; font-weight: 600">Review defect</span><span style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid #DAD6CC; font-size: 12.5px; font-weight: 500">Hire a debugger</span></span>
+</div>
+<div style="border: 1px solid #E8E5DE; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+<span style="display: flex; align-items: center; gap: 8px"><span style="flex: none; height: 22px; padding: 0 8px; border-radius: 999px; background: #F1EBFD; color: #6236BE; font-size: 11.5px; font-weight: 700; line-height: 22px">Needs you</span><span style="flex: 1 1 auto; font-size: 13px; font-weight: 600">Kai wants to install a package</span></span>
+<code style="padding: 6px 8px; border-radius: 6px; background: #F8F7F4; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px">npm install @dnd-kit/sortable</code>
+<span style="font-size: 12px; line-height: 17px; color: #4A4C55">If approved, the network opens to registry.npmjs.org for this one command.</span>
+<span style="display: flex; gap: 8px"><span style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; background: #7445D6; color: #FFFFFF; font-size: 12.5px; font-weight: 600">Approve once</span><span style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid #DAD6CC; font-size: 12.5px; font-weight: 500">Deny</span></span>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div><h2 style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 600">HandoffPacket</h2><p style="margin: 2px 0 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">What travels between desks: summary, files touched, proof it works, open questions.</p></div>
+<div style="border: 1px solid #E8E5DE; border-radius: 12px; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #F8F7F4; border-bottom: 1px solid #E8E5DE">
+<span style="width: 22px; height: 22px; border-radius: 999px; background: #E3EAD6; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600">R</span>
+<svg width="16" height="10" viewBox="0 0 28 10" aria-hidden="true"><path d="M1 5H22" stroke="#4A4C55" stroke-width="2" stroke-linecap="round"></path><path d="M21 1.5 26 5 21 8.5Z" fill="#4A4C55"></path></svg>
+<span style="width: 22px; height: 22px; border-radius: 999px; background: #F6DADF; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600">S</span>
+<span style="flex: 1 1 auto; font-size: 12.5px; font-weight: 600">Code submit · TSK-108</span>
+<span style="height: 20px; padding: 0 7px; border-radius: 999px; background: #E4F4EA; color: #1C6B3A; font-size: 11px; font-weight: 600; line-height: 20px">Tests pass</span>
+</div>
+<div style="padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; line-height: 18px">
+<span>Rotation now runs in one SQLite transaction; reuse revokes the session.</span>
+<span style="display: flex; flex-direction: column; gap: 3px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #4A4C55"><span>M src/api/auth/refresh.ts</span><span>M docs/API_CONTRACTS.md</span><span>A tests/auth.refresh.race.test.ts</span></span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #1C6B3A">npm test -- auth · exit 0 · 14/14</span>
+<span style="color: #4A4C55">Open question: revoke the whole token family on reuse?</span>
+</div>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div><h2 style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 600">DefectReport</h2><p style="margin: 2px 0 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">Attached to every rejection and walked back to the exact sender.</p></div>
+<div style="border: 1px solid #F1C9C9; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; line-height: 18px">
+<span style="display: flex; align-items: center; gap: 8px"><span style="height: 20px; padding: 0 7px; border-radius: 999px; background: #FDE4E4; color: #A31919; font-size: 11px; font-weight: 700; line-height: 20px">High</span><span style="font-weight: 600">Mia → Ravi</span><span style="flex: 1 1 auto; text-align: right; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #A31919">Rework 3/3</span></span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #4A4C55">src/api/auth/refresh.ts · lines 41–58</span>
+<span>Lookup and invalidation are not atomic, so two concurrent refreshes can both succeed.</span>
+<span style="color: #4A4C55"><strong style="font-weight: 600; color: #17181C">Expected fix</strong> · wrap lookup and rotation in one transaction.</span>
+<code style="padding: 6px 8px; border-radius: 6px; background: #F8F7F4; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px">npm test -- auth.refresh.race</code>
+</div>
+</section>
+
+<section style="grid-column: span 2; background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div><h2 style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 600">LiveStream</h2><p style="margin: 2px 0 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">Reasoning and code edits as they stream, flushed 30 times a second.</p></div>
+<div style="border-radius: 12px; overflow: hidden; border: 1px solid #2C3039">
+<div style="display: flex; gap: 2px; padding: 6px; background: #16181D"><span style="height: 26px; padding: 0 10px; border-radius: 6px; background: #2C3039; color: #EEEEF0; font-size: 12px; font-weight: 600; line-height: 26px">Code</span><span style="height: 26px; padding: 0 10px; border-radius: 6px; color: #B4B7BF; font-size: 12px; font-weight: 500; line-height: 26px">Reasoning</span><span style="flex: 1 1 auto"></span><span style="display: inline-flex; align-items: center; gap: 6px; padding-right: 6px; font-size: 11.5px; font-weight: 600; color: #F7CB62"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 999px; background: #F2B533"></span>Streaming</span></div>
+<pre style="margin: 0; padding: 10px 12px; background: #0F1115; color: #EEEEF0; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; line-height: 19px; white-space: pre-wrap"><span style="color: #8B8F99">src/web/board/useBoardStore.ts</span>
+<span style="color: #7FDCA0">+ export const useBoardStore = create((set) =&gt; ({</span>
+<span style="color: #7FDCA0">+   tasks: [], moveTask: (id, status) =&gt; set(...)</span>
+<span style="color: #FF8A8A">- import { boardSlice } from './boardSlice'</span></pre>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div><h2 style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 600">ShoulderTap · Consult</h2><p style="margin: 2px 0 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">Your directive to a paused agent, and agents asking each other.</p></div>
+<div style="border: 1px solid #DCCEF7; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; background: #FBF9FF">
+<span style="font-size: 12.5px; line-height: 18px"><strong style="font-weight: 600">You → Kai</strong> Use Zustand for board state instead of Redux.</span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px"><span style="display: inline-flex; align-items: center; height: 26px; padding: 0 9px; border-radius: 999px; border: 1px solid #DAD6CC; background: #FFFFFF; font-size: 12px">This task only</span><span style="display: inline-flex; align-items: center; height: 26px; padding: 0 9px; border-radius: 999px; border: 1px solid #7445D6; background: #F1EBFD; color: #6236BE; font-size: 12px; font-weight: 600">Add to Kai’s rules</span></span>
+<span style="align-self: flex-start; display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; background: #7445D6; color: #FFFFFF; font-size: 12.5px; font-weight: 600">Resume Kai</span>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 8px">
+<span style="flex: none; width: 24px; height: 24px; border-radius: 999px; background: #D8EEF1; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600">K</span>
+<span style="padding: 8px 10px; border-radius: 4px 12px 12px 12px; background: #F4F3EF; font-size: 12.5px; line-height: 18px">Omar, is <code style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px">task.status</code> an enum? <span style="color: #63656E">· consult, no handoff</span></span>
+</div>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div><h2 style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 600">StatTile</h2><p style="margin: 2px 0 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">Label, figure, unit, one line of context. Optional meter.</p></div>
+<div style="padding: 14px 16px; border: 1px solid #E8E5DE; border-radius: 12px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12.5px; color: #4A4C55">Spent</span>
+<span style="font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 26px; line-height: 32px; font-weight: 600">$1.42 <span style="font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 500; color: #63656E">of $5.00</span></span>
+<span style="display: block; height: 6px; border-radius: 999px; background: #DCE4FB; overflow: hidden"><span style="display: block; width: 28%; height: 6px; border-radius: 999px; background: #2F55D4"></span></span>
+</div>
+<div style="padding: 14px 16px; border: 1px solid #E8E5DE; border-radius: 12px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12.5px; color: #4A4C55">Projected at finish</span>
+<span style="font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 26px; line-height: 32px; font-weight: 600">$2.60–3.10</span>
+<span style="font-size: 12px; color: #1C6B3A; font-weight: 500">Inside the cap</span>
+</div>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const rows = [
+      { name: 'Kai', role: 'Frontend', task: 'TSK-111 · Task board UI', st: 'Working', cost: '$0.21', initial: 'K', tint: '#D8EEF1', ring: '#E3A008', stTint: '#FFF4D6', stText: '#7F5600', glyph: 'M3.4 6h.01M6 6h.01M8.6 6h.01', gc: '#3D2A00', bg: '#F8F7F4' },
+      { name: 'Ravi', role: 'Backend', task: 'TSK-108 · failed QA 3×', st: 'Error', cost: '$0.38', initial: 'R', tint: '#E3EAD6', ring: '#D63030', stTint: '#FDE4E4', stText: '#A31919', glyph: 'M6 3.3V6.6M6 8.7h.01', gc: '#FFFFFF', bg: 'transparent' },
+      { name: 'Lena', role: 'UI/UX Designer', task: 'No task · idle 6 min', st: 'Idle', cost: '$0.14', initial: 'L', tint: '#FADFEA', ring: '#2E9B55', stTint: '#E4F4EA', stText: '#1C6B3A', glyph: 'M3.2 6.3 5.2 8.3 8.8 4.4', gc: '#FFFFFF', bg: 'transparent' }
+    ];
+    const tokens = [{ size: '24px', bw: '2px', font: '10px', label: '24 table' }, { size: '32px', bw: '2px', font: '11px', label: '32 list' }, { size: '46px', bw: '3px', font: '15px', label: '46 floor' }];
+    const card = (id, title, who, initial, tint, ring, pri, meta, tag, tagBg, tagFg, extra) => Object.assign({ id, title, who, initial, tint, ring, pri, meta, tag: tag || '', hasTag: !!tag, tagBg: tagBg || '', tagFg: tagFg || '', border: '#E8E5DE', titleFg: '#17181C',
+      priBd: pri === 'P1' ? '#17181C' : '#DAD6CC', priBg: pri === 'P1' ? '#17181C' : pri === 'P2' ? '#EFEDE7' : '#FFFFFF', priFg: pri === 'P1' ? '#FFFFFF' : pri === 'P2' ? '#17181C' : '#4A4C55' }, extra || {});
+    const cards = [
+      card('TSK-111', 'Task board UI with drag and drop', 'Kai · Frontend', 'K', '#D8EEF1', '#E3A008', 'P1', '06:12 · $0.21', 'Streaming', '#FFF4D6', '#7F5600'),
+      card('TSK-108', 'Auth API: login and refresh-token rotation', 'Ravi · Backend', 'R', '#E3EAD6', '#D63030', 'P1', '$0.19', 'Rework 3/3', '#FDE4E4', '#A31919', { border: '#F1C9C9' }),
+      card('TSK-104', 'Design tokens and UI kit', 'Lena · UI/UX', 'L', '#FADFEA', '#2E9B55', 'P2', '$0.09', '', '', '', { titleFg: '#4A4C55' })
+    ];
+    const gauges = [
+      { spent: '$1.42', note: '$4.56/h', noteFg: '#63656E', pct: '28%', fill: '#2F55D4', track: '#DCE4FB' },
+      { spent: '$4.12', note: 'Soft cap 80%', noteFg: '#7F5600', pct: '82%', fill: '#E3A008', track: '#FBEBC2' },
+      { spent: '$5.00', note: 'Paused', noteFg: '#A31919', pct: '100%', fill: '#D63030', track: '#F8D3D3' }
+    ];
+    return { rows, tokens, cards, gauges };
+  }
+}
+</script>
+</body>
+</html>

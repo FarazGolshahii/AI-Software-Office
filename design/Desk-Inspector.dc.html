@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Desk inspector — Kai</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; min-height: 100vh; overflow: hidden; background: #F4F3EF; color: #17181C; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; line-height: 20px">
+<div style="position: absolute; inset: 0; overflow: hidden"><dc-import name="Main" scene="live" hint-size="100%,900px"></dc-import></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 56px; bottom: 0; background: rgba(23,24,28,0.16)"></div>
+
+<aside aria-labelledby="insp-title" style="position: absolute; top: 56px; right: 0; bottom: 0; width: 560px; max-width: 100%; box-sizing: border-box; background: #FFFFFF; border-left: 1px solid #E8E5DE; box-shadow: 0 12px 32px rgba(23,24,28,0.14), 0 2px 6px rgba(23,24,28,0.06); display: flex; flex-direction: column">
+
+<header style="padding: 16px 20px 14px; border-bottom: 1px solid #E8E5DE; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="position: relative; flex: none; display: block; width: 46px; height: 46px; box-sizing: border-box; border-radius: 999px; border: 3px solid #E3A008; padding: 2px; background: #FFFFFF; box-shadow: 0 0 0 5px rgba(227,160,8,0.18)"><span style="display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 999px; background: #D8EEF1; font-size: 15px; font-weight: 600">K</span></span>
+<div style="flex: 1 1 auto; min-width: 0">
+<h2 id="insp-title" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">Kai</h2>
+<p style="margin: 0; font-size: 12.5px; color: #63656E">Frontend Developer · <span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px">FRONTEND_DEV</span></p>
+</div>
+<span style="display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px 0 5px; border-radius: 999px; background: #FFF4D6; color: #7F5600; font-size: 12.5px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="#E3A008"></circle><path d="M3.4 6h.01M6 6h.01M8.6 6h.01" fill="none" stroke="#3D2A00" stroke-width="1.9" stroke-linecap="round"></path></svg>Working · coding</span>
+<a href="Main.dc.html" aria-label="Close desk inspector" style="flex: none; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 8px; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #4A4C55; stroke-width: 1.9; stroke-linecap: round"><path d="M6 6l12 12M18 6 6 18"></path></svg></a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<span style="display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 6px; background: #F4F3EF; font-size: 12px; color: #4A4C55"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #4A4C55; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M8 8h8v8H8zM9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"></path></svg><strong style="font-weight: 600; color: #17181C">DeepSeek V4</strong>Economy</span>
+<span style="display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 6px; background: #F4F3EF; font-size: 12px; color: #4A4C55">Fallback · DeepSeek V4 Pro</span>
+<span style="display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: 6px; background: #F4F3EF; font-size: 12px; color: #4A4C55">Task <strong style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-weight: 500; color: #17181C">$0.21</strong></span>
+<span style="display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: 6px; background: #F4F3EF; font-size: 12px; color: #4A4C55">Elapsed <strong style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-weight: 500; color: #17181C">06:12</strong></span>
+<span style="display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px; border-radius: 6px; background: #F4F3EF; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #4A4C55"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #4A4C55; stroke-width: 2; stroke-linecap: round"><circle cx="7" cy="18" r="2.5"></circle><circle cx="7" cy="6" r="2.5"></circle><circle cx="17" cy="8" r="2.5"></circle><path d="M7 8.5v7M17 10.5c0 3.5-6 3-9.2 5.6"></path></svg>ai-office/task-111</span>
+</div>
+</header>
+
+<div style="flex: 1 1 auto; min-height: 0; overflow: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 16px">
+
+<section aria-labelledby="obj-h" style="padding: 12px 14px; border-radius: 10px; background: #F8F7F4; border: 1px solid #E8E5DE; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px">
+<h3 id="obj-h" style="margin: 0; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Current objective</h3>
+<span style="font-size: 12px; color: #4A4C55">3 of 5 criteria met</span>
+</div>
+<p style="margin: 0; font-size: 14px; font-weight: 600"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12.5px; font-weight: 500; color: #63656E">TSK-111</span> Task board UI with drag and drop</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 12.5px; line-height: 18px; color: #4A4C55">
+<li style="display: flex; gap: 8px; align-items: flex-start"><svg width="16" height="16" viewBox="0 0 16 16" aria-label="Done" role="img" style="flex: none; margin-top: 1px"><circle cx="8" cy="8" r="7" fill="#E4F4EA"></circle><path d="M4.8 8.2 7 10.3 11.2 6" fill="none" stroke="#1C6B3A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Columns render from GET /api/boards/:id</li>
+<li style="display: flex; gap: 8px; align-items: flex-start"><svg width="16" height="16" viewBox="0 0 16 16" aria-label="Done" role="img" style="flex: none; margin-top: 1px"><circle cx="8" cy="8" r="7" fill="#E4F4EA"></circle><path d="M4.8 8.2 7 10.3 11.2 6" fill="none" stroke="#1C6B3A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Cards show assignee, timer and priority</li>
+<li style="display: flex; gap: 8px; align-items: flex-start"><svg width="16" height="16" viewBox="0 0 16 16" aria-label="Done" role="img" style="flex: none; margin-top: 1px"><circle cx="8" cy="8" r="7" fill="#E4F4EA"></circle><path d="M4.8 8.2 7 10.3 11.2 6" fill="none" stroke="#1C6B3A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Uses design tokens from tokens.css</li>
+<li style="display: flex; gap: 8px; align-items: flex-start; color: #17181C; font-weight: 500"><svg width="16" height="16" viewBox="0 0 16 16" aria-label="In progress" role="img" style="flex: none; margin-top: 1px"><circle cx="8" cy="8" r="6.2" fill="#FFFFFF" stroke="#E3A008" stroke-width="1.6"></circle><circle cx="8" cy="8" r="2.6" fill="#E3A008"></circle></svg>Dragging a card updates its status</li>
+<li style="display: flex; gap: 8px; align-items: flex-start"><svg width="16" height="16" viewBox="0 0 16 16" aria-label="Not started" role="img" style="flex: none; margin-top: 1px"><circle cx="8" cy="8" r="6.2" fill="none" stroke="#A8A397" stroke-width="1.4"></circle></svg>Cards reorder with the keyboard</li>
+</ul>
+</section>
+
+<div role="tablist" aria-label="Inspector views" style="display: flex; gap: 4px; border-bottom: 1px solid #E8E5DE">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+<button type="button" role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="height: 38px; padding: 0 12px; margin-bottom: -1px; border: 0; border-bottom: 2px solid {{t.line}}; background: transparent; font-family: inherit; font-size: 13px; font-weight: {{t.weight}}; color: {{t.fg}}; cursor: pointer">{{t.label}}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{isLive}}" hint-placeholder-val="{{true}}">
+<section aria-label="Live work" style="display: flex; flex-direction: column; gap: 12px">
+<div style="border: 1px solid #E8E5DE; border-radius: 10px; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 2px; padding: 4px; background: #F8F7F4; border-bottom: 1px solid #E8E5DE; overflow-x: auto">
+<span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 6px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(23,24,28,0.08); font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; white-space: nowrap"><svg width="12" height="12" viewBox="0 0 24 24" role="img" aria-label="Write lease held by Kai" style="fill: none; stroke: #7F5600; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><path d="M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9h-13z"></path></svg>TaskBoard.tsx<span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 999px; background: #E3A008"></span></span>
+<span style="display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 6px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: #4A4C55; white-space: nowrap">boardSlice.ts</span>
+<span style="display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 6px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: #4A4C55; white-space: nowrap">Column.tsx</span>
+</div>
+<pre aria-label="Streaming edit to src/web/board/TaskBoard.tsx" style="margin: 0; padding: 10px 0; overflow-x: auto; background: #FFFFFF; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; line-height: 20px; color: #17181C"><code style="display: grid; grid-template-columns: 40px max-content; font-family: inherit">
+<span style="padding-right: 12px; text-align: right; color: #8A8C94; user-select: none">1</span><span style="padding-right: 16px"><span style="color: #2846C2">import</span> { DndContext, closestCorners, type DragEndEvent } <span style="color: #2846C2">from</span> <span style="color: #2E7D4F">"@dnd-kit/core"</span>;</span>
+<span style="padding-right: 12px; text-align: right; color: #8A8C94">2</span><span style="padding-right: 16px"><span style="color: #2846C2">import</span> { useAppDispatch, useAppSelector } <span style="color: #2846C2">from</span> <span style="color: #2E7D4F">"../store"</span>;</span>
+<span style="padding-right: 12px; text-align: right; color: #8A8C94">3</span><span style="padding-right: 16px"><span style="color: #2846C2">import</span> { moveTask } <span style="color: #2846C2">from</span> <span style="color: #2E7D4F">"./boardSlice"</span>;</span>
+<span style="padding-right: 12px; text-align: right; color: #8A8C94">4</span><span style="padding-right: 16px"> </span>
+<span style="padding-right: 12px; text-align: right; color: #8A8C94">5</span><span style="padding-right: 16px"><span style="color: #2846C2">export function</span> TaskBoard({ boardId }: { boardId: string }) {</span>
+<span style="padding-right: 12px; text-align: right; color: #8A8C94">6</span><span style="padding-right: 16px">  <span style="color: #2846C2">const</span> columns = useAppSelector((s) =&gt; s.board.columns);</span>
+<span style="padding-right: 12px; text-align: right; color: #8A8C94">7</span><span style="padding-right: 16px">  <span style="color: #2846C2">const</span> dispatch = useAppDispatch();</span>
+<span style="padding-right: 12px; text-align: right; color: #1C6B3A; background: #EAF6EE">+8</span><span style="padding-right: 16px; background: #EAF6EE"> </span>
+<span style="padding-right: 12px; text-align: right; color: #1C6B3A; background: #EAF6EE">+9</span><span style="padding-right: 16px; background: #EAF6EE">  <span style="color: #2846C2">function</span> handleDragEnd({ active, over }: DragEndEvent) {</span>
+<span style="padding-right: 12px; text-align: right; color: #1C6B3A; background: #EAF6EE">+10</span><span style="padding-right: 16px; background: #EAF6EE">    <span style="color: #2846C2">if</span> (!over || active.id === over.id) <span style="color: #2846C2">return</span>;</span>
+<span style="padding-right: 12px; text-align: right; color: #1C6B3A; background: #EAF6EE">+11</span><span style="padding-right: 16px; background: #EAF6EE">    dispatch(moveTask({ taskId: String(active.id), to: String(over.id) }));</span>
+<span style="padding-right: 12px; text-align: right; color: #1C6B3A; background: #EAF6EE">+12</span><span style="padding-right: 16px; background: #EAF6EE">  }</span>
+<span style="padding-right: 12px; text-align: right; color: #1C6B3A; background: #EAF6EE">+13</span><span style="padding-right: 16px; background: #EAF6EE"> </span>
+<span style="padding-right: 12px; text-align: right; color: #1C6B3A; background: #EAF6EE">+14</span><span style="padding-right: 16px; background: #EAF6EE">  <span style="color: #2846C2">return</span> (</span>
+<span style="padding-right: 12px; text-align: right; color: #1C6B3A; background: #EAF6EE">+15</span><span style="padding-right: 16px; background: #EAF6EE">    &lt;DndContext collisionDetection={closestCorners} onDragEnd={handleDragEnd}&gt;<span aria-hidden="true" style="display: inline-block; width: 7px; height: 15px; margin-left: 2px; vertical-align: -2px; background: #E3A008"></span></span>
+</code></pre>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; background: #F8F7F4; border-top: 1px solid #E8E5DE; font-size: 12px; color: #4A4C55">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 999px; background: #E3A008; box-shadow: 0 0 0 3px rgba(227,160,8,0.22)"></span>Streaming · <span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace">46 tok/s</span></span>
+<span style="display: inline-flex; align-items: center; gap: 6px">Snapshot <span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; color: #17181C">4f9c2e1</span> taken before this turn</span>
+</div>
+</div>
+
+<section aria-labelledby="files-h" style="display: flex; flex-direction: column; gap: 6px">
+<h3 id="files-h" style="margin: 0; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Files in this turn</h3>
+<div style="border: 1px solid #E8E5DE; border-radius: 10px">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 8px 12px; border-bottom: 1px solid #F0EEE9; font-size: 12.5px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">src/web/board/TaskBoard.tsx</span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px"><span style="color: #1C6B3A">+38</span> <span style="color: #A31919">−4</span></span>
+<span style="display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: 999px; background: #FFF4D6; color: #7F5600; font-size: 11.5px; font-weight: 600">Write lease</span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 8px 12px; border-bottom: 1px solid #F0EEE9; font-size: 12.5px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">src/web/board/boardSlice.ts</span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px"><span style="color: #1C6B3A">+52</span> <span style="color: #A31919">−0</span></span>
+<span style="display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; background: #E9EEFD; color: #2846C2; font-size: 11.5px; font-weight: 600">New file</span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 8px 12px; font-size: 12.5px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">docs/API_CONTRACTS.md</span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">read</span>
+<span style="display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; background: #F4F3EF; color: #4A4C55; font-size: 11.5px; font-weight: 600">Wiki · pinned</span>
+</div>
+</div>
+</section>
+
+<section aria-label="Last consult" style="display: flex; gap: 10px; padding: 10px 12px; border: 1px dashed #BDB8AC; border-radius: 10px">
+<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 1px; fill: none; stroke: #4A4C55; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round"><path d="M4 6h11v8H8l-4 3z"></path><path d="M15 9h5v8l-3-2h-6v-1"></path></svg>
+<p style="margin: 0; font-size: 12.5px; line-height: 18px; color: #4A4C55"><strong style="color: #17181C; font-weight: 600">Consulted Omar</strong> at 14:09 · “Is task.status an enum?” → “Yes: todo | doing | review | done.” Answered in 9 s without pausing Omar’s task.</p>
+</section>
+</section>
+</sc-if>
+
+<sc-if value="{{isReason}}" hint-placeholder-val="{{false}}">
+<section aria-label="Reasoning trace" style="display: flex; flex-direction: column; gap: 10px">
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<li style="display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px"><span style="width: 24px; height: 24px; border-radius: 999px; background: #E4F4EA; color: #1C6B3A; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">1</span><span style="font-size: 13px; line-height: 19px"><strong style="font-weight: 600">Read the contract.</strong> <span style="color: #4A4C55">GET /api/boards/:id returns columns[] with tasks[]; status changes go through PATCH /api/tasks/:id/status.</span></span></li>
+<li style="display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px"><span style="width: 24px; height: 24px; border-radius: 999px; background: #E4F4EA; color: #1C6B3A; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">2</span><span style="font-size: 13px; line-height: 19px"><strong style="font-weight: 600">Checked the enum with Omar.</strong> <span style="color: #4A4C55">Status is todo | doing | review | done, so columns map 1:1.</span></span></li>
+<li style="display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px"><span style="width: 24px; height: 24px; border-radius: 999px; background: #E4F4EA; color: #1C6B3A; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">3</span><span style="font-size: 13px; line-height: 19px"><strong style="font-weight: 600">Chose Redux Toolkit for board state.</strong> <span style="color: #4A4C55">store/ already has a configured store; reusing it.</span></span></li>
+<li style="display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px"><span style="width: 24px; height: 24px; border-radius: 999px; background: #FFF4D6; color: #7F5600; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">4</span><span style="font-size: 13px; line-height: 19px"><strong style="font-weight: 600">Now: optimistic moveTask on drag end.</strong> <span style="color: #4A4C55">Dispatch first, then PATCH; keep the previous column for rollback.</span></span></li>
+<li style="display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px"><span style="width: 24px; height: 24px; border-radius: 999px; border: 1.5px solid #BDB8AC; box-sizing: border-box; color: #63656E; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">5</span><span style="font-size: 13px; line-height: 19px"><strong style="font-weight: 600">Next: roll back on 409 and add a keyboard sensor.</strong> <span style="color: #4A4C55">Then hand off to QA with unit tests.</span></span></li>
+</ol>
+<p style="margin: 0; padding: 10px 12px; border-radius: 10px; background: #F8F7F4; font-size: 12.5px; line-height: 19px; color: #4A4C55; font-style: italic">“over can be null when the card is dropped outside a column — return early so the store never receives an undefined target.”</p>
+</section>
+</sc-if>
+
+<sc-if value="{{isPrompt}}" hint-placeholder-val="{{false}}">
+<section aria-label="Prompt and config" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: #4A4C55">System prompt <span style="height: 22px; display: inline-flex; align-items: center; padding: 0 8px; border-radius: 999px; background: #E9EEFD; color: #2846C2; font-weight: 600; font-size: 11.5px">v3 · current</span></span>
+<a href="Hire-Prompt.dc.html" style="font-size: 12.5px; font-weight: 600; color: #2846C2; text-decoration: none">Edit prompt</a>
+</div>
+<div style="border: 1px solid #E8E5DE; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px; font-size: 12.5px; line-height: 19px; color: #4A4C55">
+<div><strong style="display: block; color: #17181C; font-weight: 600">Mission &amp; persona</strong>You build accessible React + TypeScript interfaces from the Architect’s contracts and the Designer’s tokens.</div>
+<div><strong style="display: block; color: #17181C; font-weight: 600">Duties</strong>Read the contract, consult the Backend on unclear responses, write components with tests, hand off to QA with evidence.</div>
+<div><strong style="display: block; color: #17181C; font-weight: 600">Rules</strong>Tailwind only, no inline styles. Every interactive element is keyboard reachable. Never edit api/ files.</div>
+</div>
+<h3 style="margin: 0; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Version history</h3>
+<div style="display: flex; flex-direction: column; border: 1px solid #E8E5DE; border-radius: 10px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid #F0EEE9; font-size: 12.5px"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-weight: 500; width: 28px">v3</span><span style="flex: 1; color: #4A4C55">Added keyboard-reach rule from a tap on the shoulder</span><span style="color: #63656E">Current</span></div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid #F0EEE9; font-size: 12.5px"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-weight: 500; width: 28px">v2</span><span style="flex: 1; color: #4A4C55">Tailwind only, no inline styles</span><button type="button" style="height: 28px; padding: 0 10px; border: 1px solid #DAD6CC; border-radius: 6px; background: #FFFFFF; font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer">Roll back to v2</button></div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; font-size: 12.5px"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-weight: 500; width: 28px">v1</span><span style="flex: 1; color: #4A4C55">Starter template FRONTEND_DEV</span><button type="button" style="height: 28px; padding: 0 10px; border: 1px solid #DAD6CC; border-radius: 6px; background: #FFFFFF; font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer">Roll back to v1</button></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; color: #4A4C55">
+<span style="height: 24px; display: inline-flex; align-items: center; padding: 0 8px; border-radius: 6px; background: #F4F3EF">Receives from · Architect, UI/UX</span>
+<span style="height: 24px; display: inline-flex; align-items: center; padding: 0 8px; border-radius: 6px; background: #F4F3EF">Consults · Backend, UI/UX</span>
+<span style="height: 24px; display: inline-flex; align-items: center; padding: 0 8px; border-radius: 6px; background: #F4F3EF">Hands off to · QA Tester</span>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isHistory}}" hint-placeholder-val="{{false}}">
+<section aria-label="History" style="display: flex; flex-direction: column; gap: 0">
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+<li style="display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 10px; padding: 10px 0; border-bottom: 1px solid #F0EEE9; font-size: 12.5px; line-height: 18px"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">14:04</span><span><strong style="font-weight: 600">SPEC_DELIVERY</strong> <span style="color: #4A4C55">from Omar · API contracts v2 and tokens.css</span></span><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">—</span></li>
+<li style="display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 10px; padding: 10px 0; border-bottom: 1px solid #F0EEE9; font-size: 12.5px; line-height: 18px"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">14:06</span><span><strong style="font-weight: 600">Approved by you</strong> <span style="color: #4A4C55">· npm install @dnd-kit/core</span></span><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">—</span></li>
+<li style="display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 10px; padding: 10px 0; border-bottom: 1px solid #F0EEE9; font-size: 12.5px; line-height: 18px"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">14:09</span><span><strong style="font-weight: 600">Consult</strong> <span style="color: #4A4C55">· asked Omar about task.status</span></span><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #4A4C55">$0.002</span></li>
+<li style="display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 10px; padding: 10px 0; font-size: 12.5px; line-height: 18px"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">14:10</span><span><strong style="font-weight: 600">Failover</strong> <span style="color: #4A4C55">· 429 from OpenRouter, one turn on DeepSeek V4 Pro</span></span><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #4A4C55">$0.02</span></li>
+</ol>
+</section>
+</sc-if>
+</div>
+
+<footer style="padding: 12px 20px; border-top: 1px solid #E8E5DE; display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<a href="Tap-Shoulder.dc.html" style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 8px; background: #7445D6; color: #FFFFFF; font-size: 13.5px; font-weight: 600; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #FFFFFF; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"></path><path d="M12 10V4.5a1.5 1.5 0 0 1 3 0V11"></path><path d="M15 10.5V6.5a1.5 1.5 0 0 1 3 0V14a6.5 6.5 0 0 1-6.5 6.5h-.8a6 6 0 0 1-5.2-3l-2.2-3.8a1.5 1.5 0 0 1 2.5-1.6L9 14"></path></svg>Tap shoulder · pause &amp; chat</a>
+<button type="button" style="height: 40px; padding: 0 14px; border: 1px solid #DAD6CC; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 13.5px; font-weight: 500; color: #17181C; cursor: pointer">Reassign</button>
+<button type="button" style="height: 40px; padding: 0 14px; border: 1px solid #DAD6CC; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 13.5px; font-weight: 500; color: #17181C; cursor: pointer">Bench</button>
+<span style="flex: 1 1 auto"></span>
+<button type="button" style="height: 40px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; font-family: inherit; font-size: 13.5px; font-weight: 500; color: #4A4C55; cursor: pointer">Undo last turn</button>
+</footer>
+</aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'live' };
+  }
+  renderVals() {
+    const tab = this.state.tab;
+    const defs = [
+      { key: 'live', label: 'Live work' },
+      { key: 'reason', label: 'Reasoning' },
+      { key: 'prompt', label: 'Prompt & config' },
+      { key: 'history', label: 'History' }
+    ];
+    const tabs = defs.map((d) => {
+      const on = d.key === tab;
+      return { label: d.label, selected: on ? 'true' : 'false', line: on ? '#2F55D4' : 'transparent', weight: on ? '600' : '500', fg: on ? '#17181C' : '#4A4C55', pick: () => this.setState({ tab: d.key }) };
+    });
+    return { tabs, isLive: tab === 'live', isReason: tab === 'reason', isPrompt: tab === 'prompt', isHistory: tab === 'history' };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2846C2}a:hover{color:#1E3A99}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F4F3EF; color: #17181C; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; line-height: 20px">
+<dc-import name="TopBar" active="none" budget="live" hint-size="100%,56px"></dc-import>
+<main style="flex: 1 1 auto; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 20px 24px 40px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px">
+
+<nav aria-label="Settings sections" style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<h1 style="margin: 0 0 10px; padding: 0 10px; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.01em">Settings</h1>
+<sc-for list="{{sections}}" as="s" hint-placeholder-count="8">
+<a href="#{{s.id}}" style="display: flex; align-items: center; height: 34px; padding: 0 10px; border-radius: 8px; text-decoration: none; color: #17181C; font-size: 13px; font-weight: 500">{{s.title}}</a>
+</sc-for>
+</nav>
+
+<div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<sc-for list="{{sections}}" as="s" hint-placeholder-count="8">
+<section id="{{s.id}}" aria-labelledby="{{s.hid}}" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 14px">
+<header style="padding: 14px 18px 10px; border-bottom: 1px solid #F0EEE9">
+<h2 id="{{s.hid}}" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 16px; line-height: 22px; font-weight: 600">{{s.title}}</h2>
+<p style="margin: 2px 0 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">{{s.desc}}</p>
+</header>
+<sc-for list="{{s.rows}}" as="r" hint-placeholder-count="3">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 11px 18px; border-top: 1px solid {{r.line}}">
+<span style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column"><span id="{{r.id}}" style="font-size: 13.5px; font-weight: 600">{{r.title}}</span><span style="font-size: 12.5px; line-height: 18px; color: #4A4C55">{{r.desc}}</span></span>
+<span style="flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; max-width: 100%">
+<sc-if value="{{r.hasPill}}" hint-placeholder-val="{{false}}"><span style="display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px; border-radius: 999px; background: {{r.pillBg}}; color: {{r.pillFg}}; font-size: 12px; font-weight: 600; white-space: nowrap">{{r.pill}}</span></sc-if>
+<sc-if value="{{r.hasValue}}" hint-placeholder-val="{{true}}"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12.5px; color: #17181C">{{r.value}}</span></sc-if>
+<sc-if value="{{r.hasChips}}" hint-placeholder-val="{{false}}"><span style="display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end"><sc-for list="{{r.chips}}" as="c" hint-placeholder-count="3"><span style="height: 22px; padding: 0 7px; border-radius: 6px; background: #EFEDE7; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; line-height: 22px">{{c}}</span></sc-for></span></sc-if>
+<sc-if value="{{r.hasStepper}}" hint-placeholder-val="{{false}}"><span role="group" aria-label="{{r.title}}" style="display: inline-flex; align-items: center; border: 1px solid #8A867B; border-radius: 8px; overflow: hidden"><button type="button" onClick="{{r.dec}}" aria-label="Fewer" style="width: 32px; height: 32px; border: 0; background: #FFFFFF; font-family: inherit; font-size: 16px; color: #17181C; cursor: pointer">−</button><output style="min-width: 36px; text-align: center; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 13px; font-weight: 600">{{r.num}}</output><button type="button" onClick="{{r.inc}}" aria-label="More" style="width: 32px; height: 32px; border: 0; background: #FFFFFF; font-family: inherit; font-size: 16px; color: #17181C; cursor: pointer">+</button></span></sc-if>
+<sc-if value="{{r.hasSwitch}}" hint-placeholder-val="{{false}}"><button type="button" role="switch" aria-checked="{{r.on}}" aria-labelledby="{{r.id}}" onClick="{{r.flip}}" style="flex: none; position: relative; width: 40px; height: 24px; border: 0; border-radius: 999px; padding: 0; background: {{r.track}}; cursor: pointer"><span aria-hidden="true" style="position: absolute; top: 3px; left: {{r.knob}}; width: 18px; height: 18px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(23,24,28,0.3)"></span></button></sc-if>
+<sc-if value="{{r.hasBtn}}" hint-placeholder-val="{{false}}"><button type="button" disabled="{{r.btnOff}}" style="height: 32px; padding: 0 12px; border: 1px solid {{r.btnBd}}; border-radius: 8px; background: {{r.btnBg}}; font-family: inherit; font-size: 12.5px; font-weight: 500; color: {{r.btnFg}}; cursor: pointer; white-space: nowrap">{{r.btn}}</button></sc-if>
+</span>
+</div>
+</sc-for>
+<sc-if value="{{s.isPolicy}}" hint-placeholder-val="{{false}}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px; padding: 4px 18px 16px">
+<sc-for list="{{policy}}" as="p" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 12px; border: 1px solid #E8E5DE">
+<span style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: {{p.fg}}"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: {{p.dot}}"></span>{{p.label}}</span><sc-if value="{{p.locked}}" hint-placeholder-val="{{false}}"><span style="font-size: 11px; font-weight: 600; color: #63656E">Locked</span></sc-if></span>
+<span style="font-size: 12px; line-height: 17px; color: #4A4C55">{{p.desc}}</span>
+<span style="display: flex; flex-wrap: wrap; gap: 4px"><sc-for list="{{p.cmds}}" as="k" hint-placeholder-count="5"><span style="height: 22px; padding: 0 7px; border-radius: 6px; background: {{p.bg}}; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; line-height: 22px; color: #17181C">{{k}}</span></sc-for></span>
+<sc-if value="{{p.editable}}" hint-placeholder-val="{{true}}"><button type="button" style="align-self: flex-start; height: 28px; padding: 0 8px; border: 0; background: transparent; font-family: inherit; font-size: 12.5px; font-weight: 500; color: #2846C2; cursor: pointer">+ Add a command</button></sc-if>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; padding: 0 18px 14px; font-size: 12px; line-height: 17px; color: #63656E">Pipes, subshells and redirects are parsed first: if any part of a chained command is blocked, nothing runs and Sam logs a security alert.</p>
+</sc-if>
+</section>
+</sc-for>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { streams: 4, runners: 2, bg: true, merge: true, redact: true, docker: true, undoCache: true };
+  }
+  renderVals() {
+    const st = this.state;
+    const ok = ['#E4F4EA', '#1C6B3A'], muted = ['#EFEDE7', '#4A4C55'], info = ['#E9EEFD', '#2846C2'];
+    const ghost = { btnBd: '#DAD6CC', btnBg: '#FFFFFF', btnFg: '#17181C' };
+    const row = (o) => Object.assign({ hasPill: !!o.pill, hasValue: !!o.value, hasChips: !!o.chips, hasStepper: !!o.stepper, hasSwitch: !!o.sw, hasBtn: !!o.btn, btnOff: !!o.btnOff }, ghost, o.btnOff ? { btnFg: '#63656E', btnBg: '#F8F7F4', btnBd: '#E8E5DE' } : {}, o,
+      o.pillTone ? { pillBg: o.pillTone[0], pillFg: o.pillTone[1] } : {});
+    const sw = (key) => { const on = !!st[key]; return { sw: true, on: on ? 'true' : 'false', track: on ? '#2F55D4' : '#8A867B', knob: on ? '19px' : '3px', flip: () => this.setState({ [key]: !on }) }; };
+    const step = (key, min, max) => ({ stepper: true, num: String(st[key]), dec: () => this.setState({ [key]: Math.max(min, st[key] - 1) }), inc: () => this.setState({ [key]: Math.min(max, st[key] + 1) }) });
+    const S = [
+      { id: 'models', title: 'Model providers', desc: 'Keys live in your system keychain. The office stores only a reference name.', rows: [
+        row({ title: 'OpenRouter', desc: 'Claude, GPT, DeepSeek, Gemini and Qwen through one key · sk-or-…a91f', pill: 'Connected', pillTone: ok, btn: 'Test' }),
+        row({ title: 'Anthropic', desc: 'Native API with prompt caching for repeated context', pill: 'Connected', pillTone: ok, btn: 'Test' }),
+        row({ title: 'OpenAI-compatible endpoint', desc: 'Any server that speaks the OpenAI API', pill: 'Not connected', pillTone: muted, btn: 'Connect' }),
+        row({ title: 'Local models', desc: 'Ollama at http://localhost:11434 · 3 models installed', pill: 'Found', pillTone: info, btn: 'Choose models' }),
+        row({ title: 'Pricing table', desc: 'Used to turn tokens into dollars on every call. You can edit any row.', value: 'Updated 3 days ago', btn: 'Update prices' })
+      ] },
+      { id: 'limits', title: 'Concurrency', desc: 'Extra work waits in line instead of slowing down your computer.', rows: [
+        row(Object.assign({ id: 'r-streams', title: 'Agents streaming at once', desc: 'Others wait for a free slot. They show as Waiting on the floor.' }, step('streams', 1, 8))),
+        row(Object.assign({ id: 'r-runners', title: 'Build and test runners at once', desc: 'Keeps parallel compiles from thrashing your disk and CPU.' }, step('runners', 1, 4)))
+      ] },
+      { id: 'sandbox', title: 'Sandbox', desc: 'Where agents’ build and test commands run.', rows: [
+        row(Object.assign({ id: 'r-docker', title: 'Run commands in containers', desc: 'Docker found. One throwaway container per command, no network unless an install is approved.' }, sw('docker'))),
+        row({ title: 'Container limits', desc: 'Per command', value: '1 GB · 2 CPUs · 256 processes' }),
+        row({ title: 'Without Docker', desc: 'Restricted process in the workspace with an empty environment; the whole process tree is killed at the time limit.', value: '120 s limit' }),
+        row({ title: 'Registries open during approved installs', desc: 'Everything else stays unreachable.', chips: ['registry.npmjs.org', 'crates.io', 'pypi.org'] })
+      ] },
+      { id: 'policy', title: 'Command policy', desc: 'Checked before any process starts.', rows: [], isPolicy: true },
+      { id: 'git', title: 'Git safety', desc: 'Agents never touch your main branch or push anywhere.', rows: [
+        row({ title: 'Integration branch', desc: 'Finished tasks land here for you to review and merge.', value: 'ai-office/<project>' }),
+        row({ title: 'Task branches', desc: 'One short-lived branch per task.', value: 'ai-office/task-<id>' }),
+        row(Object.assign({ id: 'r-merge', title: 'Merge into the integration branch after QA passes', desc: 'Off means every task waits for you.' }, sw('merge'))),
+        row(Object.assign({ id: 'r-undo', title: 'Snapshot before every agent turn', desc: 'Powers Undo last agent turn on every desk.' }, sw('undoCache')))
+      ] },
+      { id: 'recovery', title: 'Loops and recovery', desc: 'What happens when something goes wrong.', rows: [
+        row({ title: 'Stop a rework loop after', desc: 'The task is blocked and comes to you with the defect history.', value: '3 rounds' }),
+        row({ title: 'Provider errors and stalls', desc: 'Retry with backoff, then switch to the employee’s fallback model.', value: '1 s · 2 s · 4 s' }),
+        row({ title: 'Low disk space', desc: 'Everyone pauses before a write could fail mid-stream.', value: '< 500 MB' }),
+        row({ title: 'After a crash', desc: 'Running tasks restart from their last checkpoint; dirty work waits for your review.', pill: 'Automatic', pillTone: muted })
+      ] },
+      { id: 'data', title: 'Data and privacy', desc: 'Nothing about your projects leaves this computer except calls to the providers you connected.', rows: [
+        row({ title: 'Office data', desc: 'Projects, ledger, history and the code index.', value: '~/.virtual-office', btn: 'Show folder' }),
+        row(Object.assign({ id: 'r-redact', title: 'Hide secrets in streams and logs', desc: 'Anything that looks like a key or token is masked before it is shown or stored.' }, sw('redact'))),
+        row({ title: 'Raw tool output', desc: 'Deleted after 7 days. Handoffs, costs and library docs are kept.', value: '7 days' })
+      ] },
+      { id: 'daemon', title: 'Background office', desc: 'The office keeps working when this window is closed.', rows: [
+        row(Object.assign({ id: 'r-bg', title: 'Keep working after I close the window', desc: 'Agents pause on their own when they need you, and you get a notification.' }, sw('bg'))),
+        row({ title: 'Office service', desc: 'Running since 13:40 · using 21 MB', pill: 'Running', pillTone: ok, btn: 'Quit service' }),
+        row({ title: 'Phone companion', desc: 'Watch the floor and approve gates from your phone over your own network.', btn: 'Coming later', btnOff: true })
+      ] }
+    ];
+    const sections = S.map((s) => Object.assign({}, s, { hid: s.id + '-h', rows: s.rows.map((r, i) => Object.assign({ id: s.id + '-r' + i }, r, { line: i ? '#F0EEE9' : 'transparent' })) }));
+    const policy = [
+      { label: 'Runs right away', dot: '#2E9B55', fg: '#1C6B3A', bg: '#E4F4EA', desc: 'Safe toolchain commands, inside the sandbox.', cmds: ['cargo check', 'cargo test', 'npm run build', 'npm test', 'pytest', 'go test', 'tsc --noEmit'], editable: true },
+      { label: 'Asks you first', dot: '#7445D6', fg: '#6236BE', bg: '#F1EBFD', desc: 'The task pauses until you approve once or always.', cmds: ['npm install <pkg>', 'cargo add <crate>', 'pip install <pkg>', 'rm -rf <dir>'], editable: true },
+      { label: 'Always blocked', dot: '#D63030', fg: '#A31919', bg: '#FDE4E4', desc: 'Rejected before a process starts and logged as a security alert.', cmds: ['sudo', 'su', 'curl | bash', 'wget', 'ssh', 'scp', 'chmod 777', 'mkfs', 'dd', 'git push --force'], editable: false, locked: true }
+    ];
+    return { sections, policy };
+  }
+}
+</script>
+</body>
+</html>

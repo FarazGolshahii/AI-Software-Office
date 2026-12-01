@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Status system</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 1400px; box-sizing: border-box; padding: 64px 72px; background: #F4F3EF; color: #17181C; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; line-height: 20px; display: flex; flex-direction: column; gap: 36px">
+
+<header style="display: flex; flex-direction: column; gap: 10px; max-width: 900px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #63656E">Office Core DS · 05 Status</span>
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 48px; line-height: 54px; font-weight: 600; letter-spacing: -0.02em">Status system</h1>
+<p style="margin: 0; font-size: 16px; line-height: 25px; color: #4A4C55; text-wrap: pretty">The engine tracks many precise states; people see five. Each agent state has one color, one glyph and one word, drawn the same way on the floor, in lists and on cards, and each one says what you can do next.</p>
+</header>
+
+<section aria-labelledby="agent-h" style="display: flex; flex-direction: column; gap: 14px">
+<h2 id="agent-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 22px; line-height: 28px; font-weight: 600">Agent states</h2>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px">
+<sc-for list="{{agent}}" as="s" hint-placeholder-count="5">
+<article style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+<div style="position: relative; height: 150px; background: #F1EEE7; border-bottom: 1px solid #E8E5DE">
+<span aria-hidden="true" style="position: absolute; left: 50%; top: 22px; transform: translateX(-50%); display: block; width: 46px; height: 46px; box-sizing: border-box; border-radius: 999px; border: 3px solid {{s.ring}}; padding: 2px; background: #FFFFFF; box-shadow: {{s.halo}}; opacity: {{s.dim}}"><span style="display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 999px; background: #D8EEF1; font-size: 15px; font-weight: 600">K</span><svg width="18" height="18" viewBox="0 0 12 12" style="position: absolute; right: -5px; bottom: -4px"><circle cx="6" cy="6" r="5.4" fill="{{s.ring}}" stroke="#FFFFFF" stroke-width="1.2"></circle><path d="{{s.glyph}}" fill="none" stroke="{{s.gc}}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+<span aria-hidden="true" style="position: absolute; left: 50%; top: 80px; transform: translateX(-50%); width: 128px; height: 52px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #D2CDC1; border-radius: 6px; opacity: {{s.desk}}"><span style="position: absolute; left: 39px; top: 8px; width: 48px; height: 4px; border-radius: 2px; background: {{s.screen}}; box-shadow: {{s.glow}}"></span><sc-if value="{{s.papers}}" hint-placeholder-val="{{false}}"><span style="position: absolute; right: 8px; bottom: 7px; width: 18px; height: 14px; border-radius: 2px; background: #FFFFFF; border: 1px solid #BDB8AC; box-shadow: 2px -2px 0 -1px #FFFFFF, 2px -2px 0 0 #BDB8AC"></span></sc-if></span>
+</div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<span style="display: inline-flex; align-self: flex-start; align-items: center; gap: 4px; height: 24px; padding: 0 9px 0 4px; border-radius: 999px; background: {{s.tint}}; color: {{s.text}}; font-size: 12px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="{{s.ring}}"></circle><path d="{{s.glyph}}" fill="none" stroke="{{s.gc}}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{s.label}}</span>
+<p style="margin: 0; font-size: 13px; line-height: 19px">{{s.meaning}}</p>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Engine states</span>
+<span style="display: flex; flex-wrap: wrap; gap: 4px"><sc-for list="{{s.engine}}" as="e" hint-placeholder-count="2"><span style="height: 20px; padding: 0 6px; border-radius: 5px; background: #EFEDE7; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 20px">{{e}}</span></sc-for></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">On the floor</span>
+<span style="font-size: 12.5px; line-height: 18px; color: #4A4C55">{{s.floor}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">You can</span>
+<span style="font-size: 12.5px; line-height: 18px; color: #17181C">{{s.actions}}</span>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="task-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: baseline; gap: 12px"><h2 id="task-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 22px; line-height: 28px; font-weight: 600">Task lifecycle</h2><span style="font-size: 13px; color: #4A4C55">Eight engine states, six board columns.</span></div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{columns}}" as="c" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 12px; background: #F8F7F4; border: 1px solid #E8E5DE">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: {{c.dot}}"></span>{{c.name}}</span>
+<span style="display: flex; flex-direction: column; gap: 4px"><sc-for list="{{c.engine}}" as="e" hint-placeholder-count="2"><span style="align-self: flex-start; height: 20px; padding: 0 6px; border-radius: 5px; background: #FFFFFF; border: 1px solid #E8E5DE; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 18px">{{e}}</span></sc-for></span>
+<span style="font-size: 12px; line-height: 17px; color: #4A4C55">{{c.desc}}</span>
+<sc-if value="{{c.hasTag}}" hint-placeholder-val="{{false}}"><span style="align-self: flex-start; height: 20px; padding: 0 7px; border-radius: 999px; background: {{c.tagBg}}; color: {{c.tagFg}}; font-size: 11px; font-weight: 600; line-height: 20px">{{c.tag}}</span></sc-if>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">A rejected task goes back to whoever sent it with <span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px">rework_count + 1</span> and a red “Rework n/3” tag. At the limit it moves to Blocked and the agent turns to Error. A task waiting on you keeps its column and gains a violet “Needs you” tag.</p>
+</section>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
+<section aria-labelledby="alert-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<h2 id="alert-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">Alert severity</h2>
+<sc-for list="{{alerts}}" as="a" hint-placeholder-count="5">
+<div style="display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; gap: 12px; padding-top: 10px; border-top: 1px solid #F0EEE9">
+<span style="justify-self: start; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; background: {{a.bg}}; color: {{a.fg}}; font-size: 11.5px; font-weight: 700">{{a.label}}</span>
+<span style="font-size: 12.5px; line-height: 18px; color: #4A4C55"><strong style="font-weight: 600; color: #17181C">{{a.when}}</strong> {{a.what}}</span>
+</div>
+</sc-for>
+</section>
+
+<section aria-labelledby="money-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<h2 id="money-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">Budget states</h2>
+<sc-for list="{{budget}}" as="b" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 212px minmax(0, 1fr); align-items: center; gap: 14px; padding-top: 10px; border-top: 1px solid #F0EEE9">
+<span style="display: flex; flex-direction: column; gap: 5px; padding: 8px 12px; border: 1px solid #E8E5DE; border-radius: 8px">
+<span style="display: flex; justify-content: space-between; gap: 6px; font-size: 12px; line-height: 14px"><span><strong style="font-weight: 600; font-size: 13px">{{b.spent}}</strong><span style="color: #63656E"> / $5.00</span></span><span style="font-weight: 500; color: {{b.noteFg}}">{{b.note}}</span></span>
+<span style="display: block; height: 4px; border-radius: 999px; background: {{b.track}}; overflow: hidden"><span style="display: block; height: 4px; border-radius: 999px; width: {{b.pct}}; background: {{b.fill}}"></span></span>
+</span>
+<span style="font-size: 12.5px; line-height: 18px; color: #4A4C55"><strong style="font-weight: 600; color: #17181C">{{b.name}}.</strong> {{b.desc}}</span>
+</div>
+</sc-for>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const agent = [
+      { label: 'Idle', ring: '#2E9B55', tint: '#E4F4EA', text: '#1C6B3A', glyph: 'M3.2 6.3 5.2 8.3 8.8 4.4', gc: '#FFFFFF', screen: '#3FBF6E', glow: '0 0 8px 1px rgba(46,155,85,0.45)', halo: 'none', dim: '1', desk: '1', papers: false,
+        meaning: 'Nothing in the queue. Ready for a task.', engine: ['IDLE'], floor: 'Relaxed at the desk, green screen, no papers.', actions: 'Assign a task, bench, dismiss.' },
+      { label: 'Working', ring: '#E3A008', tint: '#FFF4D6', text: '#7F5600', glyph: 'M3.4 6h.01M6 6h.01M8.6 6h.01', gc: '#3D2A00', screen: '#F2B533', glow: '0 0 10px 2px rgba(227,160,8,0.55)', halo: '0 0 0 5px rgba(227,160,8,0.20)', dim: '1', desk: '1', papers: true,
+        meaning: 'Thinking, coding, testing or walking a handoff.', engine: ['MOVING', 'THINKING', 'CODING', 'TESTING'], floor: 'Amber pulse, glowing screen, papers stack up when work queues.', actions: 'Inspect live work, tap on the shoulder.' },
+      { label: 'Waiting', ring: '#EE6A1F', tint: '#FFE9DB', text: '#A23F08', glyph: 'M6 3.4V6.2L7.9 7.4', gc: '#FFFFFF', screen: '#FF8A47', glow: '0 0 8px 1px rgba(238,106,31,0.5)', halo: '0 0 0 5px rgba(238,106,31,0.16)', dim: '1', desk: '1', papers: false,
+        meaning: 'On a colleague, a free slot or your approval.', engine: ['WAITING_FOR_PEER', 'WAITING_SLOT', 'PAUSED_HITL'], floor: 'Orange ring; a dotted link shows who it waits on.', actions: 'Approve, answer, reassign.' },
+      { label: 'Error', ring: '#D63030', tint: '#FDE4E4', text: '#A31919', glyph: 'M6 3.3V6.6M6 8.7h.01', gc: '#FFFFFF', screen: '#F25555', glow: '0 0 10px 2px rgba(214,48,48,0.55)', halo: '0 0 0 5px rgba(214,48,48,0.18)', dim: '1', desk: '1', papers: true,
+        meaning: 'Stuck after repeated failures. Needs you.', engine: ['BLOCKED'], floor: 'Red beacon blinks three times, then a steady halo.', actions: 'Review the defect, tap in, hire help.' },
+      { label: 'Paused', ring: '#8B9099', tint: '#EEEFF1', text: '#4F545C', glyph: 'M4.6 3.8V8.2M7.4 3.8V8.2', gc: '#FFFFFF', screen: '#44474E', glow: 'none', halo: 'none', dim: '0.6', desk: '0.72', papers: false,
+        meaning: 'Benched by you or stopped at the budget cap. Costs nothing.', engine: ['FROZEN'], floor: 'Dimmed desk, dark screen.', actions: 'Resume, or raise the cap.' }
+    ];
+    const columns = [
+      { name: 'Backlog', dot: '#A8A397', engine: ['BACKLOG'], desc: 'Planned; dependencies not done yet.' },
+      { name: 'Ready', dot: '#8A867B', engine: ['READY'], desc: 'Every dependency is done. Waiting for a free agent with the role.' },
+      { name: 'In progress', dot: '#E3A008', engine: ['ASSIGNED', 'EXECUTING', 'PAUSED_HITL', 'REJECTED_REWORK'], desc: 'Claimed by an agent and running, paused for you, or back for rework.', hasTag: true, tag: 'Needs you', tagBg: '#F1EBFD', tagFg: '#6236BE' },
+      { name: 'In review / QA', dot: '#5374DF', engine: ['IN_REVIEW'], desc: 'Submitted to QA or a reviewer such as Sara.' },
+      { name: 'Blocked', dot: '#D63030', engine: ['BLOCKED'], desc: 'Hit the rework limit. Routing stops until you step in.', hasTag: true, tag: 'Rework 3/3', tagBg: '#FDE4E4', tagFg: '#A31919' },
+      { name: 'Done', dot: '#2E9B55', engine: ['DONE'], desc: 'Verified, committed to its branch; downstream tasks unlock.' }
+    ].map((c) => Object.assign({ hasTag: false, tag: '', tagBg: '', tagFg: '' }, c));
+    const alerts = [
+      { label: 'Critical', bg: '#FDE4E4', fg: '#A31919', when: 'Work has stopped.', what: 'Failure loops, budget cap, low disk. Pinned to the top until resolved.' },
+      { label: 'Needs you', bg: '#F1EBFD', fg: '#6236BE', when: 'A decision is yours.', what: 'Gates, package installs, deletes. The task waits; nothing is spent.' },
+      { label: 'Warning', bg: '#FFF4D6', fg: '#7F5600', when: 'Heading for trouble.', what: '80% of budget, a bottleneck, a long-idle agent with matching work.' },
+      { label: 'Security', bg: '#17181C', fg: '#FFFFFF', when: 'The sandbox said no.', what: 'Blocked commands and path escapes. Logged with the exact attempt.' },
+      { label: 'Info', bg: '#E9EEFD', fg: '#2846C2', when: 'Good to know.', what: 'Model fallbacks, recoveries after a restart, finished phases.' }
+    ];
+    const budget = [
+      { name: 'Running', spent: '$1.42', note: '$4.56/h', noteFg: '#63656E', pct: '28%', fill: '#2F55D4', track: '#DCE4FB', desc: 'Blue fill on a blue track. The note shows the burn rate per hour.' },
+      { name: 'Soft cap', spent: '$4.12', note: 'Soft cap 80%', noteFg: '#7F5600', pct: '82%', fill: '#E3A008', track: '#FBEBC2', desc: 'Amber from 80%. Sam posts a warning; work continues.' },
+      { name: 'Frozen', spent: '$5.00', note: 'Paused', noteFg: '#A31919', pct: '100%', fill: '#D63030', track: '#F8D3D3', desc: 'Red at 100%. Every agent pauses at a step boundary until you raise the cap.' },
+      { name: 'Complete', spent: '$2.85', note: 'Complete', noteFg: '#1C6B3A', pct: '57%', fill: '#2F55D4', track: '#DCE4FB', desc: 'The fill keeps its blue; the note turns green when the last card is done.' }
+    ];
+    return { agent, columns, alerts, budget };
+  }
+}
+</script>
+</body>
+</html>

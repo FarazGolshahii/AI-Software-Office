@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Set up your office</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F4F3EF; color: #17181C; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; line-height: 20px">
+
+<header style="height: 56px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 24px">
+<span style="display: flex; align-items: center; gap: 8px">
+<span style="flex: none; width: 28px; height: 28px; border-radius: 8px; background: #17181C; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7.4 15H3V3h12v12h-3.4" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><rect x="5.6" y="5.6" width="2.6" height="2.6" rx="0.6" fill="#FFFFFF"></rect><rect x="9.8" y="5.6" width="2.6" height="2.6" rx="0.6" fill="#E3A008"></rect><rect x="5.6" y="9.8" width="2.6" height="2.6" rx="0.6" fill="#FFFFFF"></rect><rect x="9.8" y="9.8" width="2.6" height="2.6" rx="0.6" fill="#FFFFFF"></rect></svg></span>
+<span style="font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600">AI Office</span>
+</span>
+<span style="font-size: 12.5px; color: #4A4C55">Step <strong style="font-weight: 600; color: #17181C">{{stepNo}}</strong> of 4</span>
+</header>
+
+<main style="flex: 1 1 auto; display: flex; justify-content: center; padding: 16px 16px 48px">
+<div style="width: 100%; max-width: 1080px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px">
+
+<aside style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 20px; padding-top: 8px">
+<div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: -0.02em">Set up your office</h1>
+<p style="margin: 8px 0 0; font-size: 14px; line-height: 21px; color: #4A4C55; text-wrap: pretty">Four steps. Your code, prompts and history stay on this computer; only the model providers you connect ever see a request.</p>
+</div>
+<ol aria-label="Setup steps" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+<li>
+<button type="button" onClick="{{s.go}}" aria-current="{{s.current}}" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px; border: 1px solid {{s.bd}}; border-radius: 12px; background: {{s.bg}}; text-align: left; font-family: inherit; color: #17181C; cursor: pointer">
+<sc-if value="{{s.done}}" hint-placeholder-val="{{false}}"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" style="flex: none"><circle cx="14" cy="14" r="14" fill="#E9EEFD"></circle><path d="M9 14.4 12.4 17.6 19 10.8" fill="none" stroke="#2846C2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+<sc-if value="{{s.notDone}}" hint-placeholder-val="{{true}}"><span style="flex: none; width: 28px; height: 28px; box-sizing: border-box; border-radius: 999px; border: 2px solid {{s.ring}}; background: #FFFFFF; color: {{s.numFg}}; display: flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 700">{{s.n}}</span></sc-if>
+<span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 13.5px; font-weight: 600">{{s.label}}</span><span style="font-size: 12px; line-height: 16px; color: #63656E">{{s.sub}}</span></span>
+</button>
+</li>
+</sc-for>
+</ol>
+</aside>
+
+<section aria-labelledby="step-h" style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; box-shadow: 0 4px 12px rgba(23,24,28,0.06), 0 1px 3px rgba(23,24,28,0.05); display: flex; flex-direction: column">
+<div style="padding: 24px 28px; display: flex; flex-direction: column; gap: 18px; min-height: 560px; box-sizing: border-box">
+
+<sc-if value="{{s1}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div><h2 id="step-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 22px; line-height: 28px; font-weight: 600">Connect a model provider</h2>
+<p style="margin: 4px 0 0; font-size: 13.5px; line-height: 20px; color: #4A4C55">Agents think with the models you connect. You can give each employee a different model later.</p></div>
+<fieldset style="margin: 0; padding: 0; border: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 10px">
+<legend style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Provider</legend>
+<sc-for list="{{providers}}" as="p" hint-placeholder-count="4">
+<label style="display: flex; gap: 12px; padding: 14px; border-radius: 12px; border: {{p.bw}} solid {{p.bd}}; background: {{p.bg}}; cursor: pointer">
+<input type="radio" name="provider" checked="{{p.checked}}" onChange="{{p.pick}}" style="flex: none; margin: 2px 0 0; width: 16px; height: 16px; accent-color: #2F55D4">
+<span style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span style="font-size: 14px; font-weight: 600">{{p.name}}</span><sc-if value="{{p.rec}}" hint-placeholder-val="{{false}}"><span style="height: 20px; padding: 0 7px; border-radius: 999px; background: #E9EEFD; color: #2846C2; font-size: 11px; font-weight: 600; line-height: 20px">Recommended</span></sc-if></span>
+<span style="font-size: 12.5px; line-height: 18px; color: #4A4C55">{{p.desc}}</span>
+</span>
+</label>
+</sc-for>
+</fieldset>
+<sc-if value="{{needsKey}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="api-key" style="font-size: 13px; font-weight: 600">{{keyLabel}}</label>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<input id="api-key" type="password" value="sk-or-v1-0000000000000000a91f" style="flex: 1 1 260px; min-width: 0; height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid #8A867B; border-radius: 8px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 13px; color: #17181C; background: #FFFFFF">
+<button type="button" style="flex: none; height: 40px; padding: 0 14px; border: 1px solid #DAD6CC; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 600; color: #17181C; cursor: pointer">Test connection</button>
+</div>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: #1C6B3A; font-weight: 500"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#E4F4EA"></circle><path d="M4.8 8.2 7 10.3 11.2 6" fill="none" stroke="#1C6B3A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Connected. The key is saved in your system keychain.</span>
+</div>
+</sc-if>
+<sc-if value="{{isLocal}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="local-url" style="font-size: 13px; font-weight: 600">Local endpoint</label>
+<input id="local-url" type="text" value="http://localhost:11434" style="height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid #8A867B; border-radius: 8px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 13px; color: #17181C">
+<span style="font-size: 12.5px; color: #4A4C55">Ollama answered with 3 installed models. Local runs cost nothing and work offline.</span>
+</div>
+</sc-if>
+<div style="display: flex; gap: 10px; padding: 12px 14px; border-radius: 12px; background: #F8F7F4; border: 1px solid #E8E5DE">
+<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 1px; fill: none; stroke: #4A4C55; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg>
+<p style="margin: 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">Keys live in macOS Keychain or Windows Credential Manager — never in project files, logs or the office database. Agents’ build and test commands never see them.</p>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{s2}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div><h2 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 22px; line-height: 28px; font-weight: 600">Choose a workspace folder</h2>
+<p style="margin: 4px 0 0; font-size: 13.5px; line-height: 20px; color: #4A4C55">Agents can read and write only inside this folder. To them, nothing outside it exists.</p></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px; border: 1px solid #DAD6CC; border-radius: 12px">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: #EFEDE7; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #17181C; stroke-width: 1.75; stroke-linejoin: round"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18z"></path></svg></span>
+<span style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 13.5px; font-weight: 500">~/Projects/task-saas</span><span style="font-size: 12px; color: #63656E">Git repository · branch main</span></span>
+<button type="button" style="flex: none; height: 36px; padding: 0 12px; border: 1px solid #DAD6CC; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 500; color: #17181C; cursor: pointer">Choose folder…</button>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="4">
+<li style="display: flex; gap: 10px"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="8" cy="8" r="7" fill="#E4F4EA"></circle><path d="M4.8 8.2 7 10.3 11.2 6" fill="none" stroke="#1C6B3A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="display: flex; flex-direction: column"><span style="font-size: 13.5px; font-weight: 600">{{c.title}}</span><span style="font-size: 12.5px; line-height: 18px; color: #4A4C55">{{c.desc}}</span></span></li>
+</sc-for>
+</ul>
+</div>
+</sc-if>
+
+<sc-if value="{{s3}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div><h2 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 22px; line-height: 28px; font-weight: 600">Seat your team</h2>
+<p style="margin: 4px 0 0; font-size: 13.5px; line-height: 20px; color: #4A4C55">Start from a template. Every prompt, model and route stays editable — nothing about a role is fixed.</p></div>
+<fieldset style="margin: 0; padding: 0; border: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 10px">
+<legend style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Team template</legend>
+<sc-for list="{{templates}}" as="t" hint-placeholder-count="4">
+<label style="display: flex; gap: 12px; padding: 14px; border-radius: 12px; border: {{t.bw}} solid {{t.bd}}; background: {{t.bg}}; cursor: pointer">
+<input type="radio" name="team" checked="{{t.checked}}" onChange="{{t.pick}}" style="flex: none; margin: 2px 0 0; width: 16px; height: 16px; accent-color: #2F55D4">
+<span style="display: flex; flex-direction: column; gap: 3px">
+<span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px"><span style="font-size: 14px; font-weight: 600">{{t.name}}</span><span style="font-size: 12px; color: #63656E">{{t.count}}</span></span>
+<span style="font-size: 12.5px; line-height: 18px; color: #4A4C55">{{t.desc}}</span>
+</span>
+</label>
+</sc-for>
+</fieldset>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 12px; background: #F8F7F4; border: 1px solid #E8E5DE">
+<span style="font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Seats on the floor</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{seats}}" as="m" hint-placeholder-count="7">
+<span style="display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px 0 4px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E8E5DE">
+<span style="width: 28px; height: 28px; border-radius: 999px; background: {{m.tint}}; color: {{m.ink}}; display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 600">{{m.initial}}</span>
+<span style="font-size: 12.5px"><strong style="font-weight: 600">{{m.name}}</strong> <span style="color: #4A4C55">{{m.role}}</span></span>
+</span>
+</sc-for>
+<sc-if value="{{noSeats}}" hint-placeholder-val="{{false}}"><span style="font-size: 12.5px; color: #4A4C55">Choose a preset file to see who it seats.</span></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{s4}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div><h2 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 22px; line-height: 28px; font-weight: 600">Safety and limits</h2>
+<p style="margin: 4px 0 0; font-size: 13.5px; line-height: 20px; color: #4A4C55">Defaults that keep autonomous agents from surprising you. All of them live in Settings later.</p></div>
+<div style="border: 1px solid #E8E5DE; border-radius: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px; border-bottom: 1px solid #F0EEE9">
+<span style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 13.5px; font-weight: 600">Builds and tests run in containers</span><span style="font-size: 12.5px; line-height: 18px; color: #4A4C55">Docker found. Each command gets a throwaway container with no network, 1 GB of memory and 2 CPUs.</span></span>
+<span style="flex: none; display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px; border-radius: 999px; background: #E4F4EA; color: #1C6B3A; font-size: 12px; font-weight: 600">Sandbox ready</span>
+</div>
+<sc-for list="{{toggles}}" as="g" hint-placeholder-count="2">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px; border-bottom: 1px solid #F0EEE9">
+<span style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column"><span id="{{g.id}}" style="font-size: 13.5px; font-weight: 600">{{g.title}}</span><span style="font-size: 12.5px; line-height: 18px; color: #4A4C55">{{g.desc}}</span></span>
+<button type="button" role="switch" aria-checked="{{g.on}}" aria-labelledby="{{g.id}}" onClick="{{g.flip}}" style="flex: none; position: relative; width: 40px; height: 24px; border: 0; border-radius: 999px; padding: 0; background: {{g.track}}; cursor: pointer"><span aria-hidden="true" style="position: absolute; top: 3px; left: {{g.knob}}; width: 18px; height: 18px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(23,24,28,0.3)"></span></button>
+</div>
+</sc-for>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px; border-bottom: 1px solid #F0EEE9">
+<span style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 13.5px; font-weight: 600">Always blocked</span><span style="font-size: 12.5px; line-height: 18px; color: #4A4C55"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px">sudo</span>, <span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px">curl | bash</span>, <span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px">ssh</span>, <span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px">git push --force</span> and other host-level commands.</span></span>
+<span style="flex: none; display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px; border-radius: 999px; background: #EFEDE7; color: #4A4C55; font-size: 12px; font-weight: 600"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg>Locked</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px">
+<span style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column"><label for="def-budget" style="font-size: 13.5px; font-weight: 600">Default budget per project</label><span style="font-size: 12.5px; line-height: 18px; color: #4A4C55">Sam warns you at 80%. At 100% every agent pauses until you raise it.</span></span>
+<span style="flex: none; display: flex; align-items: center; height: 36px; border: 1px solid #8A867B; border-radius: 8px; overflow: hidden"><span aria-hidden="true" style="padding: 0 8px 0 10px; color: #4A4C55; font-size: 13px">$</span><input id="def-budget" type="text" inputmode="decimal" value="10.00" style="width: 72px; height: 34px; border: 0; padding: 0 10px 0 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 13px; color: #17181C; background: transparent"></span>
+</div>
+</div>
+</div>
+</sc-if>
+
+</div>
+<footer style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 28px; border-top: 1px solid #E8E5DE">
+<button type="button" onClick="{{back}}" disabled="{{atStart}}" style="height: 40px; padding: 0 14px; border: 1px solid #DAD6CC; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 13.5px; font-weight: 500; color: {{backFg}}; cursor: pointer">Back</button>
+<sc-if value="{{notLast}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{next}}" style="height: 40px; padding: 0 18px; border: 0; border-radius: 8px; background: #2F55D4; color: #FFFFFF; font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer">Continue</button></sc-if>
+<sc-if value="{{s4}}" hint-placeholder-val="{{false}}"><a href="Kickoff.dc.html" style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 8px; background: #2F55D4; color: #FFFFFF; font-size: 13.5px; font-weight: 600; text-decoration: none">Open the office<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #FFFFFF; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></sc-if>
+</footer>
+</section>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 1, provider: 'openrouter', team: 'full', ask: true, del: true };
+  }
+  renderVals() {
+    const st = this.state;
+    const labels = [
+      ['Connect a model', 'OpenRouter, Anthropic, OpenAI or local'],
+      ['Choose a workspace', 'The only folder agents can touch'],
+      ['Seat your team', 'Start from a template'],
+      ['Safety and limits', 'Sandbox, approvals, budget']
+    ];
+    const steps = labels.map((l, i) => {
+      const n = i + 1, done = n < st.step, cur = n === st.step;
+      return { n: String(n), label: l[0], sub: l[1], done, notDone: !done, current: cur ? 'step' : 'false',
+        ring: cur ? '#2F55D4' : '#BDB8AC', numFg: cur ? '#2846C2' : '#63656E',
+        bg: cur ? '#FFFFFF' : 'transparent', bd: cur ? '#E8E5DE' : 'transparent', go: () => this.setState({ step: n }) };
+    });
+    const pv = [
+      { id: 'openrouter', name: 'OpenRouter', desc: 'One key for Claude, GPT, DeepSeek, Gemini and Qwen models.', rec: true, key: 'OpenRouter API key' },
+      { id: 'anthropic', name: 'Anthropic', desc: 'Native API with prompt caching, which cuts the cost of repeated context.', key: 'Anthropic API key' },
+      { id: 'openai', name: 'OpenAI-compatible', desc: 'Any endpoint that speaks the OpenAI API, including your own.', key: 'API key' },
+      { id: 'local', name: 'Local model', desc: 'Ollama or llama.cpp on this computer. Free, private and offline.' }
+    ];
+    const sel = (on) => ({ bw: on ? '2px' : '1px', bd: on ? '#2F55D4' : '#DAD6CC', bg: on ? '#F7F9FF' : '#FFFFFF' });
+    const providers = pv.map((p) => Object.assign({ name: p.name, desc: p.desc, rec: !!p.rec, checked: p.id === st.provider, pick: () => this.setState({ provider: p.id }) }, sel(p.id === st.provider)));
+    const cur = pv.find((p) => p.id === st.provider);
+    const M = {
+      nora: { initial: 'N', tint: '#DDE7FB', ink: '#17181C', name: 'Nora', role: 'Analyst' },
+      omar: { initial: 'O', tint: '#E6E0FA', ink: '#17181C', name: 'Omar', role: 'Architect' },
+      lena: { initial: 'L', tint: '#FADFEA', ink: '#17181C', name: 'Lena', role: 'UI/UX Designer' },
+      kai: { initial: 'K', tint: '#D8EEF1', ink: '#17181C', name: 'Kai', role: 'Frontend' },
+      ravi: { initial: 'R', tint: '#E3EAD6', ink: '#17181C', name: 'Ravi', role: 'Backend' },
+      mia: { initial: 'M', tint: '#F6E4CF', ink: '#17181C', name: 'Mia', role: 'QA Tester' },
+      sam: { initial: 'S', tint: '#26304D', ink: '#FFFFFF', name: 'Sam', role: 'Scrum Master' }
+    };
+    const tp = [
+      { id: 'full', name: 'Full-stack SaaS team', count: '7 seats', desc: 'Analyst, Architect, UI/UX Designer, Frontend, Backend and QA, run by the Scrum Master.', seats: ['nora', 'omar', 'lena', 'kai', 'ravi', 'mia', 'sam'] },
+      { id: 'core', name: 'Core five', count: '6 seats', desc: 'Analyst, Architect, Frontend, Backend and QA, with the Scrum Master at the board.', seats: ['nora', 'omar', 'kai', 'ravi', 'mia', 'sam'] },
+      { id: 'solo', name: 'Just the Scrum Master', count: '1 seat', desc: 'Hire every role yourself, with your own prompts.', seats: ['sam'] },
+      { id: 'import', name: 'Import a team preset', count: '.office-team.json', desc: 'Bring employees, prompts, models and routes from another project.', seats: [] }
+    ];
+    const templates = tp.map((t) => Object.assign({ name: t.name, count: t.count, desc: t.desc, checked: t.id === st.team, pick: () => this.setState({ team: t.id }) }, sel(t.id === st.team)));
+    const seats = (tp.find((t) => t.id === st.team) || tp[0]).seats.map((k) => M[k]);
+    const sw = (on) => ({ on: on ? 'true' : 'false', track: on ? '#2F55D4' : '#8A867B', knob: on ? '19px' : '3px' });
+    const toggles = [
+      Object.assign({ id: 'tg-install', title: 'Ask me before installing packages', desc: 'npm install, cargo add and pip install pause the task until you approve.', flip: () => this.setState({ ask: !st.ask }) }, sw(st.ask)),
+      Object.assign({ id: 'tg-delete', title: 'Ask me before deleting folders', desc: 'Any rm -rf inside the workspace waits for you.', flip: () => this.setState({ del: !st.del }) }, sw(st.del))
+    ];
+    return {
+      stepNo: String(st.step), steps,
+      s1: st.step === 1, s2: st.step === 2, s3: st.step === 3, s4: st.step === 4, notLast: st.step < 4,
+      atStart: st.step === 1, backFg: st.step === 1 ? '#8A867B' : '#17181C',
+      back: () => this.setState({ step: Math.max(1, st.step - 1) }),
+      next: () => this.setState({ step: Math.min(4, st.step + 1) }),
+      providers, needsKey: !!cur.key, isLocal: cur.id === 'local', keyLabel: cur.key || '',
+      checks: [
+        { title: 'Git repository found', desc: 'Your history stays intact. Every change can be rolled back in one click.' },
+        { title: 'Agents never touch main', desc: 'They work on ai-office/task-saas and one short branch per task. You merge when you choose.' },
+        { title: 'Secrets are invisible', desc: '.env files, keys, certificates, .git/config and the office’s own database are hidden from every agent.' },
+        { title: 'Enough free disk space', desc: 'Agents pause on their own if space runs low, before anything can fail mid-write.' }
+      ],
+      templates, seats, noSeats: seats.length === 0, toggles
+    };
+  }
+}
+</script>
+</body>
+</html>

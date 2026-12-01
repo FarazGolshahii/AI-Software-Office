@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hire · Prompt and duties</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; min-height: 100vh; overflow: hidden; background: #F4F3EF; color: #17181C; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; line-height: 20px">
+<div style="position: absolute; inset: 0; overflow: hidden"><dc-import name="Main" hint-size="100%,900px"></dc-import></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(23,24,28,0.42)"></div>
+<div style="position: absolute; inset: 0; overflow: auto; display: flex; align-items: flex-start; justify-content: center; padding: 40px 16px 24px; box-sizing: border-box">
+<section role="dialog" aria-modal="true" aria-labelledby="hire-title" style="width: 1080px; max-width: 100%; box-sizing: border-box; background: #FFFFFF; border-radius: 16px; box-shadow: 0 24px 64px rgba(23,24,28,0.22), 0 4px 12px rgba(23,24,28,0.08); display: flex; flex-direction: column">
+
+<header style="display: flex; align-items: center; gap: 12px; padding: 16px 22px 10px">
+<div style="flex: 1 1 auto; min-width: 0">
+<h2 id="hire-title" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">Hire an employee</h2>
+<p style="margin: 0; font-size: 12.5px; color: #63656E">Sara · Security &amp; Auth Lead · draft saved 14:04</p>
+</div>
+<a href="Main.dc.html" aria-label="Close without hiring" style="flex: none; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 8px; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #4A4C55; stroke-width: 1.9; stroke-linecap: round"><path d="M6 6l12 12M18 6 6 18"></path></svg></a>
+</header>
+<nav aria-label="Hiring steps" style="display: flex; gap: 2px; padding: 0 14px; border-bottom: 1px solid #E8E5DE; overflow-x: auto">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<a href="{{t.href}}" aria-current="{{t.current}}" style="flex: none; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 10px; border-bottom: 2px solid {{t.line}}; margin-bottom: -1px; text-decoration: none; color: {{t.fg}}; font-size: 13px; font-weight: {{t.weight}}; white-space: nowrap"><span style="width: 20px; height: 20px; border-radius: 999px; background: {{t.numBg}}; color: {{t.numFg}}; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">{{t.n}}</span>{{t.label}}</a>
+</sc-for>
+</nav>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 22px; padding: 18px 22px 20px">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600">Sara’s prompt</h3>
+<span style="height: 22px; padding: 0 8px; border-radius: 999px; background: #FFF4D6; color: #7F5600; font-size: 11.5px; font-weight: 600; line-height: 22px">v1 · draft</span>
+<span style="flex: 1 1 auto"></span>
+<button type="button" style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 1px solid #DAD6CC; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 12.5px; font-weight: 500; color: #17181C; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #17181C; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round"><path d="M12 16V4M7 9l5-5 5 5"></path><path d="M4 16v3.5h16V16"></path></svg>Import .md</button>
+<button type="button" disabled style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 1px solid #E8E5DE; border-radius: 8px; background: #F8F7F4; font-family: inherit; font-size: 12.5px; font-weight: 500; color: #63656E"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #63656E; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"></path><path d="M4 4v4.5h4.5M12 8v4.5l3 2"></path></svg>History · none yet</button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="p-mission" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px"><span style="font-size: 13px; font-weight: 600">Mission and persona</span><span style="font-size: 12px; color: #63656E">Who Sara is and how she works</span></label>
+<textarea id="p-mission" rows="3" style="box-sizing: border-box; padding: 10px 12px; border: 1px solid #8A867B; border-radius: 8px; font-family: inherit; font-size: 13.5px; line-height: 20px; color: #17181C; resize: vertical">You are Sara, the security lead of this office. You review authentication, session and data-access code before it reaches QA. You are calm and exact, and you explain each finding so a developer can fix it in one pass.</textarea>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="p-duties" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px"><span style="font-size: 13px; font-weight: 600">Step-by-step duties</span><span style="font-size: 12px; color: #63656E">What she does when a task lands on her desk</span></label>
+<textarea id="p-duties" rows="6" style="box-sizing: border-box; padding: 10px 12px; border: 1px solid #8A867B; border-radius: 8px; font-family: inherit; font-size: 13.5px; line-height: 20px; color: #17181C; resize: vertical">1. Read the handoff packet and the diff for the task.
+2. Check it against SECURITY_POLICY.md and the auth section of ARCHITECTURE.md.
+3. Review token handling, input validation, rate limits and every SQL query.
+4. Run the tests in tests/security and add one for each finding.
+5. Approve it for QA, or send a defect report back to whoever sent it.</textarea>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="p-rules" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px"><span style="font-size: 13px; font-weight: 600">Constraints and rules</span><span style="font-size: 12px; color: #63656E">Rules you save from a tap on the shoulder are added here</span></label>
+<textarea id="p-rules" rows="3" style="box-sizing: border-box; padding: 10px 12px; border: 1px solid #8A867B; border-radius: 8px; font-family: inherit; font-size: 13.5px; line-height: 20px; color: #17181C; resize: vertical">Never edit application code; write only in docs/security and tests/security.
+Never print a secret, not even a redacted example.
+When unsure, add an open question to the handoff instead of guessing.</textarea>
+</div>
+</div>
+
+<aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<section aria-labelledby="layers-h" style="border: 1px solid #E8E5DE; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<h3 id="layers-h" style="margin: 0; font-size: 13px; font-weight: 600">How every turn is assembled</h3>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{layers}}" as="l" hint-placeholder-count="5">
+<li style="display: flex; align-items: flex-start; gap: 10px; padding: 9px 10px; border-radius: 10px; border: 1px solid {{l.bd}}; background: {{l.bg}}">
+<span style="flex: none; width: 20px; height: 20px; border-radius: 6px; background: {{l.numBg}}; color: {{l.numFg}}; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">{{l.n}}</span>
+<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 12.5px; font-weight: 600">{{l.name}}</span><span style="font-size: 12px; line-height: 16px; color: #4A4C55">{{l.desc}}</span></span>
+<span style="flex: none; height: 20px; padding: 0 6px; border-radius: 999px; background: {{l.tagBg}}; color: {{l.tagFg}}; font-size: 10.5px; font-weight: 600; line-height: 20px">{{l.tag}}</span>
+</li>
+</sc-for>
+</ol>
+<button type="button" style="height: 34px; border: 1px solid #DAD6CC; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 12.5px; font-weight: 500; color: #17181C; cursor: pointer">Preview the compiled prompt</button>
+</section>
+<p style="margin: 0; font-size: 12.5px; line-height: 18px; color: #4A4C55">Hire, rename or rewire anyone and layer 3 rewrites itself. You never edit another employee’s prompt to make room for Sara.</p>
+</aside>
+</div>
+
+<footer style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 22px; border-top: 1px solid #E8E5DE">
+<button type="button" style="height: 38px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; font-family: inherit; font-size: 13px; font-weight: 500; color: #2846C2; cursor: pointer">Save as template</button>
+<span style="flex: 1 1 auto; font-size: 12.5px; color: #63656E; text-align: right">Step 2 of 5</span>
+<a href="Hire-Identity.dc.html" style="display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border: 1px solid #DAD6CC; border-radius: 8px; color: #17181C; font-size: 13px; font-weight: 500; text-decoration: none">Back</a>
+<a href="Hire-Routing.dc.html" style="display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 16px; border-radius: 8px; background: #2F55D4; color: #FFFFFF; font-size: 13px; font-weight: 600; text-decoration: none">Next: Collaboration<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #FFFFFF; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</footer>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const cur = 1;
+    const T = [['Identity & desk', 'Hire-Identity.dc.html'], ['Prompt & duties', 'Hire-Prompt.dc.html'], ['Collaboration & routing', 'Hire-Routing.dc.html'], ['Model & cost', 'Hire-Model.dc.html'], ['Tools & permissions', 'Hire-Tools.dc.html']];
+    const tabs = T.map((t, i) => ({ n: String(i + 1), label: t[0], href: t[1], current: i === cur ? 'step' : 'false', line: i === cur ? '#2F55D4' : 'transparent', fg: i === cur ? '#17181C' : '#4A4C55', weight: i === cur ? '600' : '500',
+      numBg: i < cur ? '#E9EEFD' : i === cur ? '#2F55D4' : '#EFEDE7', numFg: i < cur ? '#2846C2' : i === cur ? '#FFFFFF' : '#4A4C55' }));
+    const cached = ['#EFEDE7', '#4A4C55'], live = ['#E9EEFD', '#2846C2'];
+    const layers = [
+      ['Protocol envelope', 'Tool syntax, handoff format and wiki rules. Added by the office.', 'Cached', cached],
+      ['Sara’s prompt', 'This tab, exactly as you write it.', 'Cached', cached, true],
+      ['Colleague roster', 'Who sends her work and where it goes next. Built from routing.', 'Live', live],
+      ['Shared memory', 'Pinned docs and the closest code from the index.', 'Live', live],
+      ['Task payload', 'The handoff packet, your directives and tool output.', 'Live', live]
+    ].map((l, i) => ({ n: String(i + 1), name: l[0], desc: l[1], tag: l[2], tagBg: l[3][0], tagFg: l[3][1],
+      bd: l[4] ? '#2F55D4' : '#E8E5DE', bg: l[4] ? '#F7F9FF' : '#FFFFFF', numBg: l[4] ? '#2F55D4' : '#EFEDE7', numFg: l[4] ? '#FFFFFF' : '#4A4C55' }));
+    return { tabs, layers };
+  }
+}
+</script>
+</body>
+</html>

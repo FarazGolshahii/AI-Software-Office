@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Costs and budget</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F4F3EF; color: #17181C; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; line-height: 20px">
+<dc-import name="TopBar" active="costs" budget="live" hint-size="100%,56px"></dc-import>
+<main style="flex: 1 1 auto; box-sizing: border-box; padding: 20px 24px 32px; display: flex; flex-direction: column; gap: 16px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+<div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.01em">Costs and budget</h1>
+<p style="margin: 2px 0 0; font-size: 13px; color: #4A4C55">Every model call is metered from the local pricing table. Figures update as tokens stream.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border: 1px solid #DAD6CC; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 500; color: #17181C; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #17181C; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round"><path d="M12 4v12M7 11l5 5 5-5"></path><path d="M4 16v3.5h16V16"></path></svg>Export ledger CSV</button>
+<a href="Budget-Frozen.dc.html" style="display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 8px; background: #17181C; color: #FFFFFF; font-size: 13px; font-weight: 600; text-decoration: none">Raise the cap</a>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px">
+<div style="padding: 14px 16px; background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 12px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12.5px; color: #4A4C55">Spent</span>
+<span style="font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 26px; line-height: 32px; font-weight: 600">$1.42 <span style="font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 500; color: #63656E">of $5.00</span></span>
+<span role="img" aria-label="28 percent of the cap used" style="display: block; height: 6px; border-radius: 999px; background: #DCE4FB; overflow: hidden"><span style="display: block; width: 28%; height: 6px; border-radius: 999px; background: #2F55D4"></span></span>
+</div>
+<div style="padding: 14px 16px; background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 12px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12.5px; color: #4A4C55">Burn rate</span>
+<span style="font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 26px; line-height: 32px; font-weight: 600">$4.56 <span style="font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 500; color: #63656E">per hour</span></span>
+<span style="font-size: 12px; color: #4A4C55">Last 10 minutes, 4 agents streaming</span>
+</div>
+<div style="padding: 14px 16px; background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 12px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12.5px; color: #4A4C55">Projected at finish</span>
+<span style="font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 26px; line-height: 32px; font-weight: 600">$2.60–3.10</span>
+<span style="font-size: 12px; color: #1C6B3A; font-weight: 500">Inside the cap</span>
+</div>
+<div style="padding: 14px 16px; background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 12px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12.5px; color: #4A4C55">Soft warning</span>
+<span style="font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 26px; line-height: 32px; font-weight: 600">~34 min <span style="font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 500; color: #63656E">away</span></span>
+<span style="font-size: 12px; color: #4A4C55">Sam warns at $4.00 if this rate holds</span>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px">
+<div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+
+<section aria-labelledby="spend-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px">
+<h2 id="spend-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 16px; line-height: 22px; font-weight: 600">Spend so far, against the cap</h2>
+<span style="font-size: 12px; color: #63656E">13:52 → now · flat while the blueprint gate waited</span>
+</div>
+<div style="position: relative; width: 100%">
+<svg viewBox="0 0 640 220" preserveAspectRatio="none" role="img" aria-label="Cumulative spend rises from $0 at 13:53 to $1.42 at 14:11, flat at $0.61 during the approval gate. The cap is $5.00 and the warning is at $4.00." style="display: block; width: 100%; height: 240px">
+<path d="M44 196H628M44 160H628M44 124H628M44 88H628" fill="none" stroke="#F0EEE9" stroke-width="1" vector-effect="non-scaling-stroke"></path>
+<path d="M44 52H628" fill="none" stroke="#E3A008" stroke-width="1.5" vector-effect="non-scaling-stroke"></path>
+<path d="M44 16H628" fill="none" stroke="#D63030" stroke-width="1.5" vector-effect="non-scaling-stroke"></path>
+<rect x="306.8" y="16" width="29.2" height="180" fill="#7445D6" fill-opacity="0.08"></rect>
+<path d="{{area}}" fill="#2F55D4" fill-opacity="0.1"></path>
+<path d="{{line}}" fill="none" stroke="#2F55D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{cross}}" fill="none" stroke="#BDB8AC" stroke-width="1" vector-effect="non-scaling-stroke"></path>
+</svg>
+<sc-for list="{{grid}}" as="g" hint-placeholder-count="6">
+<span aria-hidden="true" style="position: absolute; left: 0; width: 6%; top: {{g.top}}; transform: translateY(-50%); text-align: right; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 12px; color: #63656E">{{g.label}}</span>
+</sc-for>
+<sc-for list="{{ticks}}" as="t" hint-placeholder-count="5">
+<span aria-hidden="true" style="position: absolute; left: {{t.left}}; bottom: -4px; transform: translateX(-50%); font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 12px; color: #63656E">{{t.label}}</span>
+</sc-for>
+<span aria-hidden="true" style="position: absolute; right: 2%; top: calc(23.6% - 18px); font-size: 11px; font-weight: 600; color: #7F5600">Warning · $4.00</span>
+<span aria-hidden="true" style="position: absolute; right: 2%; top: calc(7.3% - 18px); font-size: 11px; font-weight: 600; color: #A31919">Cap · $5.00 — everyone pauses</span>
+<span aria-hidden="true" style="position: absolute; left: 50.2%; top: 52%; transform: translateX(-50%); font-size: 10.5px; font-weight: 600; color: #6236BE">Gate</span>
+<span aria-hidden="true" style="position: absolute; left: {{tipLeft}}; top: {{tipTop}}; width: 10px; height: 10px; box-sizing: border-box; transform: translate(-50%, -50%); border-radius: 999px; background: #2F55D4; box-shadow: 0 0 0 2px #FFFFFF"></span>
+<sc-for list="{{hits}}" as="h" hint-placeholder-count="12">
+<span aria-hidden="true" onMouseEnter="{{h.enter}}" style="position: absolute; top: 7%; height: 82%; left: {{h.left}}; width: {{h.width}}"></span>
+</sc-for>
+<div aria-live="polite" style="position: absolute; left: {{tipLeft}}; top: {{tipTop}}; transform: translate(-50%, calc(-100% - 12px)); padding: 6px 9px; border-radius: 8px; background: #17181C; color: #FFFFFF; font-size: 12px; line-height: 16px; white-space: nowrap; pointer-events: none; box-shadow: 0 4px 12px rgba(23,24,28,0.2)"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace">{{tipT}}</span> · <strong style="font-weight: 600">{{tipV}}</strong> spent</div>
+</div>
+</section>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px">
+<section aria-labelledby="agent-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+<h2 id="agent-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 16px; line-height: 22px; font-weight: 600">By employee</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{agents}}" as="a" hint-placeholder-count="9">
+<li onMouseEnter="{{a.enter}}" style="display: grid; grid-template-columns: 112px minmax(0, 1fr) 52px; align-items: center; gap: 10px; padding: 3px 6px; margin: 0 -6px; border-radius: 6px; background: {{a.rowBg}}">
+<span style="font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><strong style="font-weight: 600">{{a.name}}</strong> <span style="color: #63656E">{{a.role}}</span></span>
+<span style="display: block; height: 14px"><span style="display: block; height: 14px; width: {{a.w}}; min-width: 2px; border-radius: 0 4px 4px 0; background: {{a.fill}}"></span></span>
+<span style="text-align: right; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: #17181C">{{a.cost}}</span>
+</li>
+</sc-for>
+</ol>
+<span style="font-size: 12px; color: #4A4C55">{{agentNote}}</span>
+</section>
+
+<section aria-labelledby="model-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+<h2 id="model-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 16px; line-height: 22px; font-weight: 600">By model</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{models}}" as="m" hint-placeholder-count="3">
+<li style="display: flex; flex-direction: column; gap: 4px">
+<span style="display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px"><span><strong style="font-weight: 600">{{m.name}}</strong> <span style="color: #63656E">{{m.who}}</span></span><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px">{{m.cost}}</span></span>
+<span style="display: block; height: 14px"><span style="display: block; height: 14px; width: {{m.w}}; border-radius: 0 4px 4px 0; background: #2F55D4"></span></span>
+<span style="font-size: 12px; color: #4A4C55">{{m.note}}</span>
+</li>
+</sc-for>
+</ol>
+</section>
+</div>
+
+<section aria-labelledby="task-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 14px; display: flex; flex-direction: column">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 16px 18px 10px">
+<h2 id="task-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 16px; line-height: 22px; font-weight: 600">By task</h2>
+<a href="Kanban.dc.html" style="font-size: 12.5px; font-weight: 500; color: #2846C2; text-decoration: none">Open the board</a>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13px">
+<thead><tr style="background: #F8F7F4"><th scope="col" style="text-align: left; padding: 8px 18px; font-size: 11.5px; font-weight: 600; color: #4A4C55">Task</th><th scope="col" style="text-align: left; padding: 8px 12px; font-size: 11.5px; font-weight: 600; color: #4A4C55">Owner</th><th scope="col" style="text-align: left; padding: 8px 12px; font-size: 11.5px; font-weight: 600; color: #4A4C55">Status</th><th scope="col" style="text-align: right; padding: 8px 12px; font-size: 11.5px; font-weight: 600; color: #4A4C55">Rework</th><th scope="col" style="text-align: right; padding: 8px 18px; font-size: 11.5px; font-weight: 600; color: #4A4C55">Cost</th></tr></thead>
+<tbody>
+<sc-for list="{{tasks}}" as="k" hint-placeholder-count="8">
+<tr style="border-top: 1px solid #F0EEE9">
+<td style="padding: 8px 18px"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">{{k.id}}</span> {{k.title}}</td>
+<td style="padding: 8px 12px; color: #4A4C55">{{k.owner}}</td>
+<td style="padding: 8px 12px"><span style="display: inline-flex; height: 20px; padding: 0 7px; border-radius: 999px; background: {{k.bg}}; color: {{k.fg}}; font-size: 11.5px; font-weight: 600; line-height: 20px">{{k.status}}</span></td>
+<td style="padding: 8px 12px; text-align: right; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: {{k.rwFg}}">{{k.rework}}</td>
+<td style="padding: 8px 18px; text-align: right; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px">{{k.cost}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+
+<aside aria-label="Limits and ledger" style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section aria-labelledby="caps-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+<h2 id="caps-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 16px; line-height: 22px; font-weight: 600">Circuit breakers</h2>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><dt style="font-size: 13px">Project cap</dt><dd style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 13px; font-weight: 600">$5.00</dd></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><dt style="font-size: 13px">Daily cap</dt><dd style="margin: 0; font-size: 13px; color: #4A4C55">Off</dd></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><dt style="font-size: 13px">Warn at</dt><dd style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 13px">80% · $4.00</dd></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><dt style="font-size: 13px">Pause everyone at</dt><dd style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 13px">100% · $5.00</dd></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><dt style="font-size: 13px">Per-task caps</dt><dd style="margin: 0; font-size: 13px; color: #4A4C55">Sara · $0.50</dd></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><dt style="font-size: 13px">Rework loop stop</dt><dd style="margin: 0; font-size: 13px; color: #4A4C55">After 3 rounds</dd></div>
+</dl>
+<p style="margin: 0; font-size: 12px; line-height: 17px; color: #4A4C55">A paused agent finishes its current step, keeps its context and costs nothing until you resume it. No tool call is repeated.</p>
+<button type="button" style="height: 36px; border: 1px solid #DAD6CC; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 500; color: #17181C; cursor: pointer">Edit limits</button>
+</section>
+
+<section aria-labelledby="ledger-h" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 8px">
+<h2 id="ledger-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 16px; line-height: 22px; font-weight: 600">Ledger</h2>
+<span style="display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; color: #1C6B3A"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 999px; background: #2E9B55"></span>Live</span>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+<sc-for list="{{ledger}}" as="l" hint-placeholder-count="6">
+<li style="display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-top: 1px solid #F0EEE9">
+<span style="display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px"><span><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">{{l.t}}</span> <strong style="font-weight: 600">{{l.who}}</strong> <span style="color: #4A4C55">{{l.model}}</span></span><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px">{{l.cost}}</span></span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; color: #63656E">{{l.tokens}}</span>
+</li>
+</sc-for>
+</ol>
+</section>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { hi: -1, agent: -1 };
+  }
+  renderVals() {
+    const st = this.state;
+    const X = (t) => 44 + (t / 20) * 584, Y = (v) => 196 - (v / 5) * 180;
+    const raw = [[1, '13:53', 0], [3, '13:55', 0.06], [4, '13:56', 0.12], [6, '13:58', 0.33], [7, '13:59', 0.47], [9, '14:01', 0.61], [10, '14:02', 0.61], [12, '14:04', 0.78], [14, '14:06', 0.96], [16, '14:08', 1.14], [18, '14:10', 1.31], [19, '14:11', 1.42]];
+    const pts = raw.map((p) => ({ x: X(p[0]), y: Y(p[2]), t: p[1], v: p[2] }));
+    const line = pts.map((p, i) => (i ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1)).join(' ');
+    const area = line + ' L' + pts[pts.length - 1].x.toFixed(1) + ' 196 L' + pts[0].x.toFixed(1) + ' 196 Z';
+    const hi = st.hi < 0 ? pts.length - 1 : st.hi;
+    const h = pts[hi];
+    const pctX = (x) => (x / 640 * 100).toFixed(2) + '%', pctY = (y) => (y / 220 * 100).toFixed(2) + '%';
+    const hits = pts.map((p, i) => {
+      const prev = i ? pts[i - 1].x : 44, next = i < pts.length - 1 ? pts[i + 1].x : 628;
+      const x0 = (prev + p.x) / 2, x1 = (p.x + next) / 2;
+      return { left: pctX(x0), width: ((x1 - x0) / 640 * 100).toFixed(2) + '%', enter: () => this.setState({ hi: i }) };
+    });
+    const grid = [0, 1, 2, 3, 4, 5].map((v) => ({ top: pctY(Y(v)), label: '$' + v }));
+    const ticks = [[0, '13:52'], [5, '13:57'], [10, '14:02'], [15, '14:07'], [20, '14:12']].map((t) => ({ left: pctX(X(t[0])), label: t[1] }));
+    const A = [['Omar', 'Architect', 0.45], ['Ravi', 'Backend', 0.38], ['Kai', 'Frontend', 0.21], ['Lena', 'UI/UX', 0.14], ['Nora', 'Analyst', 0.12], ['Mia', 'QA', 0.07], ['Sam', 'Scrum', 0.05], ['Sara', 'Security', 0], ['Theo', 'Docs', 0]];
+    const total = 1.42;
+    const agents = A.map((a, i) => {
+      const on = i === st.agent;
+      return { name: a[0], role: a[1], cost: '$' + a[2].toFixed(2), w: (a[2] / 0.45 * 100).toFixed(1) + '%', fill: on ? '#1E3A99' : '#2F55D4', rowBg: on ? '#F4F3EF' : 'transparent', enter: () => this.setState({ agent: i }) };
+    });
+    const ag = st.agent >= 0 ? A[st.agent] : null;
+    const agentNote = ag ? ag[0] + ' is ' + Math.round(ag[2] / total * 100) + '% of spend so far.' : 'Hover a row for its share. Sara and Theo have not started work.';
+    const models = [
+      { name: 'DeepSeek V4', who: 'Kai, Ravi, Lena', v: 0.73, note: 'One turn used the fallback after a rate limit.' },
+      { name: 'Claude Sonnet 5', who: 'Omar, Nora', v: 0.57, note: 'Most prompt tokens served from cache.' },
+      { name: 'Gemini Flash-Lite', who: 'Mia, Sam', v: 0.12, note: 'Tests, triage and briefings.' }
+    ].map((m) => Object.assign(m, { cost: '$' + m.v.toFixed(2), w: (m.v / 0.73 * 100).toFixed(1) + '%' }));
+    const S = { done: ['Done', '#E4F4EA', '#1C6B3A'], prog: ['In progress', '#FFF4D6', '#7F5600'], qa: ['In QA', '#E9EEFD', '#2846C2'], blocked: ['Blocked', '#FDE4E4', '#A31919'] };
+    const tasks = [
+      ['TSK-102', 'System architecture', 'Omar', 'done', 0, 0.21], ['TSK-111', 'Task board UI', 'Kai', 'prog', 0, 0.21], ['TSK-108', 'Auth API and token rotation', 'Ravi', 'blocked', 3, 0.19],
+      ['TSK-103', 'API contracts', 'Omar', 'done', 0, 0.14], ['TSK-101', 'PRD and user stories', 'Nora', 'done', 0, 0.12], ['TSK-106', 'Schema and migrations', 'Ravi', 'done', 1, 0.11],
+      ['TSK-112', 'API contract v3', 'Omar', 'prog', 0, 0.10], ['TSK-104', 'Design tokens and UI kit', 'Lena', 'done', 0, 0.09]
+    ].map((k) => { const s = S[k[3]]; return { id: k[0], title: k[1], owner: k[2], status: s[0], bg: s[1], fg: s[2], rework: String(k[4]), rwFg: k[4] >= 3 ? '#A31919' : '#4A4C55', cost: '$' + k[5].toFixed(2) }; });
+    const ledger = [
+      ['14:11:20', 'Sam', 'Gemini Flash-Lite', '6,420 in · 0 cached · 310 out', '$0.001'],
+      ['14:11:02', 'Kai', 'DeepSeek V4', '24,180 in · 16,500 cached · 1,240 out', '$0.012'],
+      ['14:10:41', 'Omar', 'Claude Sonnet 5', '31,900 in · 27,300 cached · 2,050 out', '$0.041'],
+      ['14:10:12', 'Ravi', 'DeepSeek V4', '22,760 in · 15,900 cached · 980 out', '$0.010'],
+      ['14:10:05', 'Mia', 'Gemini Flash-Lite', '12,300 in · 0 cached · 640 out', '$0.002'],
+      ['14:09:40', 'Kai', 'DeepSeek V4 Pro · fallback', '23,950 in · 0 cached · 1,180 out', '$0.020']
+    ].map((l) => ({ t: l[0], who: l[1], model: l[2], tokens: l[3], cost: l[4] }));
+    return {
+      grid, ticks, line, area, hits, cross: 'M' + h.x.toFixed(1) + ' 16V196',
+      tipLeft: pctX(h.x), tipTop: pctY(h.y), tipT: h.t, tipV: '$' + h.v.toFixed(2),
+      agents, agentNote, models, tasks, ledger
+    };
+  }
+}
+</script>
+</body>
+</html>

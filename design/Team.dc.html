@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Team roster</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F4F3EF; color: #17181C; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; line-height: 20px">
+<dc-import name="TopBar" active="team" budget="live" hint-size="100%,56px"></dc-import>
+<main style="flex: 1 1 auto; box-sizing: border-box; padding: 20px 24px 28px; display: flex; flex-direction: column; gap: 14px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div role="group" aria-label="Team views" style="display: flex; gap: 4px">
+<a href="Team.dc.html" aria-current="page" style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; background: #FFFFFF; border: 1px solid #E8E5DE; color: #17181C; font-size: 13px; font-weight: 600; text-decoration: none">Roster</a>
+<a href="Workflow.dc.html" style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; color: #4A4C55; font-size: 13px; font-weight: 500; text-decoration: none">Workflow</a>
+</div>
+<div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.01em">Team</h1>
+<p style="margin: 2px 0 0; font-size: 13px; color: #4A4C55">{{summary}}</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<button type="button" style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border: 1px solid #DAD6CC; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 500; color: #17181C; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #17181C; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round"><path d="M12 16V4M7 9l5-5 5 5"></path><path d="M4 16v3.5h16V16"></path></svg>Import preset</button>
+<button type="button" style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border: 1px solid #DAD6CC; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 500; color: #17181C; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #17181C; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round"><path d="M12 4v12M7 11l5 5 5-5"></path><path d="M4 16v3.5h16V16"></path></svg>Export team</button>
+<a href="Hire-Identity.dc.html" style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 8px; background: #2F55D4; color: #FFFFFF; font-size: 13px; font-weight: 600; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #FFFFFF; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M14.5 19c0-2.8-2.5-5-5.5-5s-5.5 2.2-5.5 5"></path><path d="M9 11a3.3 3.3 0 1 0 0-6.6A3.3 3.3 0 0 0 9 11z"></path><path d="M19 8v6M16 11h6"></path></svg>Hire agent</a>
+</div>
+</div>
+
+<sc-if value="{{showTip}}" hint-placeholder-val="{{true}}">
+<section aria-label="Suggestion from Sam" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 14px; background: #FFFFFF; border: 1px solid #F5CBAE; border-radius: 12px">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 8px; background: #FFE9DB; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #A23F08; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round"><path d="M4 18h16M7 18V11M12 18V6M17 18v-4"></path></svg></span>
+<span style="flex: 1 1 360px; min-width: 0; font-size: 13px; line-height: 19px"><strong style="font-weight: 600">Sam:</strong> Backend has 4 open tasks for one agent, above the 3× threshold. A second Backend Dev with Ravi’s prompt would start on TSK-114 right away.</span>
+<a href="Hire-Identity.dc.html" style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; background: #17181C; color: #FFFFFF; font-size: 12.5px; font-weight: 600; text-decoration: none">Hire a clone of Ravi</a>
+<button type="button" onClick="{{hideTip}}" style="height: 32px; padding: 0 10px; border: 1px solid #DAD6CC; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 12.5px; font-weight: 500; color: #17181C; cursor: pointer">Dismiss</button>
+</section>
+</sc-if>
+
+<section aria-label="Employees" style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 14px; overflow-x: auto">
+<table style="width: 100%; min-width: 1120px; border-collapse: collapse; font-size: 13px">
+<thead>
+<tr style="background: #F8F7F4">
+<th scope="col" style="text-align: left; padding: 10px 16px; font-size: 11.5px; font-weight: 600; color: #4A4C55">Employee</th>
+<th scope="col" style="text-align: left; padding: 10px 12px; font-size: 11.5px; font-weight: 600; color: #4A4C55">Role key</th>
+<th scope="col" style="text-align: left; padding: 10px 12px; font-size: 11.5px; font-weight: 600; color: #4A4C55">Model · fallback</th>
+<th scope="col" style="text-align: left; padding: 10px 12px; font-size: 11.5px; font-weight: 600; color: #4A4C55">Status</th>
+<th scope="col" style="text-align: left; padding: 10px 12px; font-size: 11.5px; font-weight: 600; color: #4A4C55">Now</th>
+<th scope="col" style="text-align: right; padding: 10px 12px; font-size: 11.5px; font-weight: 600; color: #4A4C55">Done</th>
+<th scope="col" style="text-align: right; padding: 10px 12px; font-size: 11.5px; font-weight: 600; color: #4A4C55">Cost</th>
+<th scope="col" style="text-align: right; padding: 10px 16px; font-size: 11.5px; font-weight: 600; color: #4A4C55">Actions</th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="9">
+<tr style="border-top: 1px solid #F0EEE9; background: {{r.rowBg}}">
+<td style="padding: 9px 16px">
+<span style="display: flex; align-items: center; gap: 10px">
+<span style="flex: none; display: block; width: 34px; height: 34px; box-sizing: border-box; border-radius: 999px; border: 2px solid {{r.ring}}; padding: 2px; background: #FFFFFF; opacity: {{r.dim}}"><span style="display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 999px; background: {{r.tint}}; color: {{r.ink}}; font-size: 11px; font-weight: 600">{{r.initial}}</span></span>
+<span style="display: flex; flex-direction: column"><span style="font-weight: 600">{{r.name}}</span><span style="font-size: 12px; color: #63656E">{{r.title}}</span></span>
+</span>
+</td>
+<td style="padding: 9px 12px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: #4A4C55">{{r.key}}</td>
+<td style="padding: 9px 12px; font-size: 12.5px"><span style="display: flex; flex-direction: column"><span>{{r.model}}</span><span style="font-size: 12px; color: #63656E">{{r.fallback}}</span></span></td>
+<td style="padding: 9px 12px"><span style="display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px 0 3px; border-radius: 999px; background: {{r.stTint}}; color: {{r.stText}}; font-size: 11.5px; font-weight: 600; white-space: nowrap"><svg width="16" height="16" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="{{r.ring}}"></circle><path d="{{r.glyph}}" fill="none" stroke="{{r.gc}}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{r.stLabel}}</span></td>
+<td style="padding: 9px 12px; font-size: 12.5px; color: #4A4C55; max-width: 240px">{{r.task}}</td>
+<td style="padding: 9px 12px; text-align: right; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px">{{r.done}}</td>
+<td style="padding: 9px 12px; text-align: right; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px">{{r.cost}}</td>
+<td style="padding: 6px 16px">
+<span style="display: flex; justify-content: flex-end; gap: 2px">
+<a href="Desk-Inspector.dc.html" aria-label="Inspect {{r.name}}’s desk" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 8px; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #4A4C55; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></a>
+<a href="Hire-Prompt.dc.html" aria-label="Edit {{r.name}}" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 8px; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #4A4C55; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13.5 6.5l4 4"></path></svg></a>
+<sc-if value="{{r.canBench}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{r.bench}}" aria-label="{{r.benchAria}}" style="width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<sc-if value="{{r.benched}}" hint-placeholder-val="{{false}}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: #4A4C55"><path d="M8 5.5v13l10.5-6.5z"></path></svg></sc-if>
+<sc-if value="{{r.active}}" hint-placeholder-val="{{true}}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #4A4C55; stroke-width: 2; stroke-linecap: round"><path d="M9 6v12M15 6v12"></path></svg></sc-if>
+</button></sc-if>
+<sc-if value="{{r.canDismiss}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{r.ask}}" aria-label="Dismiss {{r.name}}" style="width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #A31919; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round"><path d="M5 7h14M10 7V5h4v2M7 7l1 12.5h8L17 7"></path></svg></button></sc-if>
+</span>
+</td>
+</tr>
+<sc-if value="{{r.confirm}}" hint-placeholder-val="{{false}}">
+<tr style="background: #FFF7F7">
+<td colspan="8" style="padding: 10px 16px; border-top: 1px solid #F1C9C9">
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<span style="flex: 1 1 420px; font-size: 13px; line-height: 19px"><strong style="font-weight: 600">Dismiss {{r.name}}?</strong> {{r.consequence}}</span>
+<button type="button" onClick="{{cancel}}" style="height: 32px; padding: 0 12px; border: 1px solid #DAD6CC; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 12.5px; font-weight: 500; color: #17181C; cursor: pointer">Keep {{r.name}}</button>
+<button type="button" onClick="{{cancel}}" style="height: 32px; padding: 0 12px; border: 0; border-radius: 8px; background: #C42828; color: #FFFFFF; font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer">Dismiss {{r.name}}</button>
+</span>
+</td>
+</tr>
+</sc-if>
+</sc-for>
+</tbody>
+</table>
+</section>
+
+<section aria-labelledby="presets-h" style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: baseline; gap: 8px"><h2 id="presets-h" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 16px; line-height: 22px; font-weight: 600">Team presets</h2><span style="font-size: 12.5px; color: #63656E">Employees, prompts, models and routes in one .office-team.json</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px">
+<sc-for list="{{presets}}" as="p" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 12px">
+<span style="flex: none; width: 36px; height: 36px; border-radius: 10px; background: #EFEDE7; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #4A4C55; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round"><circle cx="9" cy="8" r="3"></circle><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"></path><path d="M16 5.5a3 3 0 0 1 0 5.5M18 14c1.6.7 2.5 2.4 2.5 5"></path></svg></span>
+<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 13.5px; font-weight: 600">{{p.name}}</span><span style="font-size: 12px; color: #63656E">{{p.meta}}</span></span>
+<button type="button" style="flex: none; height: 32px; padding: 0 10px; border: 1px solid #DAD6CC; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 12.5px; font-weight: 500; color: #17181C; cursor: pointer">{{p.action}}</button>
+</div>
+</sc-for>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { benched: { theo: true }, confirm: '', tip: true };
+  }
+  renderVals() {
+    const st = this.state;
+    const ST = {
+      idle:    { label: 'Idle',    ring: '#2E9B55', tint: '#E4F4EA', text: '#1C6B3A', glyph: 'M3.2 6.3 5.2 8.3 8.8 4.4', gc: '#FFFFFF' },
+      working: { label: 'Working', ring: '#E3A008', tint: '#FFF4D6', text: '#7F5600', glyph: 'M3.4 6h.01M6 6h.01M8.6 6h.01', gc: '#3D2A00' },
+      waiting: { label: 'Waiting', ring: '#EE6A1F', tint: '#FFE9DB', text: '#A23F08', glyph: 'M6 3.4V6.2L7.9 7.4', gc: '#FFFFFF' },
+      error:   { label: 'Error',   ring: '#D63030', tint: '#FDE4E4', text: '#A31919', glyph: 'M6 3.3V6.6M6 8.7h.01', gc: '#FFFFFF' },
+      paused:  { label: 'Paused',  ring: '#8B9099', tint: '#EEEFF1', text: '#4F545C', glyph: 'M4.6 3.8V8.2M7.4 3.8V8.2', gc: '#FFFFFF' }
+    };
+    const team = [
+      { id: 'nora', name: 'Nora', title: 'Product Analyst', key: 'PM_ANALYST', model: 'Claude Sonnet 5', fb: 'DeepSeek V4 Pro', st: 'idle', task: 'PRD v2 delivered · idle 14 min', done: '1', cost: '$0.12', tint: '#DDE7FB', initial: 'N', back: 'Nothing is assigned to her right now.' },
+      { id: 'omar', name: 'Omar', title: 'System Architect', key: 'ARCHITECT', model: 'Claude Sonnet 5', fb: 'DeepSeek V4 Pro', st: 'working', task: 'TSK-112 · API contract v3', done: '2', cost: '$0.45', tint: '#E6E0FA', initial: 'O', back: 'TSK-112 returns to the backlog.' },
+      { id: 'lena', name: 'Lena', title: 'UI/UX Designer', key: 'UI_DESIGNER', model: 'DeepSeek V4', fb: 'Gemini Flash-Lite', st: 'idle', task: 'No task · idle 6 min', done: '2', cost: '$0.14', tint: '#FADFEA', initial: 'L', back: 'Nothing is assigned to her right now.' },
+      { id: 'kai', name: 'Kai', title: 'Frontend Developer', key: 'FRONTEND_DEV', model: 'DeepSeek V4', fb: 'DeepSeek V4 Pro', st: 'working', task: 'TSK-111 · Task board UI', done: '0', cost: '$0.21', tint: '#D8EEF1', initial: 'K', back: 'TSK-111 and its uncommitted edits return to the backlog.' },
+      { id: 'ravi', name: 'Ravi', title: 'Backend Developer', key: 'BACKEND_DEV', model: 'DeepSeek V4', fb: 'DeepSeek V4 Pro', st: 'error', task: 'TSK-108 · failed QA 3×', done: '1', cost: '$0.38', tint: '#E3EAD6', initial: 'R', back: 'TSK-108 and 3 queued tasks return to the backlog.' },
+      { id: 'mia', name: 'Mia', title: 'QA Tester', key: 'QA_TESTER', model: 'Gemini Flash-Lite', fb: 'DeepSeek V4', st: 'working', task: 'Walking a bug report to Ravi', done: '0', cost: '$0.07', tint: '#F6E4CF', initial: 'M', back: 'Reviews queue until another tester is hired.' },
+      { id: 'sara', name: 'Sara', title: 'Security & Auth Lead', key: 'SECURITY_AUDITOR', model: 'Claude Sonnet 5', fb: 'DeepSeek V4 Pro', st: 'waiting', task: 'Waiting on TSK-108', done: '0', cost: '$0.00', tint: '#F6DADF', initial: 'S', back: 'Ravi’s work goes straight to QA again.' },
+      { id: 'theo', name: 'Theo', title: 'Docs Writer', key: 'TECH_WRITER', model: 'Gemini Flash-Lite', fb: 'No fallback', st: 'paused', task: 'Benched by you until the build ends', done: '0', cost: '$0.00', tint: '#E9E4D8', initial: 'T', back: 'TSK-117 returns to the backlog and his desk is cleared.' },
+      { id: 'sam', name: 'Sam', title: 'Scrum Master', key: 'SCRUM_MASTER', model: 'Gemini Flash-Lite', fb: 'Rules run without a model', st: 'working', task: 'Watching 17 tasks', done: '—', cost: '$0.05', tint: '#26304D', initial: 'S', fixed: true }
+    ];
+    const rows = team.map((m) => {
+      const benched = !!st.benched[m.id];
+      const s = ST[benched ? 'paused' : (m.id === 'theo' ? 'idle' : m.st)];
+      return {
+        name: m.name, title: m.title, key: m.key, model: m.model, fallback: m.fb, initial: m.initial, tint: m.tint, ink: m.tint === '#26304D' ? '#FFFFFF' : '#17181C',
+        task: benched ? 'Benched by you · costs nothing' : (m.id === 'theo' ? 'Back from the bench · picks up TSK-117' : m.task), done: m.done, cost: m.cost,
+        ring: s.ring, stTint: s.tint, stText: s.text, stLabel: s.label, glyph: s.glyph, gc: s.gc, dim: benched ? '0.7' : '1',
+        canBench: !m.fixed, canDismiss: !m.fixed, benched, active: !benched, benchAria: (benched ? 'Resume ' : 'Bench ') + m.name,
+        bench: () => this.setState({ benched: Object.assign({}, st.benched, { [m.id]: !benched }) }),
+        ask: () => this.setState({ confirm: m.id }), confirm: st.confirm === m.id,
+        consequence: m.back + ' Their prompt and history stay in your templates.', rowBg: st.confirm === m.id ? '#FFF7F7' : '#FFFFFF'
+      };
+    });
+    const benchedN = team.filter((m) => st.benched[m.id]).length;
+    return {
+      rows, summary: team.length + ' employees · ' + (team.length - benchedN) + ' active · ' + benchedN + ' benched · 1 desk open',
+      cancel: () => this.setState({ confirm: '' }), showTip: st.tip, hideTip: () => this.setState({ tip: false }),
+      presets: [
+        { name: 'My SaaS Full-Stack Team', meta: 'This team · 9 employees · saved 14:05', action: 'Export' },
+        { name: 'My Rust Systems Team', meta: '5 employees · imported last week', action: 'Apply' },
+        { name: 'My Game Dev Team', meta: '6 employees · 2 custom roles', action: 'Apply' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

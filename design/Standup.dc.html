@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scrum Master briefing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; min-height: 100vh; overflow: hidden; background: #F4F3EF; color: #17181C; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; line-height: 20px">
+<div style="position: absolute; inset: 0; overflow: hidden"><dc-import name="Kanban" hint-size="100%,900px"></dc-import></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(23,24,28,0.42)"></div>
+
+<div style="position: absolute; inset: 0; overflow: auto; display: flex; align-items: flex-start; justify-content: center; padding: 72px 16px 24px; box-sizing: border-box">
+<section role="dialog" aria-modal="true" aria-labelledby="su-title" style="width: 720px; max-width: 100%; box-sizing: border-box; background: #FFFFFF; border-radius: 16px; box-shadow: 0 24px 64px rgba(23,24,28,0.22), 0 4px 12px rgba(23,24,28,0.08); display: flex; flex-direction: column">
+
+<header style="display: flex; align-items: center; gap: 12px; padding: 18px 22px 14px; border-bottom: 1px solid #E8E5DE">
+<span style="flex: none; display: block; width: 44px; height: 44px; box-sizing: border-box; border-radius: 999px; border: 3px solid #E3A008; padding: 2px; background: #FFFFFF"><span style="display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px; background: #26304D; color: #FFFFFF; font-size: 14px; font-weight: 600">S</span></span>
+<div style="flex: 1 1 auto; min-width: 0">
+<h2 id="su-title" style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">Status briefing</h2>
+<p style="margin: 0; font-size: 12.5px; color: #63656E">Sam · Scrum Master · 14:11 · 18 minutes into the project</p>
+</div>
+<a href="Kanban.dc.html" aria-label="Close briefing" style="flex: none; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 8px; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #4A4C55; stroke-width: 1.9; stroke-linecap: round"><path d="M6 6l12 12M18 6 6 18"></path></svg></a>
+</header>
+
+<div style="padding: 18px 22px; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 15px; line-height: 23px; color: #17181C; text-wrap: pretty">6 of 17 tasks are done and the front end is on track. The back end is blocked on authentication: <strong style="font-weight: 600">TSK-108 failed QA three times</strong> and is waiting for you.</p>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 10px">
+<div style="padding: 12px; border: 1px solid #E8E5DE; border-radius: 10px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; color: #4A4C55">Spent</span>
+<span style="font-size: 20px; line-height: 26px; font-weight: 600">$1.42 <span style="font-size: 13px; font-weight: 500; color: #63656E">of $5.00</span></span>
+<span role="img" aria-label="28 percent of budget used" style="display: block; height: 6px; border-radius: 999px; background: #DCE4FB; overflow: hidden"><span style="display: block; width: 28%; height: 6px; border-radius: 999px; background: #2F55D4"></span></span>
+</div>
+<div style="padding: 12px; border: 1px solid #E8E5DE; border-radius: 10px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; color: #4A4C55">Burn rate</span>
+<span style="font-size: 20px; line-height: 26px; font-weight: 600">$4.56<span style="font-size: 13px; font-weight: 500; color: #63656E"> per hour</span></span>
+<span style="font-size: 12px; color: #4A4C55">Highest: Omar, $0.45</span>
+</div>
+<div style="padding: 12px; border: 1px solid #E8E5DE; border-radius: 10px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; color: #4A4C55">Projected at finish</span>
+<span style="font-size: 20px; line-height: 26px; font-weight: 600">$2.60–3.10</span>
+<span style="font-size: 12px; color: #1C6B3A; font-weight: 500">Inside the $5.00 cap</span>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 18px">
+<section aria-labelledby="su-done" style="display: flex; flex-direction: column; gap: 8px">
+<h3 id="su-done" style="margin: 0; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Completed</h3>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 19px">
+<li style="display: flex; gap: 8px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="8" cy="8" r="7" fill="#E4F4EA"></circle><path d="M4.8 8.2 7 10.3 11.2 6" fill="none" stroke="#1C6B3A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>PRD v2 approved by you <span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">13:56</span></span></li>
+<li style="display: flex; gap: 8px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="8" cy="8" r="7" fill="#E4F4EA"></circle><path d="M4.8 8.2 7 10.3 11.2 6" fill="none" stroke="#1C6B3A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Blueprint gate approved with one note <span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: #63656E">14:02</span></span></li>
+<li style="display: flex; gap: 8px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="8" cy="8" r="7" fill="#E4F4EA"></circle><path d="M4.8 8.2 7 10.3 11.2 6" fill="none" stroke="#1C6B3A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Schema and migrations merged to <span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px">ai-office/task-saas-mvp</span></span></li>
+</ul>
+</section>
+<section aria-labelledby="su-now" style="display: flex; flex-direction: column; gap: 8px">
+<h3 id="su-now" style="margin: 0; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">In progress</h3>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 19px">
+<li style="display: flex; gap: 8px"><svg width="16" height="16" viewBox="0 0 12 12" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="6" cy="6" r="6" fill="#E3A008"></circle><path d="M3.4 6h.01M6 6h.01M8.6 6h.01" fill="none" stroke="#3D2A00" stroke-width="1.9" stroke-linecap="round"></path></svg><span><strong style="font-weight: 600">Kai</strong> · Task board UI · 06:12 · $0.21</span></li>
+<li style="display: flex; gap: 8px"><svg width="16" height="16" viewBox="0 0 12 12" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="6" cy="6" r="6" fill="#E3A008"></circle><path d="M3.4 6h.01M6 6h.01M8.6 6h.01" fill="none" stroke="#3D2A00" stroke-width="1.9" stroke-linecap="round"></path></svg><span><strong style="font-weight: 600">Omar</strong> · API contract v3 · 02:40 · $0.10</span></li>
+<li style="display: flex; gap: 8px"><svg width="16" height="16" viewBox="0 0 12 12" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="6" cy="6" r="6" fill="#D63030"></circle><path d="M6 3.3V6.6M6 8.7h.01" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"></path></svg><span><strong style="font-weight: 600">Blocked</strong> · TSK-108 holds up the security audit and release verification</span></li>
+</ul>
+</section>
+</div>
+
+<section aria-labelledby="su-rec" style="display: flex; flex-direction: column; gap: 8px">
+<h3 id="su-rec" style="margin: 0; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63656E">Recommended next steps</h3>
+<ol style="list-style: none; margin: 0; padding: 0; border: 1px solid #E8E5DE; border-radius: 12px">
+<li style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-bottom: 1px solid #F0EEE9">
+<span style="flex: none; width: 24px; height: 24px; border-radius: 999px; background: #F1EBFD; color: #6236BE; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">1</span>
+<span style="flex: 1 1 auto; font-size: 13px; line-height: 19px">Step in on TSK-108 with Mia’s defect report — the fix is a single transaction.</span>
+<a href="Alerts.dc.html" style="flex: none; display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; background: #7445D6; color: #FFFFFF; font-size: 12.5px; font-weight: 600; text-decoration: none">Open alert</a>
+</li>
+<li style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-bottom: 1px solid #F0EEE9">
+<span style="flex: none; width: 24px; height: 24px; border-radius: 999px; background: #EFEDE7; color: #17181C; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span>
+<span style="flex: 1 1 auto; font-size: 13px; line-height: 19px">Hire a second Backend Dev; the backend queue is four tasks deep.</span>
+<a href="Hire-Identity.dc.html" style="flex: none; display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid #DAD6CC; color: #17181C; font-size: 12.5px; font-weight: 500; text-decoration: none">Hire</a>
+</li>
+<li style="display: flex; align-items: center; gap: 12px; padding: 10px 12px">
+<span style="flex: none; width: 24px; height: 24px; border-radius: 999px; background: #EFEDE7; color: #17181C; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span>
+<span style="flex: 1 1 auto; font-size: 13px; line-height: 19px">Give TSK-116, onboarding copy, to Lena while she is idle.</span>
+<a href="Main.dc.html" style="flex: none; display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid #DAD6CC; color: #17181C; font-size: 12.5px; font-weight: 500; text-decoration: none">Assign</a>
+</li>
+</ol>
+</section>
+</div>
+
+<footer style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 22px; border-top: 1px solid #E8E5DE">
+<span style="flex: 1 1 auto; font-size: 12px; color: #63656E">Written from the event log by Gemini Flash-Lite · <span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace">$0.01</span></span>
+<button type="button" style="height: 36px; padding: 0 12px; border: 1px solid #DAD6CC; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 500; color: #17181C; cursor: pointer">Copy summary</button>
+<a href="Kanban.dc.html" style="display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 8px; background: #17181C; color: #FFFFFF; font-size: 13px; font-weight: 600; text-decoration: none">Done</a>
+</footer>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

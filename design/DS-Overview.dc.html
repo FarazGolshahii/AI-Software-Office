@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Office Core DS — overview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 1000px; box-sizing: border-box; padding: 64px 72px; background: #F4F3EF; color: #17181C; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; line-height: 20px; display: flex; flex-direction: column; gap: 40px">
+
+<header style="display: flex; align-items: flex-start; justify-content: space-between; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 860px">
+<span style="display: flex; align-items: center; gap: 10px">
+<span style="flex: none; width: 36px; height: 36px; border-radius: 10px; background: #17181C; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 18 18" aria-hidden="true"><path d="M7.4 15H3V3h12v12h-3.4" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><rect x="5.6" y="5.6" width="2.6" height="2.6" rx="0.6" fill="#FFFFFF"></rect><rect x="9.8" y="5.6" width="2.6" height="2.6" rx="0.6" fill="#E3A008"></rect><rect x="5.6" y="9.8" width="2.6" height="2.6" rx="0.6" fill="#FFFFFF"></rect><rect x="9.8" y="9.8" width="2.6" height="2.6" rx="0.6" fill="#FFFFFF"></rect></svg></span>
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4A4C55">Office Core DS · v1.0</span>
+</span>
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 56px; line-height: 62px; font-weight: 600; letter-spacing: -0.025em">A design system for watching AI work</h1>
+<p style="margin: 0; font-size: 18px; line-height: 28px; color: #4A4C55; text-wrap: pretty">The visual language of the Virtual AI Software Office. Every mark on screen stands for real state — who is working, what it costs and where you are needed — so a glance at the floor replaces reading the logs.</p>
+</div>
+<dl style="flex: none; margin: 8px 0 0; display: grid; grid-template-columns: auto auto; gap: 8px 20px; font-size: 13px">
+<dt style="color: #4A4C55">Platforms</dt><dd style="margin: 0; font-weight: 500">macOS and Windows desktop</dd>
+<dt style="color: #4A4C55">Themes</dt><dd style="margin: 0; font-weight: 500">Light and dark</dd>
+<dt style="color: #4A4C55">Base unit</dt><dd style="margin: 0; font-weight: 500">4 px</dd>
+<dt style="color: #4A4C55">Floor grid</dt><dd style="margin: 0; font-weight: 500">32 px tiles</dd>
+</dl>
+</header>
+
+<section aria-labelledby="pr-h" style="display: flex; flex-direction: column; gap: 16px">
+<h2 id="pr-h" style="margin: 0; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #63656E">Principles</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{principles}}" as="p" hint-placeholder-count="4">
+<article style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<span style="display: flex; align-items: center; gap: 8px; height: 28px">
+<sc-for list="{{p.marks}}" as="m" hint-placeholder-count="3"><span style="display: block; width: 22px; height: 22px; border-radius: {{m.r}}; background: {{m.c}}"></span></sc-for>
+</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 20px; line-height: 26px; font-weight: 600">{{p.title}}</h3>
+<p style="margin: 0; font-size: 14px; line-height: 22px; color: #4A4C55">{{p.body}}</p>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="glance-h" style="display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 16px">
+<h2 id="glance-h" style="grid-column: 1 / -1; margin: 0; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #63656E">At a glance</h2>
+<div style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 13px; font-weight: 600">Color jobs</span>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{swatches}}" as="s" hint-placeholder-count="12">
+<span style="display: flex; flex-direction: column; gap: 6px"><span style="display: block; height: 44px; border-radius: 10px; background: {{s.hex}}; box-shadow: inset 0 0 0 1px rgba(23,24,28,0.08)"></span><span style="font-size: 11.5px; line-height: 14px; color: #4A4C55">{{s.name}}</span></span>
+</sc-for>
+</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 13px; font-weight: 600">Three faces</span>
+<span style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span style="font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 34px; line-height: 40px; font-weight: 600">Aa</span><span style="font-size: 12.5px; color: #4A4C55">Space Grotesk · headings</span></span>
+<span style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span style="font-size: 34px; line-height: 40px; font-weight: 500">Aa</span><span style="font-size: 12.5px; color: #4A4C55">Inter · interface and reading</span></span>
+<span style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 28px; line-height: 40px; font-weight: 500">$1.42</span><span style="font-size: 12.5px; color: #4A4C55">JetBrains Mono · figures, IDs, code</span></span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E8E5DE; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 13px; font-weight: 600">Five states, everywhere</span>
+<sc-for list="{{states}}" as="s" hint-placeholder-count="5">
+<span style="display: flex; align-items: center; gap: 10px">
+<span style="display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px 0 3px; border-radius: 999px; background: {{s.tint}}; color: {{s.text}}; font-size: 11.5px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="{{s.ring}}"></circle><path d="{{s.glyph}}" fill="none" stroke="{{s.gc}}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{s.label}}</span>
+<span style="font-size: 12.5px; color: #4A4C55">{{s.meaning}}</span>
+</span>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="idx-h" style="display: flex; flex-direction: column; gap: 12px">
+<h2 id="idx-h" style="margin: 0; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #63656E">In this system</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 16px">
+<sc-for list="{{index}}" as="i" hint-placeholder-count="8">
+<li style="display: flex; align-items: baseline; gap: 12px; padding: 12px 0; border-top: 1px solid #DAD6CC">
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: #63656E">{{i.n}}</span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">{{i.title}}</span><span style="font-size: 12.5px; line-height: 18px; color: #4A4C55">{{i.desc}}</span></span>
+</li>
+</sc-for>
+</ol>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const principles = [
+      { title: 'State is always visible', body: 'Status reads the same on the floor, the board and every list: one color, one glyph, one word. Nothing important lives only in a log.', marks: [{ c: '#2E9B55', r: '999px' }, { c: '#E3A008', r: '999px' }, { c: '#D63030', r: '999px' }] },
+      { title: 'Calm until it matters', body: 'Warm neutral surfaces carry the work. Color is spent on state, actions and money, and red appears only when work has stopped.', marks: [{ c: '#F4F3EF', r: '6px' }, { c: '#FFFFFF', r: '6px' }, { c: '#DAD6CC', r: '6px' }] },
+      { title: 'You decide in violet', body: 'Approvals, gates and overrides are violet, so your decisions stand apart from agent activity in amber and actions in blue.', marks: [{ c: '#7445D6', r: '4px' }, { c: '#F1EBFD', r: '4px' }, { c: '#2F55D4', r: '4px' }] },
+      { title: 'Numbers line up', body: 'Costs, times, task IDs and paths are set in a monospace face, so a column of dollars can be scanned and compared at once.', marks: [{ c: '#17181C', r: '4px' }, { c: '#4A4C55', r: '4px' }, { c: '#63656E', r: '4px' }] }
+    ];
+    const swatches = [
+      { name: 'Ink', hex: '#17181C' }, { name: 'Canvas', hex: '#F4F3EF' }, { name: 'Surface', hex: '#FFFFFF' }, { name: 'Border', hex: '#DAD6CC' }, { name: 'Action', hex: '#2F55D4' }, { name: 'Decision', hex: '#7445D6' },
+      { name: 'Idle', hex: '#2E9B55' }, { name: 'Working', hex: '#E3A008' }, { name: 'Waiting', hex: '#EE6A1F' }, { name: 'Error', hex: '#D63030' }, { name: 'Paused', hex: '#8B9099' }, { name: 'Lead', hex: '#26304D' }
+    ];
+    const states = [
+      { label: 'Idle', meaning: 'Free for a task', ring: '#2E9B55', tint: '#E4F4EA', text: '#1C6B3A', glyph: 'M3.2 6.3 5.2 8.3 8.8 4.4', gc: '#FFFFFF' },
+      { label: 'Working', meaning: 'Thinking, coding or testing', ring: '#E3A008', tint: '#FFF4D6', text: '#7F5600', glyph: 'M3.4 6h.01M6 6h.01M8.6 6h.01', gc: '#3D2A00' },
+      { label: 'Waiting', meaning: 'On a colleague or on you', ring: '#EE6A1F', tint: '#FFE9DB', text: '#A23F08', glyph: 'M6 3.4V6.2L7.9 7.4', gc: '#FFFFFF' },
+      { label: 'Error', meaning: 'Stuck, needs you', ring: '#D63030', tint: '#FDE4E4', text: '#A31919', glyph: 'M6 3.3V6.6M6 8.7h.01', gc: '#FFFFFF' },
+      { label: 'Paused', meaning: 'Benched or capped, costs nothing', ring: '#8B9099', tint: '#EEEFF1', text: '#4F545C', glyph: 'M4.6 3.8V8.2M7.4 3.8V8.2', gc: '#FFFFFF' }
+    ];
+    const index = [
+      ['01', 'Color', 'Neutrals, action, decision, status and data, in both themes'],
+      ['02', 'Typography', 'Three faces and a nine-step scale'],
+      ['03', 'Layout', 'Spacing, radius, elevation and motion'],
+      ['04', 'Icons and role glyphs', '24 px stroke icons and a glyph per role'],
+      ['05', 'Status system', 'Agent, task, alert and budget states'],
+      ['06', 'Core components', 'Buttons, fields, switches, tabs, tables, dialogs'],
+      ['07', 'Product components', 'Desk rows, cards, gauges, handoffs, streams'],
+      ['08', 'Office floor kit', 'Tiles, desks, avatars, paths and wings']
+    ].map((r) => ({ n: r[0], title: r[1], desc: r[2] }));
+    return { principles, swatches, states, index };
+  }
+}
+</script>
+</body>
+</html>
