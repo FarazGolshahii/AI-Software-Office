@@ -1,0 +1,14 @@
+# Keeps the GitHub Actions in .github/workflows current, in one grouped pull request a week.
+# Cargo and npm versions are pinned on purpose and recorded in docs/adr/0001-stack-and-versions.md,
+# so they are upgraded by hand together with that ADR.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci
