@@ -14,6 +14,11 @@ use tokio_util::sync::CancellationToken;
 
 const PROBE: &str = env!("CARGO_BIN_EXE_office-sandbox-probe");
 
+/// The SEC-CMD-04 bombs load the whole machine on purpose, and SEC-FS-04 asserts a latency
+/// budget. The harness runs tests in parallel, so these three take turns; otherwise SEC-FS-04
+/// would time the bombs rather than the sandbox (alone it takes about 4 ms of its 100 ms).
+static MACHINE: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
 fn tools() -> FileTools {
     let dir = wasi::default_tools_dir();
     let host = ToolHost::load(&dir).expect("load tools");
@@ -217,6 +222,7 @@ fn sec_fs_03_protected_files() {
 /// SEC-FS-04: runaway parsing stops on fuel in well under 100 ms with a clean error.
 #[test]
 fn sec_fs_04_fuel_exhaustion() {
+    let _machine = MACHINE.blocking_lock();
     let tools = tools();
     let (_dir, policy) = workspace();
     // A pathological input: deeply nested brackets and a long generated body.
@@ -396,6 +402,7 @@ fn probes_alive() -> usize {
 /// SEC-CMD-04 (fork bomb): the tree is capped and killed within 1.5 s of the limit.
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn sec_cmd_04_fork_bomb_is_contained() {
+    let _machine = MACHINE.lock().await;
     let (_dir, policy) = workspace();
     let line = format!("\"{PROBE}\" fork 500");
     let timeout = Duration::from_secs(4);
@@ -425,6 +432,7 @@ async fn sec_cmd_04_fork_bomb_is_contained() {
 /// SEC-CMD-04 (memory bomb): 4 GB against a 256 MB jail fails fast; the host is unaffected.
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn sec_cmd_04_memory_bomb_is_contained() {
+    let _machine = MACHINE.lock().await;
     let (_dir, policy) = workspace();
     let line = format!("\"{PROBE}\" alloc 4096");
     let started = Instant::now();
