@@ -29,7 +29,7 @@ One record per decision in `docs/implementation_plan.md` §2, plus the stack bas
 | [0023](0023-wasmtime-runtime-only.md) | Runtime-only Wasmtime with precompiled tools (S3) | Accepted |
 | [0024](0024-vector-memory.md) | Vector memory in sqlite-vec; provider embeddings first (S4, D21) | Accepted (owner, 2026-11-30) |
 | [0025](0025-containers-bollard.md) | Tier 2 containers through bollard (S6) | Accepted; install proxy open |
-| [0026](0026-process-jail.md) | Tier 3 process jail: Job Objects; `setsid` + `killpg` (S7) | Accepted for Windows |
+| [0026](0026-process-jail.md) | Tier 3 process jail: Job Objects; `setsid` + `killpg` (S7) | Accepted for Windows; macOS measured, no process cap |
 | [0027](0027-client-csp.md) | Client content security policy (S1, S2) | Accepted for Windows |
 | [0028](0028-pixi-renderer.md) | PixiJS renderer preference: WebGL (S1) | Accepted for Windows |
 | [0029](0029-shell-subset-parser.md) | Our own fail-closed shell-subset parser for the command policy (P1.5) | Accepted |

@@ -399,7 +399,8 @@ fn probes_alive() -> usize {
         .count()
 }
 
-/// SEC-CMD-04 (fork bomb): the tree is capped and killed within 1.5 s of the limit.
+/// SEC-CMD-04 (fork bomb): the tree is killed within 1.5 s of the limit and nothing survives;
+/// on Windows it is also capped at 256 processes.
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn sec_cmd_04_fork_bomb_is_contained() {
     let _machine = MACHINE.lock().await;
@@ -416,7 +417,12 @@ async fn sec_cmd_04_fork_bomb_is_contained() {
         .unwrap();
     let elapsed = started.elapsed();
     assert!(out.killed.is_some(), "{out:?}");
-    assert!(out.peak_processes <= 257, "peak {}", out.peak_processes);
+    // Windows caps the tree in the kernel (Job Object, `ActiveProcessLimit = 256`). macOS has no
+    // such cap: its watchdog kills the group at the next 1 s sample, so the peak is not bounded
+    // there (ADR-0026).
+    if cfg!(windows) {
+        assert!(out.peak_processes <= 257, "peak {}", out.peak_processes);
+    }
     assert!(
         elapsed < timeout + Duration::from_millis(1500),
         "took {elapsed:?}"
