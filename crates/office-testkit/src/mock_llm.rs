@@ -8,7 +8,8 @@
 //!
 //! Each request takes the first queued [`MockTurn`] whose [`Matcher`] accepts it (or the
 //! default reply) and every request is recorded for assertions (TC-UI-03 checks prompts
-//! byte for byte).
+//! byte for byte). A reply can be held until a number of requests have arrived
+//! ([`MockReply::after_requests`]), which releases concurrent callers together.
 
 use std::net::SocketAddr;
 use std::sync::{Arc, Mutex};
@@ -25,6 +26,7 @@ use futures_util::StreamExt;
 use office_llm::{ProviderConfig, Usage};
 use office_protocol::ProviderKind;
 use serde_json::{Value, json};
+use tokio::sync::watch;
 use tokio_util::sync::CancellationToken;
 
 /// Which requests a scripted turn answers.
@@ -107,6 +109,9 @@ pub struct MockReply {
     pub fail_mid_stream: bool,
     /// Start the stream and then never finish (cancellation tests).
     pub hang: bool,
+    /// Hold the response until the server has recorded this many requests in all (0: answer
+    /// at once). Callers held to the same count are answered together.
+    pub after_requests: usize,
 }
 
 impl Default for MockReply {
@@ -126,6 +131,7 @@ impl Default for MockReply {
             fail_status: None,
             fail_mid_stream: false,
             hang: false,
+            after_requests: 0,
         }
     }
 }
@@ -201,6 +207,13 @@ impl MockReply {
         self.chunk_chars = chars.max(1);
         self
     }
+
+    /// Holds the response until the server has seen `n` requests in all, so callers that race
+    /// each other are answered together (lockstep tests).
+    pub fn after_requests(mut self, n: usize) -> Self {
+        self.after_requests = n;
+        self
+    }
 }
 
 /// A queued script entry.
@@ -246,6 +259,8 @@ struct MockState {
     default_reply: Option<MockReply>,
     requests: Vec<RecordedRequest>,
     ollama_models: Vec<String>,
+    /// How many requests have arrived, for replies held by `after_requests`.
+    arrivals: watch::Sender<usize>,
 }
 
 /// The server. Dropping it stops serving.
@@ -383,7 +398,18 @@ fn take_reply(state: &Mutex<MockState>, recorded: RecordedRequest) -> Option<Moc
         None => s.default_reply.clone(),
     };
     s.requests.push(recorded);
+    s.arrivals.send_replace(s.requests.len());
     reply
+}
+
+/// Waits until the server has recorded `n` requests ([`MockReply::after_requests`]).
+async fn hold(state: &Mutex<MockState>, n: usize) {
+    if n == 0 {
+        return;
+    }
+    let mut arrivals = state.lock().unwrap().arrivals.subscribe();
+    // The sender lives as long as the server, so this ends early only when it stops.
+    let _ = arrivals.wait_for(|&count| count >= n).await;
 }
 
 fn no_script(api: &str) -> Response {
@@ -501,6 +527,7 @@ async fn openai_chat(
     let Some(reply) = take_reply(&state, recorded) else {
         return no_script("openai");
     };
+    hold(&state, reply.after_requests).await;
     if let Some(status) = reply.fail_status {
         if !reply.first_byte_delay.is_zero() {
             tokio::time::sleep(reply.first_byte_delay).await;
@@ -593,6 +620,7 @@ async fn anthropic_messages(
     let Some(reply) = take_reply(&state, recorded) else {
         return no_script("anthropic");
     };
+    hold(&state, reply.after_requests).await;
     if let Some(status) = reply.fail_status {
         return failure(status);
     }

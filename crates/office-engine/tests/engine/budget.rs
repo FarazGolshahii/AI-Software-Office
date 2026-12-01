@@ -9,8 +9,10 @@ const WORKERS: [&str; 4] = ["Ana", "Ben", "Cyd", "Dev"];
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn tc_budget_01_02_warn_freeze_and_resume_without_repeats() {
-    let office = Office::with("scrum-only", no_gates(), 1.0, &|_| {}).await;
+    let office = Office::with("scrum-only", no_gates(), 0.8, &|_| {}).await;
     // $1 per million tokens: every scripted call below reports 150,000 tokens, i.e. $0.15.
+    // Nora's plan and the four first steps come to $0.75: past the 80 % warning ($0.64), under
+    // the $0.80 cap. Whichever second step finishes first crosses the cap.
     office
         .cmd(ClientCommand::UpdatePricing {
             prices: vec![
@@ -41,7 +43,16 @@ async fn tc_budget_01_02_warn_freeze_and_resume_without_repeats() {
     );
     for name in WORKERS {
         m.on(turn(name), cost(progress(0)).with_delay(ms(60), ms(0)));
-        m.on(turn(name), cost(progress(1)).with_delay(ms(60), ms(0)));
+        // Workers start their tasks at different times (the scheduler assigns them one by one),
+        // so the second steps are answered only once all nine calls so far have arrived: the
+        // plan, four first steps and four second steps. All four are then in flight when the
+        // cap trips, and none can reach a third step first.
+        m.on(
+            turn(name),
+            cost(progress(1))
+                .with_delay(ms(60), ms(0))
+                .after_requests(9),
+        );
         m.on(
             turn(name),
             cost(submit("COMPLETED", &format!("{name} finished the task.")))
@@ -85,8 +96,8 @@ async fn tc_budget_01_02_warn_freeze_and_resume_without_repeats() {
         .unwrap();
     assert_eq!(snapshot.budget.as_ref().unwrap().state, BudgetState::Frozen);
     assert!(!snapshot.running);
-    // Nora's plan, round one (4 calls) and round two (4 calls; the 7th crossed the cap while
-    // the 8th and 9th were already streaming). Nothing after that.
+    // Nora's plan, round one (4 calls) and round two (4 calls; the 6th crossed the cap while
+    // the 7th, 8th and 9th were already streaming). Nothing after that.
     assert_eq!(office.mock.request_count(), 9, "{}", office.dump().await);
     tokio::time::sleep(ms(300)).await;
     assert_eq!(
@@ -138,7 +149,7 @@ async fn tc_budget_01_02_warn_freeze_and_resume_without_repeats() {
     assert!((spent - 1.95).abs() < 1e-9, "spent ${spent}");
     let log = std::fs::read_to_string(office.rt().workdir.join("docs/DECISION_LOG.md")).unwrap();
     assert!(
-        log.contains("Raised the budget cap from $1.00 to $3.00"),
+        log.contains("Raised the budget cap from $0.80 to $3.00"),
         "{log}"
     );
     office.stop().await;
