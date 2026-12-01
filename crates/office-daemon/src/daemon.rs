@@ -228,21 +228,33 @@ impl Daemon {
         });
         let url = format!("ws://127.0.0.1:{port}/v1");
         let control_name = config.control.clone().unwrap_or_else(|| data.control());
-        let control_task = config.serve_control.then(|| {
-            let state = Arc::new(ControlState {
-                server: server.clone(),
-                url: url.clone(),
-                port,
-                started,
-                shutdown: shutdown.clone(),
-            });
-            let (name, stop) = (control_name.clone(), shutdown.clone());
-            tokio::spawn(async move {
-                if let Err(e) = control::serve(name.clone(), state, stop).await {
-                    tracing::error!("the control channel {name} stopped: {e}");
+        // Bound here, before the endpoint file is written: a client that finds the file can
+        // always reach the control channel.
+        let control_task = if config.serve_control {
+            match control::Listener::bind(control_name.clone()) {
+                Ok(listener) => {
+                    let state = Arc::new(ControlState {
+                        server: server.clone(),
+                        url: url.clone(),
+                        port,
+                        started,
+                        shutdown: shutdown.clone(),
+                    });
+                    let (name, stop) = (control_name.clone(), shutdown.clone());
+                    Some(tokio::spawn(async move {
+                        if let Err(e) = listener.serve(state, stop).await {
+                            tracing::error!("the control channel {name} stopped: {e}");
+                        }
+                    }))
                 }
-            })
-        });
+                Err(e) => {
+                    tracing::error!("the control channel {control_name} could not start: {e}");
+                    None
+                }
+            }
+        } else {
+            None
+        };
         let endpoint = Endpoint {
             url,
             port,

@@ -86,62 +86,89 @@ async fn session<S: AsyncRead + AsyncWrite + Unpin>(
     Ok(())
 }
 
-/// Serves the control channel until `stop` fires.
-#[cfg(windows)]
-pub async fn serve(
+/// The control channel, bound and ready for clients.
+pub struct Listener {
     name: String,
-    state: Arc<ControlState>,
-    stop: CancellationToken,
-) -> std::io::Result<()> {
-    use tokio::net::windows::named_pipe::ServerOptions;
-    // `first_pipe_instance` fails when another process already serves this name.
-    let mut server = ServerOptions::new()
-        .first_pipe_instance(true)
-        .reject_remote_clients(true)
-        .create(&name)?;
-    loop {
-        tokio::select! {
-            _ = stop.cancelled() => return Ok(()),
-            connected = server.connect() => connected?,
-        }
-        let client = server;
-        server = ServerOptions::new()
-            .reject_remote_clients(true)
-            .create(&name)?;
-        let state = state.clone();
-        tokio::spawn(async move {
-            if let Err(e) = session(client, state).await {
-                tracing::debug!("control session ended: {e}");
-            }
-        });
-    }
+    #[cfg(windows)]
+    server: tokio::net::windows::named_pipe::NamedPipeServer,
+    #[cfg(unix)]
+    listener: tokio::net::UnixListener,
 }
 
-/// Serves the control channel until `stop` fires.
-#[cfg(unix)]
-pub async fn serve(
-    path: String,
-    state: Arc<ControlState>,
-    stop: CancellationToken,
-) -> std::io::Result<()> {
-    use std::os::unix::fs::PermissionsExt;
-    let _ = std::fs::remove_file(&path);
-    let listener = tokio::net::UnixListener::bind(&path)?;
-    std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o600))?;
-    loop {
-        let (stream, _) = tokio::select! {
-            _ = stop.cancelled() => {
-                let _ = std::fs::remove_file(&path);
-                return Ok(());
+impl Listener {
+    /// Binds the channel. Clients can connect as soon as this returns, which is why the daemon
+    /// binds it before writing `run/endpoint.json`.
+    #[cfg(windows)]
+    pub fn bind(name: String) -> std::io::Result<Listener> {
+        use tokio::net::windows::named_pipe::ServerOptions;
+        // `first_pipe_instance` fails when another process already serves this name.
+        let server = ServerOptions::new()
+            .first_pipe_instance(true)
+            .reject_remote_clients(true)
+            .create(&name)?;
+        Ok(Listener { name, server })
+    }
+
+    /// Binds the channel. Clients can connect as soon as this returns, which is why the daemon
+    /// binds it before writing `run/endpoint.json`.
+    #[cfg(unix)]
+    pub fn bind(name: String) -> std::io::Result<Listener> {
+        use std::os::unix::fs::PermissionsExt;
+        let _ = std::fs::remove_file(&name);
+        let listener = tokio::net::UnixListener::bind(&name)?;
+        std::fs::set_permissions(&name, std::fs::Permissions::from_mode(0o600))?;
+        Ok(Listener { name, listener })
+    }
+
+    /// Serves the control channel until `stop` fires.
+    #[cfg(windows)]
+    pub async fn serve(
+        self,
+        state: Arc<ControlState>,
+        stop: CancellationToken,
+    ) -> std::io::Result<()> {
+        use tokio::net::windows::named_pipe::ServerOptions;
+        let Listener { name, mut server } = self;
+        loop {
+            tokio::select! {
+                _ = stop.cancelled() => return Ok(()),
+                connected = server.connect() => connected?,
             }
-            accepted = listener.accept() => accepted?,
-        };
-        let state = state.clone();
-        tokio::spawn(async move {
-            if let Err(e) = session(stream, state).await {
-                tracing::debug!("control session ended: {e}");
-            }
-        });
+            let client = server;
+            server = ServerOptions::new()
+                .reject_remote_clients(true)
+                .create(&name)?;
+            let state = state.clone();
+            tokio::spawn(async move {
+                if let Err(e) = session(client, state).await {
+                    tracing::debug!("control session ended: {e}");
+                }
+            });
+        }
+    }
+
+    /// Serves the control channel until `stop` fires.
+    #[cfg(unix)]
+    pub async fn serve(
+        self,
+        state: Arc<ControlState>,
+        stop: CancellationToken,
+    ) -> std::io::Result<()> {
+        loop {
+            let (stream, _) = tokio::select! {
+                _ = stop.cancelled() => {
+                    let _ = std::fs::remove_file(&self.name);
+                    return Ok(());
+                }
+                accepted = self.listener.accept() => accepted?,
+            };
+            let state = state.clone();
+            tokio::spawn(async move {
+                if let Err(e) = session(stream, state).await {
+                    tracing::debug!("control session ended: {e}");
+                }
+            });
+        }
     }
 }
 
