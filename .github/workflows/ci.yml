@@ -83,8 +83,27 @@ jobs:
       - name: WASI tools (wasm32-wasip2, precompiled)
         run: cargo xtask build-wasm
 
+      # --no-fail-fast runs every suite, so a failing run reports all of its failures.
       - name: Test (core, security penetration, engine TC-*, wire TC-WIRE-*, harness)
-        run: cargo test --workspace
+        id: test
+        shell: bash
+        run: cargo test --workspace --no-fail-fast 2>&1 | tee target/cargo-test.log
+
+      # Each failing test and its panic message as an annotation on the run's summary page.
+      - name: Report failing tests
+        if: failure() && steps.test.outcome == 'failure'
+        shell: bash
+        run: |
+          log=target/cargo-test.log
+          annotate() {
+            tr -d '\r' | sed 's/%/%25/g' | while IFS= read -r line; do
+              if [ -n "$line" ]; then echo "::error title=$1::$line"; fi
+            done
+          }
+          sed -nE 's/^test (.+) \.\.\. FAILED\r?$/\1/p' "$log" | sort -u | paste -sd, - | sed 's/,/, /g' | annotate "Failing tests" || true
+          # Rust prints "thread '<test>' panicked at <file>:<line>:<col>:" with the message below it.
+          awk '/panicked at/ { loc = $0; msg = ""; if ((getline nxt) > 0) msg = nxt; print loc " " msg }' "$log" | head -n 6 | annotate "Panic" || true
+          grep -E "^error: |process didn't exit successfully" "$log" | head -n 3 | annotate "cargo" || true
 
       - name: Phase 1 exit harness (golden scenario, both branches)
         run: cargo run -p office-daemon -- run --scenario crates/office-testkit/fixtures/saas_mvp
