@@ -1,0 +1,77 @@
+name: Bug report
+description: Something does not work as the docs or specs say it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. **Do not report security vulnerabilities here**: use [private reporting](https://github.com/FarazGolshahii/AI-Software-Office/security/advisories/new) instead (see SECURITY.md).
+
+        The daemon redacts known key formats from its logs, but check anything you paste for API keys, tokens and personal data first.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Commands, a scenario fixture, or the steps in the app. A scripted scenario (`office-daemon run --scenario ... --mock`) is the easiest to act on.
+      placeholder: |
+        1. cargo run -p office-daemon -- run --scenario crates/office-testkit/fixtures/three_agent --mock
+        2. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Daemon (office-daemon)
+        - Engine and agents (office-engine)
+        - Sandbox and tools (office-sandbox, wasm-tools)
+        - Model providers (office-llm)
+        - Protocol (office-protocol)
+        - Database (office-db)
+        - Scrum Master (office-scrum)
+        - MCP (office-mcp)
+        - Desktop client (apps/desktop-client)
+        - Build, CI and tooling
+        - Documentation
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows (x64)
+        - Windows (Arm64)
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      description: The commit you built, from `git rev-parse --short HEAD`.
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Doctor output
+      description: The output of `cargo run -p office-daemon -- doctor`.
+      render: text
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log output
+      description: From `~/.virtual-office/logs/daemon.log`, or the failing command's output.
+      render: text

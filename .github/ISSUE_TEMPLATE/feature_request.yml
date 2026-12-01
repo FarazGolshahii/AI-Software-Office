@@ -1,0 +1,46 @@
+name: Feature request
+description: Suggest an idea or an improvement.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion. The planned scope is in `docs/implementation_plan.md` and the PRDs in `docs/`; please check whether your idea is already planned.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How should it work? Point to the spec, ADR or design artboard it touches, if any.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other approaches or workarounds you have thought about.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Daemon (office-daemon)
+        - Engine and agents (office-engine)
+        - Sandbox and tools (office-sandbox, wasm-tools)
+        - Model providers (office-llm)
+        - Protocol (office-protocol)
+        - Database (office-db)
+        - Scrum Master (office-scrum)
+        - MCP (office-mcp)
+        - Desktop client (apps/desktop-client)
+        - Build, CI and tooling
+        - Documentation
+        - Not sure
+    validations:
+      required: true
