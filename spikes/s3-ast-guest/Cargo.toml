@@ -1,0 +1,30 @@
+[package]
+name = "s3-ast-guest"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# One feature per grammar, so the size of the runtime alone and of all eight grammars
+# (the plan's tool-ast set) can be measured separately.
+[features]
+default = ["all"]
+all = ["rust", "typescript", "javascript", "python", "go", "json", "css", "markdown"]
+rust = ["dep:tree-sitter-rust"]
+typescript = ["dep:tree-sitter-typescript"]
+javascript = ["dep:tree-sitter-javascript"]
+python = ["dep:tree-sitter-python"]
+go = ["dep:tree-sitter-go"]
+json = ["dep:tree-sitter-json"]
+css = ["dep:tree-sitter-css"]
+markdown = ["dep:tree-sitter-md"]
+
+[dependencies]
+tree-sitter = "0.27"
+tree-sitter-css = { version = "0.25", optional = true }
+tree-sitter-go = { version = "0.25", optional = true }
+tree-sitter-javascript = { version = "0.25", optional = true }
+tree-sitter-json = { version = "0.24", optional = true }
+tree-sitter-md = { version = "0.5", optional = true }
+tree-sitter-python = { version = "0.25", optional = true }
+tree-sitter-rust = { version = "0.24", optional = true }
+tree-sitter-typescript = { version = "0.23", optional = true }

@@ -1,0 +1,31 @@
+# Phase 0 spikes (docs/implementation_plan.md, P0.3). Throwaway measurement code,
+# kept so the numbers in docs/budget-ledger.md and the spike ADRs can be reproduced.
+# Not product code and not built by CI. See README.md.
+[workspace]
+resolver = "3"
+members = [
+    "baseline",
+    "memstat",
+    "s2-ws-echo",
+    "s3-ast-guest",
+    "s3-guest",
+    "s3-host",
+    "s4-sqlite-vec",
+    "s4-candle",
+    "s4-lancedb",
+    "s5-git",
+    "s6-docker",
+    "s7-jail",
+]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+# Same release profile as the product workspace, so binary sizes are comparable.
+[profile.release]
+codegen-units = 1
+lto = "fat"
+opt-level = 3
+strip = true

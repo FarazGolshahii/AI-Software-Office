@@ -1,0 +1,19 @@
+[package]
+name = "s4-lancedb"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow = "1"
+futures-util = "0.3"
+lancedb = { version = "0.41", default-features = false }
+memstat = { path = "../memstat" }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+# Listed only to switch on `protoc`: builds protoc from source (protobuf-src, needs cmake and a
+# C++ compiler) instead of requiring a `protoc` binary on PATH.
+lance-datafusion = { version = "14", features = ["protoc"] }
+lance-encoding = { version = "14", features = ["protoc"] }
+lance-file = { version = "14", features = ["protoc"] }
+lance-index = { version = "14", features = ["protoc"] }
+lance-table = { version = "14", features = ["protoc"] }

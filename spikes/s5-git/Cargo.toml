@@ -1,0 +1,9 @@
+[package]
+name = "s5-git"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow = "1"
+gix = "0.91"

@@ -1,0 +1,11 @@
+[package]
+name = "s2-ws-echo"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow = "1"
+futures-util = "0.3"
+tokio = { version = "1", features = ["rt", "macros", "net", "time"] }
+tokio-tungstenite = "0.30"
