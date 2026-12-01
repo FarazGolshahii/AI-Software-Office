@@ -1,0 +1,7 @@
+{
+  "new_limit_usd": 7.0,
+  "project_id": "prj_01jdgolden0000000000000000",
+  "resume_all": true,
+  "type": "UpdateBudgetLimit",
+  "warn_again": true
+}

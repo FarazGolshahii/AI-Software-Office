@@ -1,0 +1,81 @@
+{
+  "layout": {
+    "board_station": {
+      "x": 1.35,
+      "y": 3.85
+    },
+    "ceo_desk": {
+      "x": 15.5,
+      "y": 1.5
+    },
+    "desk_slots": [
+      {
+        "access": {
+          "x": 2.0,
+          "y": 2.0
+        },
+        "agent_id": "agt_01jdkai00000000000000000000",
+        "facing": "SOUTH",
+        "id": "A1",
+        "seat": {
+          "x": 2.0,
+          "y": 2.55
+        },
+        "wing": 0,
+        "x": 1.0,
+        "y": 1.0
+      }
+    ],
+    "furniture": [
+      {
+        "blocks": true,
+        "h": 1.0,
+        "id": "desk-A1",
+        "kind": "DESK",
+        "w": 2.0,
+        "x": 1.0,
+        "y": 1.0
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "board",
+        "kind": "SPRINT_BOARD",
+        "label": "Sprint board",
+        "route": "/board",
+        "x": 0.5,
+        "y": 0.5
+      }
+    ],
+    "tiles_h": 3,
+    "tiles_w": 4,
+    "walkable": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "wing_capacity": 8,
+    "wings": 0,
+    "zones": [
+      {
+        "h": 3.0,
+        "id": "base",
+        "kind": "BASE",
+        "label": "Office",
+        "w": 4.0,
+        "x": 0.0,
+        "y": 0.0
+      }
+    ]
+  },
+  "type": "DeskLayoutChanged"
+}

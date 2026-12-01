@@ -1,0 +1,9 @@
+{
+  "client": "desktop-client/0.1.0",
+  "encoding": "MSGPACK",
+  "last_seen_seq": 120,
+  "project_id": null,
+  "protocol": 1,
+  "token": "launch-token",
+  "type": "Hello"
+}

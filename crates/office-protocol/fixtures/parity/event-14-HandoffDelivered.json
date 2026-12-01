@@ -1,0 +1,54 @@
+{
+  "handoff": {
+    "artifact_paths": [
+      "src/api/auth/refresh.ts"
+    ],
+    "created_at": 1764511800000,
+    "from_agent_id": "agt_01jdmia00000000000000000000",
+    "handoff_type": "QA_REJECT",
+    "id": "hof_01jdhandoff00000000000000",
+    "packet": {
+      "artifacts_modified": [
+        {
+          "action": "CREATED",
+          "description": "Race reproduction.",
+          "path": "tests/auth.refresh.race.test.ts"
+        }
+      ],
+      "defect_report": {
+        "blocking_issues": [
+          {
+            "expected_fix": "Wrap both in one SQLite transaction.",
+            "file": "src/api/auth/refresh.ts",
+            "issue": "Lookup and invalidation are not atomic.",
+            "line_range": "41-58"
+          }
+        ],
+        "reproduction_command": "npm test -- auth.refresh.race",
+        "severity": "HIGH"
+      },
+      "executive_summary": "Refresh rotation races under concurrency.",
+      "from_agent_id": "agt_01jdmia00000000000000000000",
+      "handoff_id": "hof_01jdhandoff00000000000000",
+      "handoff_type": "QA_REJECT",
+      "open_questions_for_next_agent": [],
+      "plan": null,
+      "route_condition": "REJECTED",
+      "target_role": "$PREVIOUS_SENDER",
+      "task_id": "tsk_01jdtask1080000000000000000",
+      "verification_evidence": {
+        "commands_executed": [
+          "npm test -- auth.refresh.race"
+        ],
+        "exit_code": 1,
+        "summary": "1 of 14 failed."
+      }
+    },
+    "project_id": "prj_01jdgolden0000000000000000",
+    "route_condition": "REJECTED",
+    "summary": "Refresh rotation races under concurrency.",
+    "task_id": "tsk_01jdtask1080000000000000000",
+    "to_agent_id": "agt_01jdravi0000000000000000000"
+  },
+  "type": "HandoffDelivered"
+}

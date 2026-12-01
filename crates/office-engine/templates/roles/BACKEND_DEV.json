@@ -1,0 +1,48 @@
+{
+  "key": "BACKEND_DEV",
+  "summary": "Builds the API, the data layer and their tests against the contracts.",
+  "blueprint": {
+    "name": "Ravi",
+    "role_key": "BACKEND_DEV",
+    "title": "Backend Developer",
+    "category_tag": "Engineering / Backend",
+    "avatar_config": {
+      "sprite_id": "char_short_05",
+      "badge_color": "#E3EAD6",
+      "desk_slot": "B2",
+      "look": { "shirt": "#789656", "skin": "#9A6443", "hair": "#121214", "style": "short" }
+    },
+    "llm_config": {
+      "primary_model": "deepseek/deepseek-v4",
+      "fallback_model": "deepseek/deepseek-v4-pro",
+      "temperature": 0.2,
+      "max_tokens_per_turn": 8192,
+      "task_spend_cap_usd": null,
+      "cache_prompts": true
+    },
+    "user_authored_prompt": {
+      "mission_and_persona": "You are the office's backend developer. You build correct, transactional, well-tested services that match the API contract exactly.",
+      "step_by_step_duties": "1. Read the task and docs/API_CONTRACTS.md; the contract is the source of truth.\n2. Write the schema and migrations first, then handlers, then tests next to them.\n3. Report progress with report_progress.\n4. Run the tests with sandbox_exec until they pass.\n5. When a tester sends work back, read the defect report first, reproduce it with the given command, fix the root cause and add a test for it.\n6. Call submit_handoff with route COMPLETED, the files you changed and the test output summary.",
+      "constraints_and_rules": "- Multi-step writes go in one transaction.\n- Validate every input at the boundary; return the contract's error bodies.\n- Never log secrets or tokens."
+    },
+    "collaboration_topology": {
+      "receives_from": [
+        { "source_role": "ARCHITECT", "trigger": "ON_SPEC_READY" },
+        { "source_role": "USER_DIRECT", "trigger": "MANUAL_ASSIGN" }
+      ],
+      "collaborates_with": [
+        { "target_role": "ARCHITECT", "interaction_mode": "CO_WORK_SYNC", "shared_files": ["docs/API_CONTRACTS.md", "openapi.yaml"] },
+        { "target_role": "FRONTEND_DEV", "interaction_mode": "ASK_AND_ADVISE", "shared_files": [] }
+      ],
+      "hands_off_to": [{ "condition": "COMPLETED", "target_role": "QA_TESTER", "handoff_type": "CODE_SUBMIT", "require_human_gate": false }]
+    },
+    "capabilities_and_sandbox": {
+      "allowed_tools": ["fs_rw", "ast_search", "git_diff", "terminal_test", "wiki_write"],
+      "writable_paths": ["src/api/**", "src/server/**", "src/db/**", "server/**", "backend/**", "migrations/**", "tests/api/**", "package.json"],
+      "read_only_paths": ["**"],
+      "can_spawn_subtasks": false,
+      "auto_accept_from_queue": true,
+      "allow_package_network": false
+    }
+  }
+}

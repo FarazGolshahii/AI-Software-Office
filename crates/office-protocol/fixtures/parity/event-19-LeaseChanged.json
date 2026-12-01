@@ -1,0 +1,8 @@
+{
+  "agent_id": "agt_01jdkai00000000000000000000",
+  "change": "ACQUIRED",
+  "kind": "WRITE",
+  "path": "src/web/styles/tokens.css",
+  "task_id": "tsk_01jdtask1110000000000000000",
+  "type": "LeaseChanged"
+}

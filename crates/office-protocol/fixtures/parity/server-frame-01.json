@@ -1,0 +1,13 @@
+{
+  "envelope": {
+    "event": {
+      "running": true,
+      "type": "OfficeRunState"
+    },
+    "project_id": "prj_01jdgolden0000000000000000",
+    "seq": 121,
+    "ts": 1764511860000,
+    "v": 1
+  },
+  "type": "Envelope"
+}

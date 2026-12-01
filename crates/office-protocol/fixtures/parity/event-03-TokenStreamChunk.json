@@ -1,0 +1,8 @@
+{
+  "agent_id": "agt_01jdkai00000000000000000000",
+  "delta_text": "const onDrop = (e: DragEvent) => {\n",
+  "path": "src/web/board/TaskBoard.tsx",
+  "stream_type": "CODE",
+  "task_id": "tsk_01jdtask1110000000000000000",
+  "type": "TokenStreamChunk"
+}

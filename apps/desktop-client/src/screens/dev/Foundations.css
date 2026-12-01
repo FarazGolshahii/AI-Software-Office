@@ -1,0 +1,263 @@
+.fd {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--space-16) 72px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.fd-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 880px;
+}
+
+.fd-head h1,
+.fd-head p,
+.fd-card h2,
+.fd-card h3,
+.fd-card p {
+  margin: 0;
+}
+
+.fd-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fd-lede {
+  color: var(--ink-secondary);
+}
+
+.fd-theme {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+}
+
+.fd-theme button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--motion-fast) var(--ease-standard);
+}
+
+.fd-theme button[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(23, 24, 28, 0.12);
+}
+
+.fd-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fd-card h2 {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.fd-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: var(--space-3);
+}
+
+.fd-swatch {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fd-chip {
+  display: block;
+  height: 64px;
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 0 0 1px rgba(23, 24, 28, 0.08);
+}
+
+.fd-chip-sm {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-xs);
+}
+
+.fd-swatch-token {
+  font-size: 11.5px;
+  line-height: 15px;
+  font-weight: 600;
+}
+
+.fd-swatch-value {
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--ink-muted);
+}
+
+.fd-swatch-use {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-secondary);
+}
+
+.fd-tints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+}
+
+.fd-tint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.fd-tint-dot {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.fd-tint-name {
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.fd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.fd-table thead tr {
+  background: var(--surface-subtle);
+}
+
+.fd-table th,
+.fd-table td {
+  text-align: left;
+  padding: 10px 12px;
+  vertical-align: middle;
+}
+
+.fd-table thead th {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.fd-table tbody tr {
+  border-top: 1px solid var(--divider);
+}
+
+.fd-token {
+  font-size: 12px;
+  font-weight: 600;
+  width: 120px;
+}
+
+.fd-spec {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  width: 210px;
+}
+
+.fd-status-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.fd-glyphs {
+  display: flex;
+  gap: var(--space-8);
+  padding-top: 6px;
+}
+
+.fd-glyph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.fd-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: var(--space-2);
+}
+
+.fd-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 14px 4px 10px;
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.fd-icon-name {
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--ink-secondary);
+  text-align: center;
+}
+
+.fd-roles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.fd-role {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 10px 12px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+}
+
+.fd-role-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+@media (max-width: 720px) {
+  .fd {
+    padding: var(--space-8) var(--space-4);
+  }
+}

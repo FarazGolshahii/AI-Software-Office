@@ -1,0 +1,57 @@
+{
+  "task": {
+    "acceptance_criteria": [
+      {
+        "id": "c1",
+        "status": "DONE",
+        "text": "Columns render from GET /api/boards/:id"
+      },
+      {
+        "id": "c4",
+        "status": "DOING",
+        "text": "Dragging a card updates its status"
+      }
+    ],
+    "assigned_agent_id": "agt_01jdkai00000000000000000000",
+    "assigned_role": "FRONTEND_DEV",
+    "board_rank": "a0",
+    "completed_at": null,
+    "created_at": 1764510960000,
+    "depends_on": [
+      "tsk_01jdtask1070000000000000000"
+    ],
+    "description": "Columns, cards and drag to change status.",
+    "git_branch": "ai-office/task-111",
+    "holder_role": "FRONTEND_DEV",
+    "id": "tsk_01jdtask1110000000000000000",
+    "key": "TSK-111",
+    "kind": "WORK",
+    "phase": "BUILD",
+    "previous_sender_id": null,
+    "priority": 1,
+    "progress": {
+      "current": 3,
+      "label": "drag and drop",
+      "steps": [
+        "Read the contract",
+        "Columns",
+        "Cards",
+        "Drag and drop",
+        "Keyboard",
+        "Tests"
+      ],
+      "thought": "The drop handler must roll back on 409.",
+      "updated_at": 1764511860000
+    },
+    "project_id": "prj_01jdgolden0000000000000000",
+    "rework_count": 0,
+    "seq": 111,
+    "spend_cap_usd": null,
+    "spent_usd": 0.21,
+    "started_at": 1764511488000,
+    "status": "EXECUTING",
+    "title": "Task board UI with drag and drop",
+    "updated_at": 1764511860000
+  },
+  "type": "TaskUpdated"
+}

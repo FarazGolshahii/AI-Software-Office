@@ -1,0 +1,9 @@
+{
+  "assigned_agent_id": "agt_01jdravi0000000000000000000",
+  "from_status": "REJECTED_REWORK",
+  "reason": "Rework 3/3",
+  "rework_count": 3,
+  "task_id": "tsk_01jdtask1080000000000000000",
+  "to_status": "BLOCKED",
+  "type": "TaskTransitioned"
+}

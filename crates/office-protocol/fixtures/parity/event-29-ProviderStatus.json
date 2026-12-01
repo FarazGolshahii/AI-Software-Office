@@ -1,0 +1,15 @@
+{
+  "provider": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "display_name": "OpenRouter",
+    "id": "openrouter",
+    "key_ref": "openrouter_default",
+    "kind": "OPENROUTER",
+    "last_tested_at": 1764511860000,
+    "models": [
+      "deepseek/deepseek-v4"
+    ],
+    "status": "CONNECTED"
+  },
+  "type": "ProviderStatus"
+}

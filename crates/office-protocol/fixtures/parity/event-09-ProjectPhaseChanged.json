@@ -1,0 +1,6 @@
+{
+  "from_phase": "BLUEPRINT",
+  "project_id": "prj_01jdgolden0000000000000000",
+  "to_phase": "BUILD",
+  "type": "ProjectPhaseChanged"
+}

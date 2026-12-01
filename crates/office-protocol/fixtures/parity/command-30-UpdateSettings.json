@@ -1,0 +1,27 @@
+{
+  "app": {
+    "keep_working_on_close": null,
+    "max_active_streams": 6,
+    "max_build_runners": null,
+    "policy_add": [
+      {
+        "pattern": "pnpm test",
+        "tier": "ALLOW"
+      }
+    ],
+    "policy_remove": null,
+    "redact_secrets": null,
+    "subprocess_timeout_s": null,
+    "theme": null,
+    "tool_log_retention_days": null
+  },
+  "project": {
+    "gates": null,
+    "max_rework_cycles": 4,
+    "merge_after_qa": null,
+    "project_id": "prj_01jdgolden0000000000000000",
+    "snapshot_each_turn": null,
+    "warn_fraction": null
+  },
+  "type": "UpdateSettings"
+}

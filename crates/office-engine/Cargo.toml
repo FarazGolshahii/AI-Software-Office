@@ -1,0 +1,36 @@
+[package]
+name = "office-engine"
+description = "DAG workflow engine and agent runtime."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+office-protocol.workspace = true
+office-db.workspace = true
+office-llm.workspace = true
+office-sandbox.workspace = true
+office-scrum.workspace = true
+futures-util.workspace = true
+globset.workspace = true
+chrono.workspace = true
+hex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+sysinfo = { workspace = true, features = ["disk"] }
+thiserror.workspace = true
+tokio = { workspace = true, features = ["sync", "rt", "time", "macros", "fs"] }
+tokio-util.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+office-testkit.workspace = true
+tempfile.workspace = true
+tokio = { workspace = true, features = ["sync", "rt", "time", "macros", "rt-multi-thread", "test-util"] }
+
+[lints]
+workspace = true

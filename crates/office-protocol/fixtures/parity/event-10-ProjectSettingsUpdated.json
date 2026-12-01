@@ -1,0 +1,16 @@
+{
+  "settings": {
+    "budget_daily_usd": null,
+    "gates": {
+      "after_blueprint": true,
+      "after_requirements": false,
+      "before_delivery": false
+    },
+    "max_rework_cycles": 3,
+    "merge_after_qa": true,
+    "project_id": "prj_01jdgolden0000000000000000",
+    "snapshot_each_turn": true,
+    "warn_fraction": 0.8
+  },
+  "type": "ProjectSettingsUpdated"
+}

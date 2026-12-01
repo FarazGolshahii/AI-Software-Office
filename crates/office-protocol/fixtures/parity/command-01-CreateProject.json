@@ -1,0 +1,14 @@
+{
+  "brief": "A task and time tracker.",
+  "budget_daily_usd": null,
+  "budget_limit_usd": 5.0,
+  "gates": {
+    "after_blueprint": true,
+    "after_requirements": false,
+    "before_delivery": false
+  },
+  "name": "Task Management SaaS MVP",
+  "team_preset": "full-stack",
+  "type": "CreateProject",
+  "workspace_path": "/Users/ceo/Projects/task-saas"
+}

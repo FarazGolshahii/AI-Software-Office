@@ -1,0 +1,12 @@
+{
+  "directive": {
+    "agent_id": "agt_01jdkai00000000000000000000",
+    "created_at": 1764511860000,
+    "created_rev": 4,
+    "id": "dir_01jddirective0000000000000",
+    "scope": "RULE",
+    "task_id": "tsk_01jdtask1110000000000000000",
+    "text": "Use Zustand for board state instead of Redux."
+  },
+  "type": "DirectiveRecorded"
+}

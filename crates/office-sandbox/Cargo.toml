@@ -1,0 +1,54 @@
+[package]
+name = "office-sandbox"
+description = "Capability-based execution: Wasmtime host, path and command policy, process jail, redaction, git safety."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+office-protocol.workspace = true
+aho-corasick.workspace = true
+globset.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+similar.workspace = true
+sysinfo.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["sync", "rt", "time", "macros"] }
+tokio-util.workspace = true
+tracing.workspace = true
+# Runtime-only Wasmtime: loads precompiled `.cwasm`, never compiles (ADR-0023).
+wasmtime.workspace = true
+wasmtime-wasi.workspace = true
+# All repository plumbing in-process (ADR-0010).
+gix = { workspace = true, features = ["sha1", "worktree-mutation", "status", "index", "excludes", "attributes", "dirwalk", "revision"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_JobObjects",
+    "Win32_System_Threading",
+] }
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio = { workspace = true, features = ["sync", "rt", "time", "macros", "rt-multi-thread"] }
+
+# Test helper: prints its environment, writes secrets, forks or allocates on demand
+# (SEC-CMD-02 … 04). Not shipped.
+[[bin]]
+name = "office-sandbox-probe"
+path = "src/bin/probe.rs"
+test = false
+
+[lints]
+workspace = true

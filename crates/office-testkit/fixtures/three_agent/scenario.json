@@ -1,0 +1,87 @@
+{
+  "$comment": "Phase 1 exit pipeline (technical_prd.md §10, plan P1.10): the analyst plans, the developer builds and tests, QA verifies, on a tiny Node.js library. `office-daemon run --scenario <this folder> --mock` answers every model call from this script through MockLlmServer; `--live` lets your connected models do the same work. Each agent's turns are taken in order; `when` matches the last message (the task, or a tool result).",
+  "kind": "pipeline",
+  "id": "three_agent",
+  "title": "Three-agent pipeline · a small Node.js library",
+  "project": {
+    "name": "Sum Library",
+    "brief": "A tiny Node.js library: sum(a, b) adds two numbers and average(list) returns the mean of a list (0 for an empty list). CommonJS, no dependencies, tested with node --test.",
+    "budget_limit_usd": 2.0,
+    "team": "three-agent"
+  },
+  "workspace": {
+    "README.md": "# Sum Library\n\nA tiny Node.js library built by the office.\n",
+    "package.json": "{\n  \"name\": \"sum-library\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"test\": \"node --test\"\n  }\n}\n"
+  },
+  "script": [
+    { "agent": "Nora", "usage": [14200, 0, 2600], "tools": [
+      ["report_progress", { "steps": ["Read the brief", "Write the PRD", "Plan the tasks"], "current": 1 }],
+      ["wiki_write", { "path": "docs/PRD.md", "note": "First draft", "content": "# Sum Library: PRD\n\n## Users\nDevelopers who need two small math helpers without a dependency.\n\n## Stories\n1. As a developer I can add two numbers with `sum(a, b)`.\n   - sum(2, 3) returns 5\n   - sum(-1, 1) returns 0\n2. As a developer I can average a list with `average(list)`.\n   - average([2, 4, 6]) returns 4\n   - average([]) returns 0\n" }],
+      ["submit_handoff", {
+        "route_condition": "COMPLETED",
+        "executive_summary": "Wrote docs/PRD.md with two stories and planned one build task per story for the developer.",
+        "plan": { "stories": 2, "tasks": [
+          { "key": "sum", "title": "Sum function", "description": "Add src/sum.js exporting sum(a, b), with tests in test/sum.test.js.", "role": "FULLSTACK_DEV", "phase": "BUILD", "priority": 1, "acceptance_criteria": ["sum(2, 3) returns 5", "sum(-1, 1) returns 0"] },
+          { "key": "average", "title": "Average function", "description": "Add src/average.js exporting average(list), with tests in test/average.test.js.", "role": "FULLSTACK_DEV", "phase": "BUILD", "priority": 2, "acceptance_criteria": ["average([2, 4, 6]) returns 4", "average([]) returns 0"] }
+        ] }
+      }]
+    ] },
+
+    { "agent": "Kai", "when": "· Sum function", "usage": [16800, 9200, 1900], "tools": [
+      ["report_progress", { "steps": ["Write sum", "Write the tests", "Run the tests"], "current": 0, "criteria": [{ "text": "sum(2, 3) returns 5", "status": "DOING" }] }],
+      ["fs_write", { "path": "src/sum.js", "content": "'use strict';\n\n/** Adds two numbers. */\nfunction sum(a, b) {\n  return a + b;\n}\n\nmodule.exports = { sum };\n" }],
+      ["fs_write", { "path": "test/sum.test.js", "content": "'use strict';\nconst test = require('node:test');\nconst assert = require('node:assert');\nconst { sum } = require('../src/sum.js');\n\ntest('sum adds two numbers', () => {\n  assert.strictEqual(sum(2, 3), 5);\n});\n\ntest('sum handles negatives', () => {\n  assert.strictEqual(sum(-1, 1), 0);\n});\n" }],
+      ["sandbox_exec", { "command": "node --test" }]
+    ] },
+    { "agent": "Kai", "when": "$ node --test", "usage": [18900, 15100, 800], "tools": [
+      ["submit_handoff", {
+        "route_condition": "COMPLETED",
+        "executive_summary": "Added sum(a, b) in src/sum.js with two passing tests.",
+        "artifacts_modified": [{ "path": "src/sum.js", "action": "CREATED" }, { "path": "test/sum.test.js", "action": "CREATED" }],
+        "verification_evidence": { "commands_executed": ["node --test"], "exit_code": 0, "summary": "2 tests pass" }
+      }]
+    ] },
+    { "agent": "Kai", "when": "· Average function", "usage": [17400, 11800, 2100], "tools": [
+      ["report_progress", { "steps": ["Write average", "Write the tests", "Run the tests"], "current": 0 }],
+      ["fs_write", { "path": "src/average.js", "content": "'use strict';\n\n/** The mean of a list of numbers; 0 for an empty list. */\nfunction average(list) {\n  if (list.length === 0) {\n    return 0;\n  }\n  return list.reduce((total, n) => total + n, 0) / list.length;\n}\n\nmodule.exports = { average };\n" }],
+      ["fs_write", { "path": "test/average.test.js", "content": "'use strict';\nconst test = require('node:test');\nconst assert = require('node:assert');\nconst { average } = require('../src/average.js');\n\ntest('average of a list', () => {\n  assert.strictEqual(average([2, 4, 6]), 4);\n});\n\ntest('average of an empty list is 0', () => {\n  assert.strictEqual(average([]), 0);\n});\n" }],
+      ["sandbox_exec", { "command": "node --test" }]
+    ] },
+    { "agent": "Kai", "when": "$ node --test", "usage": [19600, 16200, 760], "tools": [
+      ["submit_handoff", {
+        "route_condition": "COMPLETED",
+        "executive_summary": "Added average(list) in src/average.js; the empty list returns 0. All four tests pass.",
+        "artifacts_modified": [{ "path": "src/average.js", "action": "CREATED" }, { "path": "test/average.test.js", "action": "CREATED" }],
+        "verification_evidence": { "commands_executed": ["node --test"], "exit_code": 0, "summary": "4 tests pass" }
+      }]
+    ] },
+
+    { "agent": "Mia", "when": "· Sum function", "usage": [12100, 0, 500], "tools": [
+      ["sandbox_exec", { "command": "node --test" }]
+    ] },
+    { "agent": "Mia", "when": "$ node --test", "usage": [13300, 9800, 420], "tools": [
+      ["submit_handoff", {
+        "route_condition": "APPROVED",
+        "executive_summary": "Ran node --test: the sum tests pass and both acceptance criteria hold.",
+        "verification_evidence": { "commands_executed": ["node --test"], "exit_code": 0, "summary": "pass" }
+      }]
+    ] },
+    { "agent": "Mia", "when": "· Average function", "usage": [12600, 0, 480], "tools": [
+      ["sandbox_exec", { "command": "node --test" }]
+    ] },
+    { "agent": "Mia", "when": "$ node --test", "usage": [13900, 10100, 410], "tools": [
+      ["submit_handoff", {
+        "route_condition": "APPROVED",
+        "executive_summary": "Ran node --test: every test passes, including the empty-list case.",
+        "verification_evidence": { "commands_executed": ["node --test"], "exit_code": 0, "summary": "pass" }
+      }]
+    ] }
+  ],
+  "expect": {
+    "files": ["docs/PRD.md", "src/sum.js", "src/average.js", "test/sum.test.js", "test/average.test.js"],
+    "tasks_done": 3,
+    "test_command": "node --test",
+    "max_cost_usd": 0.5
+  },
+  "timeout_s": 120
+}

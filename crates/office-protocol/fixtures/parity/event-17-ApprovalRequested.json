@@ -1,0 +1,17 @@
+{
+  "approval": {
+    "agent_id": "agt_01jdkai00000000000000000000",
+    "created_at": 1764511800000,
+    "id": "apr_01jdinstall0000000000000000",
+    "kind": "PACKAGE_INSTALL",
+    "payload": {
+      "command": "npm install @dnd-kit/sortable"
+    },
+    "project_id": "prj_01jdgolden0000000000000000",
+    "resolution": null,
+    "resolved_at": null,
+    "status": "PENDING",
+    "task_id": "tsk_01jdtask1110000000000000000"
+  },
+  "type": "ApprovalRequested"
+}

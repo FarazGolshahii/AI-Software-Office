@@ -1,0 +1,12 @@
+{
+  "status": {
+    "active_streams": 3,
+    "clients": 1,
+    "pid": 4242,
+    "protocol": 1,
+    "rss_bytes": 19000000,
+    "uptime_ms": 3600000,
+    "version": "0.1.0"
+  },
+  "type": "DaemonStatus"
+}

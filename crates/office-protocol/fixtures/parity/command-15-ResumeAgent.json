@@ -1,0 +1,6 @@
+{
+  "agent_id": "agt_01jdkai00000000000000000000",
+  "directive": "Use Zustand for board state instead of Redux.",
+  "scope": "RULE",
+  "type": "ResumeAgent"
+}

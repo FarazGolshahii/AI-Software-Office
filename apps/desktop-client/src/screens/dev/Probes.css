@@ -1,0 +1,36 @@
+/* Spike probe screens (plan P0.3). */
+.pixi-probe,
+.transport-probe {
+  position: fixed;
+  inset: 0;
+  background: var(--canvas);
+}
+
+.pixi-probe__canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.pixi-probe__status,
+.transport-probe pre {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  margin: 0;
+  padding: 12px;
+  max-width: calc(100% - 32px);
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--border, #e3e1da);
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.transport-probe iframe {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  border: 0;
+  opacity: 0;
+}

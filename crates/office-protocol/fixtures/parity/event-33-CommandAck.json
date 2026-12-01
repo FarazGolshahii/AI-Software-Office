@@ -1,0 +1,13 @@
+{
+  "error": null,
+  "ok": true,
+  "request_id": "req-7",
+  "result": {
+    "kind": "Interrupted",
+    "latency_ms": 18.0,
+    "lease_paths": [
+      "src/web/board/TaskBoard.tsx"
+    ]
+  },
+  "type": "CommandAck"
+}

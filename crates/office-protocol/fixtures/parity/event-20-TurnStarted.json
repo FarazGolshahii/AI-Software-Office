@@ -1,0 +1,15 @@
+{
+  "turn": {
+    "agent_id": "agt_01jdkai00000000000000000000",
+    "cost_usd": 0.0,
+    "ended_at": null,
+    "files": [],
+    "id": "trn_01jdturn000000000000000000",
+    "model_id": "deepseek/deepseek-v4",
+    "outcome": null,
+    "snapshot_tree": "4f9c2e1d00000000000000000000000000000000",
+    "started_at": 1764511830000,
+    "task_id": "tsk_01jdtask1110000000000000000"
+  },
+  "type": "TurnStarted"
+}

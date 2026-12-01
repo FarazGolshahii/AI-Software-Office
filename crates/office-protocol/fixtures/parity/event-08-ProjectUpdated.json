@@ -1,0 +1,18 @@
+{
+  "project": {
+    "brief": "A task and time tracker for small teams.",
+    "budget_limit_usd": 5.0,
+    "completed_at": null,
+    "created_at": 1764510720000,
+    "id": "prj_01jdgolden0000000000000000",
+    "name": "Task Management SaaS MVP",
+    "phase": "BUILD",
+    "slug": "task-saas-mvp",
+    "spent_usd": 1.42,
+    "started_at": 1764510720000,
+    "status": "ACTIVE",
+    "updated_at": 1764511860000,
+    "workspace_path": "/Users/ceo/Projects/task-saas"
+  },
+  "type": "ProjectUpdated"
+}

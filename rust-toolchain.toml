@@ -1,0 +1,6 @@
+[toolchain]
+channel = "1.97.1"
+profile = "minimal"
+components = ["rustfmt", "clippy"]
+# Release triples (x86_64/aarch64 for Windows MSVC and macOS) are added per OS in CI.
+targets = ["wasm32-wasip2"]

@@ -1,0 +1,7 @@
+{
+  "cache_prompts": true,
+  "completion_tokens": 1200,
+  "model_id": "deepseek/deepseek-v4",
+  "prompt_tokens": 24000,
+  "type": "EstimateCost"
+}

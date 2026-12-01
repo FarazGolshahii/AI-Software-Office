@@ -1,0 +1,39 @@
+{
+  "briefing": {
+    "blockers": [
+      "TSK-108 is blocked after three rework rounds."
+    ],
+    "burn_per_hour_usd": 4.56,
+    "completed": [
+      "TSK-101 PRD and user stories"
+    ],
+    "cost_usd": 0.0,
+    "created_at": 1764511860000,
+    "in_progress": [
+      "TSK-111 Task board UI"
+    ],
+    "limit_usd": 5.0,
+    "model_id": "rules",
+    "project_id": "prj_01jdgolden0000000000000000",
+    "projection": {
+      "finish_high_usd": 3.1,
+      "finish_low_usd": 2.6,
+      "remaining_tasks": 11,
+      "soft_warning_eta_ms": 2040000
+    },
+    "recommendations": [
+      {
+        "action": {
+          "kind": "TAP",
+          "label": "Tap Ravi",
+          "payload": null
+        },
+        "text": "Tap Ravi with the transaction fix."
+      }
+    ],
+    "spent_usd": 1.42,
+    "summary": "Build is on track inside the cap.",
+    "top_spender_agent_id": "agt_01jdomar0000000000000000000"
+  },
+  "type": "StandupReady"
+}

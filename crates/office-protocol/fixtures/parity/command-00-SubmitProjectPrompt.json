@@ -1,0 +1,7 @@
+{
+  "budget_limit_usd": 2.0,
+  "name": null,
+  "prompt": "Build a CLI that monitors disk usage.",
+  "type": "SubmitProjectPrompt",
+  "workspace_path": "/tmp/disk"
+}

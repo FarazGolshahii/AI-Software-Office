@@ -1,0 +1,13 @@
+{
+  "name": "virtual-ai-office",
+  "private": true,
+  "license": "(MIT OR Apache-2.0)",
+  "packageManager": "pnpm@10.34.5",
+  "scripts": {
+    "dev": "pnpm --filter desktop-client dev",
+    "build:web": "pnpm --filter desktop-client build",
+    "tauri": "pnpm --filter desktop-client tauri",
+    "typecheck": "pnpm --filter desktop-client typecheck",
+    "test": "pnpm --filter desktop-client test"
+  }
+}

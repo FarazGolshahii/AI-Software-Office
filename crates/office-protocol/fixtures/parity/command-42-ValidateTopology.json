@@ -1,0 +1,76 @@
+{
+  "agent_id": null,
+  "blueprint": {
+    "avatar_config": {
+      "badge_color": "#D8EEF1",
+      "desk_slot": "B1",
+      "look": {
+        "hair": "#17171B",
+        "shirt": "#3C98A4",
+        "skin": "#DFAB84",
+        "style": "short"
+      },
+      "sprite_id": "char_short_03"
+    },
+    "capabilities_and_sandbox": {
+      "allow_package_network": false,
+      "allowed_tools": [
+        "fs_rw",
+        "terminal_test",
+        "git_diff"
+      ],
+      "auto_accept_from_queue": true,
+      "can_spawn_subtasks": false,
+      "read_only_paths": [
+        "**"
+      ],
+      "writable_paths": [
+        "src/web/**"
+      ]
+    },
+    "category_tag": "Engineering / Frontend",
+    "collaboration_topology": {
+      "collaborates_with": [
+        {
+          "interaction_mode": "ASK_AND_ADVISE",
+          "shared_files": [
+            "docs/API_CONTRACTS.md"
+          ],
+          "target_role": "ARCHITECT"
+        }
+      ],
+      "hands_off_to": [
+        {
+          "condition": "COMPLETED",
+          "handoff_type": "CODE_SUBMIT",
+          "require_human_gate": false,
+          "target_role": "QA_TESTER"
+        }
+      ],
+      "receives_from": [
+        {
+          "source_role": "ARCHITECT",
+          "trigger": "ON_SPEC_READY"
+        }
+      ]
+    },
+    "llm_config": {
+      "cache_prompts": true,
+      "fallback_model": "deepseek/deepseek-v4-pro",
+      "max_tokens_per_turn": 8192,
+      "primary_model": "deepseek/deepseek-v4",
+      "task_spend_cap_usd": 0.5,
+      "temperature": 0.2
+    },
+    "name": "Kai",
+    "role_key": "FRONTEND_DEV",
+    "title": "Frontend Developer",
+    "user_authored_prompt": {
+      "constraints_and_rules": "Prefer Zustand over Redux for client state.",
+      "mission_and_persona": "You build the React front end.",
+      "step_by_step_duties": "1. Read the contract.\n2. Build the UI."
+    }
+  },
+  "project_id": "prj_01jdgolden0000000000000000",
+  "type": "ValidateTopology"
+}

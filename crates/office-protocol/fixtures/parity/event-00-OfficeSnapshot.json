@@ -1,0 +1,361 @@
+{
+  "snapshot": {
+    "activity": [
+      {
+        "actor": "agt_01jdmia00000000000000000000",
+        "agent_id": "agt_01jdravi0000000000000000000",
+        "id": "act_01jdact0000000000000000000",
+        "project_id": "prj_01jdgolden0000000000000000",
+        "task_id": "tsk_01jdtask1080000000000000000",
+        "text": "sent TSK-108 back to Ravi. Third rework round.",
+        "ts": 1764511800000
+      }
+    ],
+    "agents": [
+      {
+        "allowed_tools": [
+          "fs_read",
+          "fs_write",
+          "sandbox_exec"
+        ],
+        "avatar_sprite": "char_short_03",
+        "avatar_tint": "#D8EEF1",
+        "category_tag": "Engineering / Frontend",
+        "created_at": 1764510660000,
+        "current_rev": 3,
+        "current_task_id": "tsk_01jdtask1110000000000000000",
+        "desk_slot": "B1",
+        "desk_x": 3.0,
+        "desk_y": 8.6,
+        "dismissed_at": null,
+        "fallback_model": "deepseek/deepseek-v4-pro",
+        "frozen_reason": null,
+        "id": "agt_01jdkai00000000000000000000",
+        "is_fixed": false,
+        "name": "Kai",
+        "primary_model": "deepseek/deepseek-v4",
+        "project_id": "prj_01jdgolden0000000000000000",
+        "role": "FRONTEND_DEV",
+        "state": "CODING",
+        "status_bubble": "Writing the drag handler",
+        "title": "Frontend Developer"
+      }
+    ],
+    "alerts": [
+      {
+        "actions": [
+          {
+            "kind": "TAP",
+            "label": "Tap Ravi on the shoulder",
+            "payload": {
+              "agent_id": "agt_01jdravi0000000000000000000"
+            }
+          },
+          {
+            "kind": "HIRE_HELP",
+            "label": "Hire a Senior Debugger",
+            "payload": null
+          }
+        ],
+        "agent_id": "agt_01jdravi0000000000000000000",
+        "alert_type": "FAILURE_LOOP",
+        "approval_id": null,
+        "created_at": 1764511800000,
+        "dedupe_key": "FAILURE_LOOP:tsk_108",
+        "details": {
+          "blocks": [
+            "TSK-113",
+            "TSK-118"
+          ],
+          "max": 3,
+          "rework": 3
+        },
+        "id": "alr_01jdloop000000000000000000",
+        "message": "Mia rejected TSK-108 three times. Automatic routing stopped.",
+        "project_id": "prj_01jdgolden0000000000000000",
+        "resolved_at": null,
+        "severity": "CRITICAL",
+        "status": "OPEN",
+        "task_id": "tsk_01jdtask1080000000000000000",
+        "title": "Failure loop on TSK-108 · Auth API"
+      }
+    ],
+    "approvals": [
+      {
+        "agent_id": "agt_01jdkai00000000000000000000",
+        "created_at": 1764511800000,
+        "id": "apr_01jdinstall0000000000000000",
+        "kind": "PACKAGE_INSTALL",
+        "payload": {
+          "command": "npm install @dnd-kit/sortable"
+        },
+        "project_id": "prj_01jdgolden0000000000000000",
+        "resolution": null,
+        "resolved_at": null,
+        "status": "PENDING",
+        "task_id": "tsk_01jdtask1110000000000000000"
+      }
+    ],
+    "budget": {
+      "agent_breakdown": [
+        {
+          "agent_id": "agt_01jdomar0000000000000000000",
+          "spent_usd": 0.45
+        },
+        {
+          "agent_id": "agt_01jdkai00000000000000000000",
+          "spent_usd": 0.21
+        }
+      ],
+      "burn_per_hour_usd": 4.56,
+      "daily_cap_usd": null,
+      "limit_usd": 5.0,
+      "model_breakdown": [
+        {
+          "model_id": "deepseek/deepseek-v4",
+          "spent_usd": 0.73
+        }
+      ],
+      "project_id": "prj_01jdgolden0000000000000000",
+      "projection": {
+        "finish_high_usd": 3.1,
+        "finish_low_usd": 2.6,
+        "remaining_tasks": 11,
+        "soft_warning_eta_ms": 2040000
+      },
+      "spent_today_usd": 1.42,
+      "spent_usd": 1.42,
+      "state": "LIVE",
+      "warn_fraction": 0.8
+    },
+    "dependencies": [
+      {
+        "depends_on_task_id": "tsk_01jdtask1070000000000000000",
+        "task_id": "tsk_01jdtask1110000000000000000"
+      }
+    ],
+    "docs": [
+      {
+        "current_rev": "v3 draft",
+        "group": "PINNED",
+        "id": "doc_01jdapi000000000000000000",
+        "owner_agent_id": "agt_01jdomar0000000000000000000",
+        "path": "docs/API_CONTRACTS.md",
+        "pinned": true,
+        "project_id": "prj_01jdgolden0000000000000000",
+        "status_kind": "DRAFT",
+        "status_text": "v3 draft",
+        "title": "API contracts",
+        "updated_at": 1764511680000
+      }
+    ],
+    "last_seq": 120,
+    "layout": {
+      "board_station": {
+        "x": 1.35,
+        "y": 3.85
+      },
+      "ceo_desk": {
+        "x": 15.5,
+        "y": 1.5
+      },
+      "desk_slots": [
+        {
+          "access": {
+            "x": 2.0,
+            "y": 2.0
+          },
+          "agent_id": "agt_01jdkai00000000000000000000",
+          "facing": "SOUTH",
+          "id": "A1",
+          "seat": {
+            "x": 2.0,
+            "y": 2.55
+          },
+          "wing": 0,
+          "x": 1.0,
+          "y": 1.0
+        }
+      ],
+      "furniture": [
+        {
+          "blocks": true,
+          "h": 1.0,
+          "id": "desk-A1",
+          "kind": "DESK",
+          "w": 2.0,
+          "x": 1.0,
+          "y": 1.0
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "board",
+          "kind": "SPRINT_BOARD",
+          "label": "Sprint board",
+          "route": "/board",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "tiles_h": 3,
+      "tiles_w": 4,
+      "walkable": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "wing_capacity": 8,
+      "wings": 0,
+      "zones": [
+        {
+          "h": 3.0,
+          "id": "base",
+          "kind": "BASE",
+          "label": "Office",
+          "w": 4.0,
+          "x": 0.0,
+          "y": 0.0
+        }
+      ]
+    },
+    "leases": [
+      {
+        "agent_id": "agt_01jdkai00000000000000000000",
+        "kind": "WRITE",
+        "path": "src/web/board/TaskBoard.tsx",
+        "since": 1764511840000,
+        "task_id": "tsk_01jdtask1110000000000000000"
+      }
+    ],
+    "project": {
+      "brief": "A task and time tracker for small teams.",
+      "budget_limit_usd": 5.0,
+      "completed_at": null,
+      "created_at": 1764510720000,
+      "id": "prj_01jdgolden0000000000000000",
+      "name": "Task Management SaaS MVP",
+      "phase": "BUILD",
+      "slug": "task-saas-mvp",
+      "spent_usd": 1.42,
+      "started_at": 1764510720000,
+      "status": "ACTIVE",
+      "updated_at": 1764511860000,
+      "workspace_path": "/Users/ceo/Projects/task-saas"
+    },
+    "projects": [
+      {
+        "budget_limit_usd": 5.0,
+        "id": "prj_01jdgolden0000000000000000",
+        "name": "Task Management SaaS MVP",
+        "phase": "BUILD",
+        "spent_usd": 1.42,
+        "status": "ACTIVE",
+        "tasks_done": 6,
+        "tasks_total": 17,
+        "updated_at": 1764511860000
+      }
+    ],
+    "providers": [
+      {
+        "base_url": "https://openrouter.ai/api/v1",
+        "display_name": "OpenRouter",
+        "id": "openrouter",
+        "key_ref": "openrouter_default",
+        "kind": "OPENROUTER",
+        "last_tested_at": 1764511860000,
+        "models": [
+          "deepseek/deepseek-v4"
+        ],
+        "status": "CONNECTED"
+      }
+    ],
+    "running": true,
+    "sandbox": {
+      "command_tier": "PROCESS",
+      "docker_available": false,
+      "runners_busy": 1,
+      "runners_max": 2,
+      "wasm_tools_loaded": true
+    },
+    "settings": {
+      "budget_daily_usd": null,
+      "gates": {
+        "after_blueprint": true,
+        "after_requirements": false,
+        "before_delivery": false
+      },
+      "max_rework_cycles": 3,
+      "merge_after_qa": true,
+      "project_id": "prj_01jdgolden0000000000000000",
+      "snapshot_each_turn": true,
+      "warn_fraction": 0.8
+    },
+    "tasks": [
+      {
+        "acceptance_criteria": [
+          {
+            "id": "c1",
+            "status": "DONE",
+            "text": "Columns render from GET /api/boards/:id"
+          },
+          {
+            "id": "c4",
+            "status": "DOING",
+            "text": "Dragging a card updates its status"
+          }
+        ],
+        "assigned_agent_id": "agt_01jdkai00000000000000000000",
+        "assigned_role": "FRONTEND_DEV",
+        "board_rank": "a0",
+        "completed_at": null,
+        "created_at": 1764510960000,
+        "depends_on": [
+          "tsk_01jdtask1070000000000000000"
+        ],
+        "description": "Columns, cards and drag to change status.",
+        "git_branch": "ai-office/task-111",
+        "holder_role": "FRONTEND_DEV",
+        "id": "tsk_01jdtask1110000000000000000",
+        "key": "TSK-111",
+        "kind": "WORK",
+        "phase": "BUILD",
+        "previous_sender_id": null,
+        "priority": 1,
+        "progress": {
+          "current": 3,
+          "label": "drag and drop",
+          "steps": [
+            "Read the contract",
+            "Columns",
+            "Cards",
+            "Drag and drop",
+            "Keyboard",
+            "Tests"
+          ],
+          "thought": "The drop handler must roll back on 409.",
+          "updated_at": 1764511860000
+        },
+        "project_id": "prj_01jdgolden0000000000000000",
+        "rework_count": 0,
+        "seq": 111,
+        "spend_cap_usd": null,
+        "spent_usd": 0.21,
+        "started_at": 1764511488000,
+        "status": "EXECUTING",
+        "title": "Task board UI with drag and drop",
+        "updated_at": 1764511860000
+      }
+    ]
+  },
+  "type": "OfficeSnapshot"
+}

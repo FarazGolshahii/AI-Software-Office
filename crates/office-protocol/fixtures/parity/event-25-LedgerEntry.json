@@ -1,0 +1,18 @@
+{
+  "entry": {
+    "agent_id": "agt_01jdkai00000000000000000000",
+    "cached_tokens": 16500,
+    "completion_tokens": 1240,
+    "cost_usd": 0.012,
+    "id": 42,
+    "is_fallback": false,
+    "model_id": "deepseek/deepseek-v4",
+    "project_id": "prj_01jdgolden0000000000000000",
+    "prompt_tokens": 24180,
+    "purpose": "TURN",
+    "task_id": "tsk_01jdtask1110000000000000000",
+    "timestamp": 1764511842000,
+    "turn_id": "trn_01jdturn000000000000000000"
+  },
+  "type": "LedgerEntry"
+}

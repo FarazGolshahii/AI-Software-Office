@@ -1,0 +1,40 @@
+{
+  "alert": {
+    "actions": [
+      {
+        "kind": "TAP",
+        "label": "Tap Ravi on the shoulder",
+        "payload": {
+          "agent_id": "agt_01jdravi0000000000000000000"
+        }
+      },
+      {
+        "kind": "HIRE_HELP",
+        "label": "Hire a Senior Debugger",
+        "payload": null
+      }
+    ],
+    "agent_id": "agt_01jdravi0000000000000000000",
+    "alert_type": "FAILURE_LOOP",
+    "approval_id": null,
+    "created_at": 1764511800000,
+    "dedupe_key": "FAILURE_LOOP:tsk_108",
+    "details": {
+      "blocks": [
+        "TSK-113",
+        "TSK-118"
+      ],
+      "max": 3,
+      "rework": 3
+    },
+    "id": "alr_01jdloop000000000000000000",
+    "message": "Mia rejected TSK-108 three times. Automatic routing stopped.",
+    "project_id": "prj_01jdgolden0000000000000000",
+    "resolved_at": null,
+    "severity": "CRITICAL",
+    "status": "OPEN",
+    "task_id": "tsk_01jdtask1080000000000000000",
+    "title": "Failure loop on TSK-108 · Auth API"
+  },
+  "type": "ScrumAlert"
+}

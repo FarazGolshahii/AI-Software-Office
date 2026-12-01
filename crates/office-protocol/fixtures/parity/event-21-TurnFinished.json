@@ -1,0 +1,23 @@
+{
+  "turn": {
+    "agent_id": "agt_01jdkai00000000000000000000",
+    "cost_usd": 0.012,
+    "ended_at": 1764511860000,
+    "files": [
+      {
+        "action": "MODIFIED",
+        "added": 42,
+        "lease": true,
+        "path": "src/web/board/TaskBoard.tsx",
+        "removed": 7
+      }
+    ],
+    "id": "trn_01jdturn000000000000000000",
+    "model_id": "deepseek/deepseek-v4",
+    "outcome": "COMPLETED",
+    "snapshot_tree": "4f9c2e1d00000000000000000000000000000000",
+    "started_at": 1764511830000,
+    "task_id": "tsk_01jdtask1110000000000000000"
+  },
+  "type": "TurnFinished"
+}

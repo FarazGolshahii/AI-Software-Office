@@ -1,0 +1,29 @@
+[package]
+name = "office-db"
+description = "SQLite (WAL) repositories and migrations, plus the sqlite-vec code index."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+office-protocol.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["sync", "rt"] }
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio = { workspace = true, features = ["sync", "rt", "macros", "rt-multi-thread"] }
+
+[[bench]]
+name = "write_latency"
+harness = false
+
+[lints]
+workspace = true

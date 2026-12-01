@@ -1,0 +1,14 @@
+[alias]
+# `cargo xtask <command>`: build-wasm, gen-ts, extract-icons (see xtask/src/main.rs)
+xtask = "run --quiet --package xtask --"
+
+[env]
+# ts-rs writes the protocol's TypeScript types here when `cargo test -p office-protocol` runs
+# (`cargo xtask gen-ts`). 64-bit integers are epoch milliseconds and sequence numbers, which
+# fit a JavaScript number exactly, so they are typed as `number` rather than `bigint`.
+TS_RS_EXPORT_DIR = { value = "apps/desktop-client/src/protocol/generated", relative = true }
+TS_RS_LARGE_INT = "number"
+# Bundled SQLite without the extensions libsqlite3-sys enables by default and the office never
+# uses: full-text search (FTS3/FTS5), R*Tree, dbstat and soundex. 0.22 MB less in the compressed
+# daemon (docs/budget-ledger.md). Delete a flag to bring that extension back.
+LIBSQLITE3_FLAGS = "-USQLITE_ENABLE_FTS3 -USQLITE_ENABLE_FTS3_PARENTHESIS -USQLITE_ENABLE_FTS5 -USQLITE_ENABLE_RTREE -USQLITE_ENABLE_DBSTAT_VTAB -USQLITE_SOUNDEX"

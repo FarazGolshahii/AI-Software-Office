@@ -1,0 +1,52 @@
+[package]
+name = "office-daemon"
+description = "The standalone background daemon for the Virtual AI Software Office."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "office_daemon"
+path = "src/lib.rs"
+
+[[bin]]
+name = "office-daemon"
+path = "src/main.rs"
+
+[dependencies]
+office-protocol.workspace = true
+office-db.workspace = true
+office-llm.workspace = true
+office-sandbox.workspace = true
+office-mcp.workspace = true
+office-engine.workspace = true
+office-scrum.workspace = true
+office-testkit.workspace = true
+anyhow.workspace = true
+axum.workspace = true
+bytes.workspace = true
+chrono.workspace = true
+clap.workspace = true
+dirs.workspace = true
+futures-util.workspace = true
+getrandom.workspace = true
+hex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+sysinfo = { workspace = true, features = ["system", "disk"] }
+tempfile.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "net", "signal", "sync", "time", "fs", "io-util"] }
+tokio-util.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+tokio-tungstenite.workspace = true
+
+[lints]
+workspace = true

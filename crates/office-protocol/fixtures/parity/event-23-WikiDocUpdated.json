@@ -1,0 +1,24 @@
+{
+  "doc": {
+    "current_rev": "v3 draft",
+    "group": "PINNED",
+    "id": "doc_01jdapi000000000000000000",
+    "owner_agent_id": "agt_01jdomar0000000000000000000",
+    "path": "docs/API_CONTRACTS.md",
+    "pinned": true,
+    "project_id": "prj_01jdgolden0000000000000000",
+    "status_kind": "DRAFT",
+    "status_text": "v3 draft",
+    "title": "API contracts",
+    "updated_at": 1764511680000
+  },
+  "revision": {
+    "author_id": "agt_01jdomar0000000000000000000",
+    "content_sha": "9a3f",
+    "created_at": 1764511680000,
+    "doc_id": "doc_01jdapi000000000000000000",
+    "note": "Pagination and errors",
+    "rev_label": "v3 draft"
+  },
+  "type": "WikiDocUpdated"
+}

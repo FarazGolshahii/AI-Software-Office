@@ -1,0 +1,35 @@
+# Sandboxed WASI tool modules (technical_prd.md §5.1). Built for wasm32-wasip2 with
+# `cargo xtask build-wasm`, which also precompiles them to `.cwasm` for the runtime-only
+# Wasmtime in the daemon (ADR-0023). Each tool is a WASI P2 command: the operation's JSON on
+# stdin, the result's JSON on stdout, the workspace preopened as `/`.
+[workspace]
+resolver = "3"
+members = ["tool-fs", "tool-ast", "tool-git"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/FarazGolshahii/AI-Software-Office"
+publish = false
+
+[workspace.dependencies]
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+similar = "3.2.1"
+tree-sitter = "0.27"
+tree-sitter-css = "0.25"
+tree-sitter-go = "0.25"
+tree-sitter-javascript = "0.25"
+tree-sitter-json = "0.24"
+tree-sitter-md = "0.5"
+tree-sitter-python = "0.25"
+tree-sitter-rust = "0.24"
+tree-sitter-typescript = "0.23"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

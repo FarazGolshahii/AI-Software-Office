@@ -1,0 +1,18 @@
+{
+  "agent_id": "agt_01jdmia00000000000000000000",
+  "escalation": false,
+  "from_desk": {
+    "x": 9.0,
+    "y": 8.6
+  },
+  "handoff_id": "hof_01jdhandoff00000000000000",
+  "handoff_type": "QA_REJECT",
+  "label": "Bug report · TSK-108 → Ravi",
+  "path_nodes": null,
+  "to_agent_id": "agt_01jdravi0000000000000000000",
+  "to_desk": {
+    "x": 6.0,
+    "y": 8.6
+  },
+  "type": "AgentWalkTriggered"
+}

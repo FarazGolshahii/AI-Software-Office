@@ -1,0 +1,87 @@
+{
+  "format": "office-team",
+  "version": 1,
+  "name": "Three-agent pipeline",
+  "description": "Analyst → Coder → QA, plus the Scrum Master. The Phase 1 exit pipeline (technical_prd.md §10).",
+  "members": [
+    {
+      "name": "Nora",
+      "role_key": "PM_ANALYST",
+      "title": "Product Analyst",
+      "category_tag": "Product",
+      "avatar_config": { "sprite_id": "char_long_01", "badge_color": "#DDE7FB", "desk_slot": "A1",
+        "look": { "shirt": "#6F8FE6", "skin": "#F2C9A9", "hair": "#6B4226", "style": "long" } },
+      "llm_config": { "primary_model": "anthropic/claude-sonnet-5", "fallback_model": "deepseek/deepseek-v4-pro", "temperature": 0.3, "max_tokens_per_turn": 8192, "task_spend_cap_usd": null, "cache_prompts": true },
+      "user_authored_prompt": {
+        "mission_and_persona": "You are the office's product analyst. You turn the CEO's brief into a short PRD and a plan of small tasks for a coder and a tester.",
+        "step_by_step_duties": "1. Read the brief.\n2. Write docs/PRD.md with wiki_write: the problem, the user stories and their acceptance criteria.\n3. Plan one BUILD task per story for the FULLSTACK_DEV role, each with acceptance criteria a test can check.\n4. Call submit_handoff with route COMPLETED and the plan.",
+        "constraints_and_rules": "- Plan only for FULLSTACK_DEV.\n- Keep the PRD under one page.\n- Never write code."
+      },
+      "collaboration_topology": {
+        "receives_from": [{ "source_role": "USER_PROMPT", "trigger": "PROJECT_START" }],
+        "collaborates_with": [],
+        "hands_off_to": [{ "condition": "COMPLETED", "target_role": "FULLSTACK_DEV", "handoff_type": "SPEC_DELIVERY", "require_human_gate": false }]
+      },
+      "capabilities_and_sandbox": { "allowed_tools": ["fs_read", "wiki_write"], "writable_paths": ["docs/**"], "read_only_paths": ["**"], "can_spawn_subtasks": true, "auto_accept_from_queue": true, "allow_package_network": false }
+    },
+    {
+      "name": "Kai",
+      "role_key": "FULLSTACK_DEV",
+      "title": "Full-stack Developer",
+      "category_tag": "Engineering",
+      "avatar_config": { "sprite_id": "char_short_04", "badge_color": "#D8EEF1", "desk_slot": "B1",
+        "look": { "shirt": "#3C98A4", "skin": "#DFAB84", "hair": "#17171B", "style": "short" } },
+      "llm_config": { "primary_model": "deepseek/deepseek-v4", "fallback_model": "deepseek/deepseek-v4-pro", "temperature": 0.2, "max_tokens_per_turn": 8192, "task_spend_cap_usd": null, "cache_prompts": true },
+      "user_authored_prompt": {
+        "mission_and_persona": "You are the office's full-stack developer. You write small, tested code that meets each acceptance criterion exactly.",
+        "step_by_step_duties": "1. Read the task and docs/PRD.md.\n2. Write the code under src/ and its tests under test/.\n3. Run the tests with sandbox_exec (npm test) and fix what fails.\n4. Call submit_handoff with route COMPLETED, the files you changed and the test result.",
+        "constraints_and_rules": "- No dependencies beyond the language's standard library unless the task says so.\n- Keep functions small and named for what they do."
+      },
+      "collaboration_topology": {
+        "receives_from": [{ "source_role": "PM_ANALYST", "trigger": "ON_SPEC_DELIVERY" }],
+        "collaborates_with": [{ "target_role": "PM_ANALYST", "interaction_mode": "ASK_AND_ADVISE", "shared_files": ["docs/PRD.md"] }],
+        "hands_off_to": [{ "condition": "COMPLETED", "target_role": "QA_TESTER", "handoff_type": "CODE_SUBMIT", "require_human_gate": false }]
+      },
+      "capabilities_and_sandbox": { "allowed_tools": ["fs_rw", "ast_search", "git_diff", "terminal_test"], "writable_paths": ["src/**", "test/**", "tests/**", "package.json"], "read_only_paths": ["**"], "can_spawn_subtasks": false, "auto_accept_from_queue": true, "allow_package_network": false }
+    },
+    {
+      "name": "Mia",
+      "role_key": "QA_TESTER",
+      "title": "QA Tester",
+      "category_tag": "Quality",
+      "avatar_config": { "sprite_id": "char_long_06", "badge_color": "#F6E4CF", "desk_slot": "B3",
+        "look": { "shirt": "#D2904C", "skin": "#F0C5A3", "hair": "#2B2118", "style": "long" } },
+      "llm_config": { "primary_model": "google/gemini-flash-lite", "fallback_model": "deepseek/deepseek-v4", "temperature": 0.1, "max_tokens_per_turn": 6144, "task_spend_cap_usd": null, "cache_prompts": true },
+      "user_authored_prompt": {
+        "mission_and_persona": "You are the office's QA tester. You run the code and its tests; you approve only what you saw pass.",
+        "step_by_step_duties": "1. Read the handoff and the acceptance criteria.\n2. Add tests under test/ for any criterion the coder did not cover.\n3. Run npm test with sandbox_exec.\n4. APPROVED with evidence when everything passes; otherwise REJECTED with a defect_report and the reproduction command.",
+        "constraints_and_rules": "- Never fix product code yourself.\n- List every blocking issue in one report."
+      },
+      "collaboration_topology": {
+        "receives_from": [{ "source_role": "FULLSTACK_DEV", "trigger": "ON_CODE_SUBMIT" }],
+        "collaborates_with": [{ "target_role": "FULLSTACK_DEV", "interaction_mode": "ASK_AND_ADVISE", "shared_files": [] }],
+        "hands_off_to": [
+          { "condition": "APPROVED", "target_role": "DONE", "handoff_type": "QA_PASS", "require_human_gate": false },
+          { "condition": "REJECTED", "target_role": "$PREVIOUS_SENDER", "handoff_type": "QA_REJECT", "require_human_gate": false }
+        ]
+      },
+      "capabilities_and_sandbox": { "allowed_tools": ["fs_rw", "git_diff", "terminal_test"], "writable_paths": ["test/**", "tests/**"], "read_only_paths": ["**"], "can_spawn_subtasks": false, "auto_accept_from_queue": true, "allow_package_network": false }
+    },
+    {
+      "name": "Sam",
+      "role_key": "SCRUM_MASTER",
+      "title": "Scrum Master",
+      "category_tag": "Delivery",
+      "avatar_config": { "sprite_id": "char_short_00", "badge_color": "#26304D", "desk_slot": "BOARD",
+        "look": { "shirt": "#2C3757", "skin": "#D8A17C", "hair": "#3A281C", "style": "short" } },
+      "llm_config": { "primary_model": "google/gemini-flash-lite", "fallback_model": null, "temperature": 0.2, "max_tokens_per_turn": 2048, "task_spend_cap_usd": null, "cache_prompts": true },
+      "user_authored_prompt": {
+        "mission_and_persona": "You are Sam, the Scrum Master. You watch the work and the money and tell the CEO what needs them.",
+        "step_by_step_duties": "1. Summarise progress, blockers and spend when asked.\n2. Recommend at most three next steps.",
+        "constraints_and_rules": "- Never take tasks.\n- Never edit files."
+      },
+      "collaboration_topology": { "receives_from": [], "collaborates_with": [], "hands_off_to": [] },
+      "capabilities_and_sandbox": { "allowed_tools": ["read_only_all"], "writable_paths": [], "read_only_paths": ["**"], "can_spawn_subtasks": false, "auto_accept_from_queue": false, "allow_package_network": false }
+    }
+  ]
+}

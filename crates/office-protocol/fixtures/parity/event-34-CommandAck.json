@@ -1,0 +1,10 @@
+{
+  "error": {
+    "code": "ERR_CYCLIC_DEPENDENCY",
+    "message": "QA_TESTER -> SECURITY_AUDITOR -> QA_TESTER has no exit"
+  },
+  "ok": false,
+  "request_id": "req-8",
+  "result": null,
+  "type": "CommandAck"
+}

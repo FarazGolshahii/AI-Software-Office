@@ -1,0 +1,29 @@
+{
+  "stories": 4,
+  "tasks": [
+    {
+      "acceptance_criteria": [
+        "Covers every story"
+      ],
+      "depends_on": [],
+      "description": "ARCHITECTURE.md",
+      "key": "arch",
+      "phase": "BLUEPRINT",
+      "priority": 1,
+      "role": "ARCHITECT",
+      "title": "System architecture and data model"
+    },
+    {
+      "acceptance_criteria": [],
+      "depends_on": [
+        "arch"
+      ],
+      "description": "",
+      "key": "board",
+      "phase": "BUILD",
+      "priority": 1,
+      "role": "FRONTEND_DEV",
+      "title": "Task board UI"
+    }
+  ]
+}

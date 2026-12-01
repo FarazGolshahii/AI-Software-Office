@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "ERR_UNAUTHORIZED",
+    "message": "bad token"
+  },
+  "type": "Error"
+}

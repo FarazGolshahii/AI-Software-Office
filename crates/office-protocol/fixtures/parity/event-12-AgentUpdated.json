@@ -1,0 +1,31 @@
+{
+  "agent": {
+    "allowed_tools": [
+      "fs_read",
+      "fs_write",
+      "sandbox_exec"
+    ],
+    "avatar_sprite": "char_short_03",
+    "avatar_tint": "#D8EEF1",
+    "category_tag": "Engineering / Frontend",
+    "created_at": 1764510660000,
+    "current_rev": 3,
+    "current_task_id": "tsk_01jdtask1110000000000000000",
+    "desk_slot": "B1",
+    "desk_x": 3.0,
+    "desk_y": 8.6,
+    "dismissed_at": null,
+    "fallback_model": "deepseek/deepseek-v4-pro",
+    "frozen_reason": null,
+    "id": "agt_01jdkai00000000000000000000",
+    "is_fixed": false,
+    "name": "Kai",
+    "primary_model": "deepseek/deepseek-v4",
+    "project_id": "prj_01jdgolden0000000000000000",
+    "role": "FRONTEND_DEV",
+    "state": "CODING",
+    "status_bubble": "Writing the drag handler",
+    "title": "Frontend Developer"
+  },
+  "type": "AgentUpdated"
+}

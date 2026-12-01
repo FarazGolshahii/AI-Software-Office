@@ -1,0 +1,8 @@
+{
+  "command": {
+    "project_id": null,
+    "type": "PauseAll"
+  },
+  "request_id": "req-1",
+  "type": "Command"
+}

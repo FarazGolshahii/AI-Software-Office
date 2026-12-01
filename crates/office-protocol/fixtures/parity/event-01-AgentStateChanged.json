@@ -1,0 +1,9 @@
+{
+  "agent_id": "agt_01jdkai00000000000000000000",
+  "frozen_reason": null,
+  "new_state": "CODING",
+  "prev_state": "THINKING",
+  "status_bubble": "Writing the drag handler",
+  "task_id": "tsk_01jdtask1110000000000000000",
+  "type": "AgentStateChanged"
+}

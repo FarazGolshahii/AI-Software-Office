@@ -1,0 +1,14 @@
+{
+  "prices": [
+    {
+      "cached_input_per_mtok": 0.1,
+      "input_per_mtok": 0.5,
+      "model_id": "deepseek/deepseek-v4",
+      "output_per_mtok": 5.25,
+      "provider_kind": "OPENROUTER",
+      "source": "USER",
+      "updated_at": 1764511860000
+    }
+  ],
+  "type": "UpdatePricing"
+}

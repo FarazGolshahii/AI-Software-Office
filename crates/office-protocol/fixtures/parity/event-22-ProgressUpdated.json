@@ -1,0 +1,30 @@
+{
+  "acceptance_criteria": [
+    {
+      "id": "c1",
+      "status": "DONE",
+      "text": "Columns render from GET /api/boards/:id"
+    },
+    {
+      "id": "c4",
+      "status": "DOING",
+      "text": "Dragging a card updates its status"
+    }
+  ],
+  "progress": {
+    "current": 3,
+    "label": "drag and drop",
+    "steps": [
+      "Read the contract",
+      "Columns",
+      "Cards",
+      "Drag and drop",
+      "Keyboard",
+      "Tests"
+    ],
+    "thought": "The drop handler must roll back on 409.",
+    "updated_at": 1764511860000
+  },
+  "task_id": "tsk_01jdtask1110000000000000000",
+  "type": "ProgressUpdated"
+}

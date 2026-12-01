@@ -1,0 +1,38 @@
+[package]
+name = "office-llm"
+description = "Multi-provider streaming LLM client with token and cost accounting."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+office-protocol.workspace = true
+bytes.workspace = true
+eventsource-stream.workspace = true
+futures-util.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["time", "sync", "macros", "rt"] }
+tokio-util.workspace = true
+tracing.workspace = true
+getrandom.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+keyring = { workspace = true, features = ["windows-native"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+keyring = { workspace = true, features = ["apple-native"] }
+
+[target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
+keyring = { workspace = true, features = ["linux-native"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["time", "sync", "macros", "rt", "rt-multi-thread"] }
+
+[lints]
+workspace = true

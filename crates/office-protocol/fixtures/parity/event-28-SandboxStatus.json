@@ -1,0 +1,10 @@
+{
+  "status": {
+    "command_tier": "PROCESS",
+    "docker_available": false,
+    "runners_busy": 1,
+    "runners_max": 2,
+    "wasm_tools_loaded": true
+  },
+  "type": "SandboxStatus"
+}

@@ -1,0 +1,120 @@
+# Virtual AI Software Office: Rust workspace.
+# Layout: docs/technical_prd.md §3 and docs/implementation_plan.md §3.3.
+[workspace]
+resolver = "3"
+members = [
+    "crates/office-protocol",
+    "crates/office-db",
+    "crates/office-llm",
+    "crates/office-sandbox",
+    "crates/office-mcp",
+    "crates/office-engine",
+    "crates/office-scrum",
+    "crates/office-daemon",
+    "crates/office-testkit",
+    "apps/desktop-client/src-tauri",
+    "xtask",
+]
+# The WASI tool modules build for wasm32-wasip2 in their own workspace (`cargo xtask build-wasm`).
+# `spikes/` holds the Phase 0 measurement spikes, also a workspace of its own.
+exclude = ["wasm-tools", "spikes"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/FarazGolshahii/AI-Software-Office"
+publish = false
+
+# Versions are pinned here once and recorded in docs/adr/0001-stack-and-versions.md.
+[workspace.dependencies]
+office-protocol = { path = "crates/office-protocol" }
+office-db = { path = "crates/office-db" }
+office-llm = { path = "crates/office-llm" }
+office-sandbox = { path = "crates/office-sandbox" }
+office-mcp = { path = "crates/office-mcp" }
+office-engine = { path = "crates/office-engine" }
+office-scrum = { path = "crates/office-scrum" }
+office-testkit = { path = "crates/office-testkit" }
+
+# Async runtime and plumbing
+tokio = { version = "1.54.1", default-features = false }
+tokio-util = { version = "0.7.20", default-features = false }
+tokio-stream = { version = "0.1.19", default-features = false }
+futures-util = { version = "0.3.34", default-features = false, features = ["std", "sink"] }
+bytes = "1.12.2"
+
+# Serialization
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+rmp-serde = "1.3.1"
+ts-rs = { version = "12.0.1", default-features = false, features = ["serde-compat", "serde-json-impl"] }
+
+# Errors, ids, time, hashing
+thiserror = "2.0.21"
+anyhow = "1.0.105"
+ulid = "3.0.0"
+chrono = { version = "0.4.45", default-features = false, features = ["clock", "std"] }
+sha2 = "0.10.9"
+hex = "0.4.3"
+getrandom = "0.3.4"
+
+# Logging. No "ansi": the daemon's log is a file and always sets `with_ansi(false)`.
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", default-features = false, features = ["fmt", "env-filter", "std"] }
+
+# Storage
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+
+# Network: LLM providers, the daemon's WebSocket server, the mock server
+reqwest = { version = "0.12.28", default-features = false, features = ["default-tls", "http2", "stream", "json", "charset"] }
+eventsource-stream = "0.2.3"
+axum = { version = "0.8.9", default-features = false, features = ["ws", "http1", "tokio", "json", "query"] }
+tokio-tungstenite = "0.30.0"
+
+# Sandbox
+wasmtime = { version = "51.0.0", default-features = false, features = ["runtime", "component-model", "std"] }
+wasmtime-wasi = { version = "51.0.0", default-features = false, features = ["p2"] }
+globset = "0.4.22"
+aho-corasick = "1.1.5"
+regex = "1.13.2"
+similar = "3.2.1"
+sysinfo = { version = "0.38.4", default-features = false, features = ["system"] }
+windows-sys = "0.61.2"
+libc = "0.2.191"
+
+# Git
+gix = { version = "0.91.0", default-features = false }
+
+# Secrets
+keyring = "3.6.3"
+
+# CLI and paths
+clap = { version = "4.6.7", features = ["derive"] }
+dirs = "6.0.0"
+
+# Tests
+tempfile = "3.27.0"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+codegen-units = 1
+lto = "fat"
+# Size-optimised: the daemon ships inside an 18 MB installer (docs/budget-ledger.md, P5.4).
+# "s" rather than "z", which also turns off loop vectorisation; the latency budgets hold.
+opt-level = "s"
+strip = true
+# `panic` stays "unwind": a panicking agent task must not take down the daemon,
+# and file-lease guards must drop on unwind (QA plan TC-LOCK-02).
+
+# SQLite's C code stays at -O3 (cc takes OPT_LEVEL from this override), so the WAL-write path
+# behind the P1.2 latency budget runs the same machine code as before. sqlite-vec's C code
+# (vector top-10 budget) gets the same override when it joins in P4.1.
+[profile.release.package.libsqlite3-sys]
+opt-level = 3
