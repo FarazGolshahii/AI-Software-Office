@@ -3,7 +3,7 @@
 use std::collections::HashMap;
 
 use office_protocol::*;
-use office_testkit::MockReply;
+use office_testkit::{MockReply, MockTurn};
 use serde_json::json;
 
 use crate::common::*;
@@ -285,7 +285,9 @@ async fn benching_keeps_the_queued_work_for_the_agent() {
             task("fe2", "Settings page", "FRONTEND_DEV", "BUILD", &[]),
         ]),
     );
-    m.on(turn("Kai"), MockReply::hanging());
+    // Every turn of Kai's hangs, the one after the bench too: an unscripted turn fails at once
+    // and pauses the task, too fast to see it executing.
+    m.push(MockTurn::new(turn("Kai"), MockReply::hanging()).times(0));
     office.start().await;
     office
         .until("Kai on the login page", |s| executing(s, "Login page"))
