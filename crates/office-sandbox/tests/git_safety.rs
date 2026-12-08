@@ -158,6 +158,37 @@ fn branch_moves_are_recorded_as_the_office() {
     }
 }
 
+/// The decision log travels with the code: the office commits it on the integration branch
+/// itself, on top of what the tasks landed, and only when it changed.
+#[test]
+fn office_files_commit_on_the_integration_branch() {
+    let (_dir, ws) = repo();
+    let office = OfficeRepo::open_or_create(&ws, "task-saas").unwrap();
+    let wt = office.worktree().to_path_buf();
+    std::fs::write(wt.join("src/a.txt"), "alpha v2\n").unwrap();
+    office
+        .commit_task(7, &["src/a.txt".to_owned()], "TSK-7")
+        .unwrap();
+    let landed = office.land_task(7, "QA passed TSK-7").unwrap();
+
+    std::fs::create_dir_all(wt.join("docs")).unwrap();
+    std::fs::write(wt.join("docs/DECISION_LOG.md"), "# Decision log\n").unwrap();
+    let log = ["docs/DECISION_LOG.md".to_owned()];
+    let tip = office.commit_integration(&log, "Decision log").unwrap();
+    assert_ne!(tip, landed);
+    assert_eq!(
+        office.branch_tip("ai-office/task-saas").unwrap().as_deref(),
+        Some(tip.as_str())
+    );
+    let (_, changes) = office.integration_changes().unwrap();
+    let paths: Vec<&str> = changes.iter().map(|c| c.path.as_str()).collect();
+    assert_eq!(paths, ["docs/DECISION_LOG.md", "src/a.txt"]);
+    // Unchanged: no empty commit.
+    assert_eq!(office.commit_integration(&log, "again").unwrap(), tip);
+    // The user's checkout never sees it.
+    assert!(!ws.join("docs/DECISION_LOG.md").exists());
+}
+
 #[test]
 fn restore_paths_leaves_other_agents_files_alone() {
     let (_dir, ws) = repo();

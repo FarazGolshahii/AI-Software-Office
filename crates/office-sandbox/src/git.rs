@@ -153,6 +153,14 @@ pub fn init(workspace: &Path) -> SandboxResult<String> {
     Ok(commit.to_string())
 }
 
+/// One file of `OfficeRepo::integration_changes`: `None` on the side where it does not exist.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ChangedFile {
+    pub path: String,
+    pub old: Option<Vec<u8>>,
+    pub new: Option<Vec<u8>>,
+}
+
 /// The office's view of one workspace repository.
 #[derive(Debug, Clone)]
 pub struct OfficeRepo {
@@ -486,12 +494,45 @@ impl OfficeRepo {
             .ok_or_else(|| SandboxError::Git("the integration branch is missing".into()))?;
         let branch = Self::task_branch(seq);
         let parent = Self::tip(&repo, &branch)?.unwrap_or(integration);
-        let parent_tree = repo
-            .find_commit(parent)
-            .map_err(git_err)?
-            .tree_id()
-            .map_err(git_err)?
-            .detach();
+        if let Some(commit) = self.commit_files(&repo, &branch, parent, files, message)? {
+            return Ok(commit.to_string());
+        }
+        if Self::tip(&repo, &branch)?.is_none() {
+            repo.reference(
+                format!("refs/heads/{branch}").as_str(),
+                parent,
+                PreviousValue::MustNotExist,
+                "ai-office: task branch",
+            )
+            .map_err(git_err)?;
+        }
+        Ok(parent.to_string())
+    }
+
+    /// Commits worktree files straight on the integration branch: what the office keeps itself
+    /// rather than a task (the decision log at delivery). Returns the branch tip.
+    pub fn commit_integration(&self, files: &[String], message: &str) -> SandboxResult<String> {
+        let repo = self.open()?;
+        let branch = self.integration_branch();
+        let parent = Self::tip(&repo, &branch)?
+            .ok_or_else(|| SandboxError::Git("the integration branch is missing".into()))?;
+        Ok(self
+            .commit_files(&repo, &branch, parent, files, message)?
+            .unwrap_or(parent)
+            .to_string())
+    }
+
+    /// One commit on `branch` over `parent` with `files` as the worktree holds them (a missing
+    /// file is removed). `None` when the tree would not change.
+    fn commit_files(
+        &self,
+        repo: &gix::Repository,
+        branch: &str,
+        parent: ObjectId,
+        files: &[String],
+        message: &str,
+    ) -> SandboxResult<Option<ObjectId>> {
+        let parent_tree = Self::tree_of(repo, parent)?;
         let parent_tree_obj = repo.find_tree(parent_tree).map_err(git_err)?;
         let (mut pipeline, index) = repo.filter_pipeline(None).map_err(git_err)?;
         let mut editor = repo.edit_tree(parent_tree).map_err(git_err)?;
@@ -528,16 +569,7 @@ impl OfficeRepo {
         }
         let tree = editor.write().map_err(git_err)?.detach();
         if tree == parent_tree {
-            if Self::tip(&repo, &branch)?.is_none() {
-                repo.reference(
-                    format!("refs/heads/{branch}").as_str(),
-                    parent,
-                    PreviousValue::MustNotExist,
-                    "ai-office: task branch",
-                )
-                .map_err(git_err)?;
-            }
-            return Ok(parent.to_string());
+            return Ok(None);
         }
         let time = signature_time();
         let sig = gix::actor::SignatureRef {
@@ -555,7 +587,7 @@ impl OfficeRepo {
                 [parent],
             )
             .map_err(git_err)?;
-        Ok(commit.to_string())
+        Ok(Some(commit.detach()))
     }
 
     /// Lands `ai-office/task-<seq>` on the integration branch after QA (fast-forward when the
@@ -678,6 +710,34 @@ impl OfficeRepo {
         let tip = Self::tip(&repo, &self.integration_branch())?
             .ok_or_else(|| SandboxError::Git("the integration branch is missing".into()))?;
         Ok(Self::tree_of(&repo, tip)?.to_string())
+    }
+
+    /// Files that differ between the commit the project started from and the integration
+    /// branch tip, with both sides' bytes (Delivered "Review the diff"). Returns the base commit.
+    pub fn integration_changes(&self) -> SandboxResult<(String, Vec<ChangedFile>)> {
+        let repo = self.open()?;
+        let base = Self::flatten(&repo, self.base_tree(&repo)?)?;
+        let tip = Self::tip(&repo, &self.integration_branch())?
+            .ok_or_else(|| SandboxError::Git("the integration branch is missing".into()))?;
+        let head = Self::flatten(&repo, Self::tree_of(&repo, tip)?)?;
+        let mut paths: Vec<&String> = base
+            .iter()
+            .filter(|(p, id)| head.get(*p) != Some(*id))
+            .map(|(p, _)| p)
+            .chain(head.keys().filter(|p| !base.contains_key(*p)))
+            .collect();
+        paths.sort();
+        paths.dedup();
+        let read = |id: &ObjectId| repo.find_object(*id).ok().map(|o| o.detach().data);
+        let files = paths
+            .into_iter()
+            .map(|p| ChangedFile {
+                path: p.clone(),
+                old: base.get(p).and_then(read),
+                new: head.get(p).and_then(read),
+            })
+            .collect();
+        Ok((self.base_commit.to_string(), files))
     }
 
     /// Tip of a branch in the user's repository (tests: "`main` never moves").
