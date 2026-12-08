@@ -18,11 +18,27 @@
         "height": 900,
         "minWidth": 960,
         "minHeight": 600,
-        "center": true
+        "center": true,
+        "backgroundColor": "#F4F3EF"
       }
     ],
     "security": {
-      "csp": null
+      "csp": {
+        "default-src": "'self'",
+        "connect-src": "'self' ipc: http://ipc.localhost ws://127.0.0.1:*",
+        "worker-src": "'self'",
+        "style-src": "'self' 'unsafe-inline'",
+        "img-src": "'self' data:",
+        "font-src": "'self'"
+      },
+      "devCsp": {
+        "default-src": "'self'",
+        "connect-src": "'self' ipc: http://ipc.localhost ws://127.0.0.1:* http://localhost:1420 ws://localhost:1420",
+        "worker-src": "'self'",
+        "style-src": "'self' 'unsafe-inline'",
+        "img-src": "'self' data:",
+        "font-src": "'self'"
+      }
     }
   },
   "bundle": {

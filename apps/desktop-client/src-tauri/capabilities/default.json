@@ -1,10 +1,19 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Capability for the main window",
-  "windows": ["main"],
+  "description": "The main window: the shell's own commands, the folder and file pickers, notifications, revealing a folder and opening web links. No file-system, shell or HTTP plugins.",
+  "windows": [
+    "main"
+  ],
   "permissions": [
     "core:default",
-    "opener:default"
+    "allow-daemon-endpoint",
+    "allow-save-text-file",
+    "allow-quit-service",
+    "allow-report-office-state",
+    "dialog:allow-open",
+    "notification:default",
+    "opener:allow-open-url",
+    "opener:allow-reveal-item-in-dir"
   ]
 }

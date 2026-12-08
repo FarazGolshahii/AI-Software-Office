@@ -17,6 +17,8 @@ commands:
                   (`--out <dir>` to write elsewhere; tool-ast needs WASI_SDK_PATH)
   extract-icons   generate apps/desktop-client/src/design/icons.ts from design/DS-Icons.dc.html
   gen-ts          export the protocol's TypeScript types and parity fixtures, write protocol/index.ts
+  sidecar         build office-daemon (release) and stage it as the desktop app's sidecar in
+                  apps/desktop-client/src-tauri/binaries/, as `pnpm tauri:bundle` expects
 ";
 
 fn main() -> ExitCode {
@@ -25,6 +27,7 @@ fn main() -> ExitCode {
         Some("build-wasm") => build_wasm(),
         Some("extract-icons") => icons::extract(&workspace_root()),
         Some("gen-ts") => gen_ts(),
+        Some("sidecar") => sidecar(),
         Some("help" | "-h" | "--help") | None => {
             print!("{HELP}");
             Ok(())
@@ -79,6 +82,42 @@ fn gen_ts() -> Result<(), String> {
         "gen-ts: {} types re-exported from protocol/index.ts",
         files.len()
     );
+    Ok(())
+}
+
+/// Builds the daemon in release and copies it to `src-tauri/binaries/office-daemon-<triple>`,
+/// the name Tauri's `bundle.externalBin` looks for (`tauri.bundle.conf.json`, plan P2.1).
+fn sidecar() -> Result<(), String> {
+    let root = workspace_root();
+    let cargo = env::var("CARGO").unwrap_or_else(|_| "cargo".to_owned());
+    let status = Command::new(&cargo)
+        .args(["build", "--release", "-p", "office-daemon"])
+        .current_dir(&root)
+        .status()
+        .map_err(|e| format!("could not run cargo: {e}"))?;
+    if !status.success() {
+        return Err(format!("building office-daemon failed ({status})"));
+    }
+    let host = Command::new(env::var("RUSTC").unwrap_or_else(|_| "rustc".to_owned()))
+        .arg("-vV")
+        .output()
+        .map_err(|e| format!("could not run rustc: {e}"))?;
+    let host = String::from_utf8_lossy(&host.stdout)
+        .lines()
+        .find_map(|line| line.strip_prefix("host: ").map(str::to_owned))
+        .ok_or("rustc -vV printed no host triple")?;
+    let exe = if cfg!(windows) { ".exe" } else { "" };
+    let built = env::var_os("CARGO_TARGET_DIR")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| root.join("target"))
+        .join("release")
+        .join(format!("office-daemon{exe}"));
+    let dir = root.join("apps/desktop-client/src-tauri/binaries");
+    std::fs::create_dir_all(&dir).map_err(|e| format!("{}: {e}", dir.display()))?;
+    let staged = dir.join(format!("office-daemon-{host}{exe}"));
+    std::fs::copy(&built, &staged)
+        .map_err(|e| format!("copy {} → {}: {e}", built.display(), staged.display()))?;
+    println!("sidecar: {}", staged.display());
     Ok(())
 }
 

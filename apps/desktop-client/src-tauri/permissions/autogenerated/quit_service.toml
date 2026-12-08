@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-quit-service"
+description = "Enables the quit_service command without any pre-configured scope."
+commands.allow = ["quit_service"]
+
+[[permission]]
+identifier = "deny-quit-service"
+description = "Denies the quit_service command without any pre-configured scope."
+commands.deny = ["quit_service"]
