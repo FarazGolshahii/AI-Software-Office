@@ -9,11 +9,12 @@
     "dev": "vite",
     "build": "vite build",
     "serve": "vite preview",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p e2e/tsconfig.json",
     "test": "vitest run",
     "tauri": "tauri",
     "tauri:bundle": "cargo xtask sidecar && tauri build --config src-tauri/tauri.bundle.conf.json",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:ui": "playwright test"
   },
   "dependencies": {
     "@codemirror/lang-css": "^6.3.1",
