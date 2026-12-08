@@ -1,0 +1,233 @@
+/* Team workflow graph (Workflow artboard). */
+
+.flow-valid {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--radius-full);
+  background: var(--surface-muted);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.flow-valid[data-state='valid'] {
+  background: var(--idle-tint);
+  color: var(--idle-ink);
+}
+.flow-valid[data-state='invalid'] {
+  background: var(--error-tint);
+  color: var(--error-ink);
+}
+.flow-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+.flow-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.flow-focus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 10px 12px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--action-border);
+  font-size: 13px;
+  line-height: 19px;
+}
+.flow-focus__text {
+  flex: 1 1 420px;
+  min-width: 0;
+  color: var(--ink-secondary);
+}
+.flow-focus__text strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.flow-scroll {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  overflow-x: auto;
+}
+.flow-scroll:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+.flow-canvas {
+  position: relative;
+}
+.flow-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+}
+.flow-edge {
+  transition: opacity 120ms ease;
+}
+.flow-edge[data-dim='true'],
+.flow-caption[data-dim='true'] {
+  opacity: 0.18;
+}
+.flow-edge__line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.flow-edge--handoff .flow-edge__line {
+  stroke: var(--ink-secondary);
+}
+.flow-edge--rework .flow-edge__line {
+  stroke: var(--border-control);
+  stroke-dasharray: 6 6;
+}
+.flow-edge--consult .flow-edge__line {
+  stroke: var(--action);
+  stroke-width: 2.5;
+  stroke-dasharray: 0.1 6;
+}
+.flow-edge__hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 12;
+  pointer-events: stroke;
+}
+.flow-edge:hover .flow-edge__line {
+  stroke-width: 3;
+}
+.flow-caption {
+  position: absolute;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+.flow-caption--consult {
+  color: var(--action-ink);
+}
+.flow-node {
+  position: absolute;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink);
+  transition: opacity 120ms ease;
+}
+.flow-node b {
+  font-weight: 600;
+}
+.flow-node[data-dim='true'] {
+  opacity: 0.45;
+}
+.flow-node--agent {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  cursor: pointer;
+}
+.flow-node--agent:hover {
+  border-color: var(--border-control);
+}
+.flow-node--agent[aria-pressed='true'] {
+  border-color: var(--action);
+  box-shadow: 0 0 0 3px var(--action-subtle);
+}
+.flow-node--agent:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+.flow-node--agent[data-benched='true'] {
+  border-style: dashed;
+  background: var(--surface-subtle);
+}
+.flow-node__sub {
+  color: var(--ink-muted);
+}
+.flow-node--brief {
+  background: var(--decision-subtle);
+  border: 1px solid var(--decision-border);
+}
+.flow-node--done {
+  background: var(--idle-tint);
+  border: 1px solid color-mix(in srgb, var(--idle) 45%, var(--idle-tint));
+}
+.flow-node--gate {
+  padding: 0;
+  border-radius: 0;
+  background: var(--decision);
+  color: #ffffff;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  font-size: 12.5px;
+  line-height: 16px;
+  font-weight: 600;
+}
+.flow-gate-caption {
+  position: absolute;
+  text-align: center;
+  font-size: 11.5px;
+  line-height: 14px;
+  font-weight: 500;
+  color: var(--decision-ink);
+}
+.flow-lane {
+  position: absolute;
+  box-sizing: border-box;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--tint-navy) 6%, var(--surface));
+  border: 1px dashed color-mix(in srgb, var(--tint-navy) 24%, var(--surface));
+}
+.flow-lane__text {
+  position: absolute;
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.flow-lane__text b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.flow-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 12px;
+}
+.flow-note {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--ink-secondary);
+}
+.flow-note strong {
+  color: var(--ink);
+  font-weight: 600;
+}
