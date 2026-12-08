@@ -1,0 +1,357 @@
+/* Approval gate (Approval-Gate artboard): a violet header, document tabs and the decision aside. */
+
+.gate-page {
+  padding-bottom: 28px;
+}
+.gate-muted {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--ink-secondary);
+}
+.gate-key {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Header */
+.gate-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--decision-border);
+  border-radius: var(--radius-xl);
+}
+.gate-head[data-state='approved'],
+.gate-head[data-state='pending'] {
+  border-color: var(--border);
+}
+.gate-head__gem {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-lg);
+  background: var(--decision-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gate-head__gem path {
+  fill: var(--decision);
+}
+.gate-head[data-state='pending'] .gate-head__gem {
+  background: var(--surface-muted);
+}
+.gate-head[data-state='pending'] .gate-head__gem path {
+  fill: var(--border-control);
+}
+.gate-head[data-state='approved'] .gate-head__gem {
+  background: var(--idle-tint);
+}
+.gate-head[data-state='approved'] .gate-head__gem path {
+  fill: none;
+  stroke: var(--idle-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gate-head__text {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+.gate-overline {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--decision-ink);
+}
+.gate-head[data-state='approved'] .gate-overline {
+  color: var(--idle-ink);
+}
+.gate-head[data-state='pending'] .gate-overline {
+  color: var(--ink-muted);
+}
+.gate-title {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+}
+.gate-why {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--ink-secondary);
+}
+.gate-stats {
+  flex: none;
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 2px 14px;
+  font-size: 12.5px;
+}
+.gate-stats dt {
+  color: var(--ink-secondary);
+}
+.gate-stats dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Body */
+.gate-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+}
+.gate-docs {
+  flex: 999 1 620px;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  display: flex;
+  flex-direction: column;
+}
+.gate-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.gate-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 8px 10px 9px;
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.gate-tab:hover .gate-tab__name {
+  color: var(--ink);
+}
+.gate-tab[aria-selected='true'] {
+  border-bottom-color: var(--decision);
+}
+.gate-tab:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-xs) var(--radius-xs) 0 0;
+}
+.gate-tab__name {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+.gate-tab[aria-selected='true'] .gate-tab__name {
+  font-weight: 600;
+  color: var(--ink);
+}
+.gate-tab__by {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+.gate-panel {
+  padding: 14px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.gate-panel:focus-visible {
+  outline: none;
+  box-shadow: inset var(--focus-ring);
+}
+.gate-panel__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.gate-panel__path {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  word-break: break-all;
+}
+.gate-link {
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.gate-panel__body {
+  max-width: 760px;
+  min-width: 0;
+}
+.gate-empty {
+  padding: 36px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  color: var(--ink-secondary);
+}
+.gate-empty__title {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.gate-inputs {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+/* Aside */
+.gate-aside {
+  flex: 1 1 320px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.gate-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gate-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+}
+.gate-checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gate-checks li {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 19px;
+}
+.gate-checks svg {
+  flex: none;
+  margin-top: 2px;
+}
+.gate-checks circle {
+  fill: var(--idle-tint);
+}
+.gate-checks path {
+  fill: none;
+  stroke: var(--idle-ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gate-checks li[data-passed='false'] circle {
+  fill: var(--waiting-tint);
+}
+.gate-checks li[data-passed='false'] path {
+  stroke: var(--waiting-ink);
+  stroke-width: 1.8;
+}
+.gate-unlock {
+  display: flex;
+  gap: 10px;
+}
+.gate-unlock__text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.gate-unlock__who {
+  font-size: 13px;
+  font-weight: 600;
+}
+.gate-unlock__who span {
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+.gate-unlock__tasks {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--ink-secondary);
+}
+.gate-unlock--gate {
+  align-items: center;
+}
+.gate-unlock__gem {
+  flex: none;
+  width: 28px;
+  display: flex;
+  justify-content: center;
+}
+.gate-unlock__gem path {
+  fill: var(--decision);
+}
+.gate-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+.gate-note {
+  height: auto;
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 19px;
+  resize: vertical;
+}
+.gate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.gate-actions .btn {
+  flex: 1 1 auto;
+}
+.gate-check-icon path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gate-fine {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--ink-muted);
+}
