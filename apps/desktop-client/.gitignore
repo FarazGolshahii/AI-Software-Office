@@ -1,2 +1,4 @@
 node_modules
 dist
+# TypeScript's build info for the composite tsconfig.node.json
+*.tsbuildinfo
