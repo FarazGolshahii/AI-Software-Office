@@ -4,7 +4,8 @@
 //! 2. The first frame must be `Hello{token}` within 5 s; otherwise close 4001 (4002 for a
 //!    protocol the daemon does not speak).
 //! 3. `Welcome`, then either the missed events (a gap of at most 500) or a fresh
-//!    `OfficeSnapshot`.
+//!    `OfficeSnapshot` with what the agents have streamed lately (token chunks are never
+//!    replayed), so a page that opens mid-turn shows the live reasoning and code at once.
 //! 4. Live events go out in 1/60 s micro-batches (TC-WIRE-03): at most 60 frames a second per
 //!    connection, adjacent token chunks of the same stream merged. Commands are answered with
 //!    a `CommandAck` to this connection only.
@@ -128,6 +129,19 @@ fn relevant(envelope: &Envelope, follow: Option<&str>) -> bool {
     envelope.project_id.is_none() || envelope.project_id.as_deref() == follow
 }
 
+/// Does a live envelope go out to a client that holds everything up to `high_water`? Events
+/// that clear an agent's streams always do: the streams the client got were cut when this feed
+/// began, so it needs each one that came later, even when its snapshot or replay already has
+/// the event itself (the client applies that once and clears its buffers again).
+fn forward(envelope: &Envelope, follow: Option<&str>, high_water: u64) -> bool {
+    let clears_streams = match &envelope.event {
+        ServerEvent::TurnStarted { .. } => true,
+        ServerEvent::AgentUpdated { agent } => agent.dismissed_at.is_some(),
+        _ => false,
+    };
+    relevant(envelope, follow) && (envelope.seq == 0 || envelope.seq > high_water || clears_streams)
+}
+
 /// Adds an envelope to the pending micro-batch, merging it into the previous token chunk of
 /// the same stream.
 fn push(pending: &mut Vec<Envelope>, envelope: Envelope) {
@@ -208,8 +222,9 @@ async fn connection(socket: WebSocket, state: Arc<ServerState>) {
     tracing::info!("{client} connected ({session_id})");
     let mut follow = project_id.or_else(|| state.engine.active_project());
 
-    // Subscribe before looking back, so nothing falls between the two.
-    let mut live = state.bus.subscribe();
+    // Subscribe before looking back, so nothing falls between the two. The agents' recent tokens
+    // are taken at the same instant: each chunk reaches the client once, in them or live.
+    let (mut live, streams) = state.bus.subscribe_with_streams(follow.as_deref());
     let replay = match last_seen_seq {
         Some(seen) => state.bus.replay(follow.as_deref(), seen).await,
         None => None,
@@ -244,7 +259,7 @@ async fn connection(socket: WebSocket, state: Arc<ServerState>) {
                 }
             }
         }
-        None => match snapshot_frame(&state, follow.as_deref()).await {
+        None => match snapshot_frame(&state, follow.as_deref(), streams).await {
             Some((frame, last_seq)) => {
                 high_water = last_seq;
                 let Some(m) = wire(&frame, encoding) else {
@@ -297,7 +312,10 @@ async fn connection(socket: WebSocket, state: Arc<ServerState>) {
                     Some(Ok(ClientFrame::Follow { project_id })) => {
                         pending.clear();
                         follow = Some(project_id);
-                        match snapshot_frame(&state, follow.as_deref()).await {
+                        // A fresh feed, cut at the same instant as the new project's streams.
+                        let (feed, streams) = state.bus.subscribe_with_streams(follow.as_deref());
+                        live = feed;
+                        match snapshot_frame(&state, follow.as_deref(), streams).await {
                             Some((frame, last_seq)) => {
                                 high_water = last_seq;
                                 if let Some(m) = wire(&frame, encoding)
@@ -328,7 +346,7 @@ async fn connection(socket: WebSocket, state: Arc<ServerState>) {
             }
             event = live.recv() => match event {
                 Ok(envelope) => {
-                    if relevant(&envelope, follow.as_deref()) && (envelope.seq == 0 || envelope.seq > high_water) {
+                    if forward(&envelope, follow.as_deref(), high_water) {
                         high_water = high_water.max(envelope.seq);
                         push(&mut pending, (*envelope).clone());
                     }
@@ -337,7 +355,9 @@ async fn connection(socket: WebSocket, state: Arc<ServerState>) {
                     // Too slow to keep up: start over from a snapshot.
                     tracing::warn!("{session_id} fell {missed} events behind; sending a snapshot");
                     pending.clear();
-                    match snapshot_frame(&state, follow.as_deref()).await {
+                    let (feed, streams) = state.bus.subscribe_with_streams(follow.as_deref());
+                    live = feed;
+                    match snapshot_frame(&state, follow.as_deref(), streams).await {
                         Some((frame, last_seq)) => {
                             high_water = last_seq;
                             if let Some(m) = wire(&frame, encoding)
@@ -399,10 +419,15 @@ async fn flush(
     }
 }
 
-/// A fresh `OfficeSnapshot` envelope and the sequence it reflects.
-async fn snapshot_frame(state: &ServerState, project: Option<&str>) -> Option<(ServerFrame, u64)> {
+/// A fresh `OfficeSnapshot` envelope, carrying `streams`, and the sequence it reflects.
+async fn snapshot_frame(
+    state: &ServerState,
+    project: Option<&str>,
+    streams: Vec<AgentStreams>,
+) -> Option<(ServerFrame, u64)> {
     match state.engine.snapshot(project).await {
-        Ok(snapshot) => {
+        Ok(mut snapshot) => {
+            snapshot.streams = Some(streams);
             let last_seq = snapshot.last_seq;
             let envelope = Envelope::new(
                 0,
@@ -452,6 +477,31 @@ mod tests {
             panic!()
         };
         assert_eq!(delta_text, "fn main");
+    }
+
+    #[test]
+    fn events_that_clear_streams_go_out_even_when_the_client_has_them() {
+        let project = Some("prj_a");
+        let at =
+            |seq: u64, event: ServerEvent| Envelope::new(seq, project.map(str::to_owned), 0, event);
+        let turn = || ServerEvent::TurnStarted {
+            turn: samples::turn(),
+        };
+        let mut agent = samples::agent();
+        let renamed = ServerEvent::AgentUpdated {
+            agent: agent.clone(),
+        };
+        agent.dismissed_at = Some(1);
+        let dismissed = ServerEvent::AgentUpdated { agent };
+
+        // Up to seq 40 the client has it all, from its snapshot or replay.
+        assert!(!forward(&at(40, renamed.clone()), project, 40));
+        assert!(forward(&at(41, renamed), project, 40));
+        assert!(forward(&at(39, turn()), project, 40));
+        assert!(forward(&at(40, dismissed), project, 40));
+        assert!(forward(&chunk("kai", "x"), project, 40));
+        // Never another project's.
+        assert!(!forward(&at(39, turn()), Some("prj_b"), 40));
     }
 
     #[test]

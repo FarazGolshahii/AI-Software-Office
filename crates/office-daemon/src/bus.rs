@@ -4,15 +4,18 @@
 //! persister task drains the queue in order: durable events are appended to the `events` table
 //! in one transaction per batch (which assigns their global `seq`), ephemeral ones (token
 //! chunks, status ticks) get `seq = 0`. Each envelope is then remembered in its project's
-//! replay ring (500) and broadcast to connections, in exactly the order the engine emitted.
+//! replay ring (500), followed by the agents' stream tails ([`StreamTails`]) and broadcast to
+//! connections, in exactly the order the engine emitted.
 
 use std::collections::{HashMap, VecDeque};
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Mutex, PoisonError};
 
 use office_db::Db;
 use office_engine::EventSink;
 use office_protocol::*;
 use tokio::sync::{broadcast, mpsc, oneshot};
+
+use crate::tails::StreamTails;
 
 /// Events kept in memory per project for reconnects (TC-WIRE-01/02).
 pub const RING_SIZE: usize = 500;
@@ -45,9 +48,18 @@ struct Shared {
     ring_size: usize,
     /// Highest `seq` in the database when the bus started; older events live only there.
     boot_seq: u64,
+    /// What the agents' live streams hold. Updated and broadcast under one lock, so whoever
+    /// subscribes under it gets every token chunk exactly once: in the tails or live.
+    tails: Mutex<StreamTails>,
 }
 
 impl Shared {
+    fn publish(&self, envelope: Envelope) {
+        let mut tails = self.tails.lock().unwrap_or_else(PoisonError::into_inner);
+        tails.apply(&envelope);
+        let _ = self.live.send(Arc::new(envelope));
+    }
+
     fn remember(&self, envelope: &Envelope) {
         if let Ok(mut rings) = self.rings.lock() {
             let ring = rings.entry(envelope.project_id.clone()).or_default();
@@ -83,6 +95,7 @@ impl EventBus {
             rings: Mutex::new(HashMap::new()),
             ring_size,
             boot_seq,
+            tails: Mutex::new(StreamTails::default()),
         });
         tokio::spawn(persist(shared.clone(), db.clone(), rx));
         Arc::new(EventBus { queue, shared, db })
@@ -91,6 +104,25 @@ impl EventBus {
     /// A live feed of every envelope from now on, in emit order.
     pub fn subscribe(&self) -> broadcast::Receiver<Arc<Envelope>> {
         self.shared.live.subscribe()
+    }
+
+    /// A live feed from now on, plus what the agents of `project` have streamed until now: taken
+    /// at the same instant, so each token chunk is in exactly one of the two.
+    pub fn subscribe_with_streams(
+        &self,
+        project: Option<&str>,
+    ) -> (broadcast::Receiver<Arc<Envelope>>, Vec<AgentStreams>) {
+        let tails = self
+            .shared
+            .tails
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner);
+        (self.shared.live.subscribe(), tails.agents(project))
+    }
+
+    /// What the agents of `project` have streamed until now (tests, diagnostics).
+    pub fn streams(&self, project: Option<&str>) -> Vec<AgentStreams> {
+        self.subscribe_with_streams(project).1
     }
 
     /// Waits until every event emitted so far is persisted and broadcast.
@@ -215,7 +247,7 @@ async fn persist(shared: Arc<Shared>, db: Db, mut rx: mpsc::UnboundedReceiver<Ms
                     if seq > 0 {
                         shared.remember(&envelope);
                     }
-                    let _ = shared.live.send(Arc::new(envelope));
+                    shared.publish(envelope);
                 }
                 Msg::Flush(done) => {
                     let _ = done.send(());
@@ -340,5 +372,52 @@ mod tests {
                 .unwrap()
                 .is_empty()
         );
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_subscriber_gets_every_token_chunk_once_in_the_tails_or_live() {
+        let dir = tempfile::tempdir().unwrap();
+        let db = Db::open(dir.path().join("office.db")).unwrap();
+        let bus = EventBus::start(db).await;
+        const LINES: usize = 3_000;
+        let emitter = {
+            let bus = bus.clone();
+            tokio::spawn(async move {
+                for n in 0..LINES {
+                    bus.emit(
+                        Some("prj_1"),
+                        "agt_1",
+                        ServerEvent::TokenStreamChunk {
+                            agent_id: "agt_1".into(),
+                            task_id: Some("tsk_1".into()),
+                            stream_type: StreamType::Code,
+                            delta_text: format!("{n}\n"),
+                            path: Some("a.ts".into()),
+                        },
+                    );
+                    if n % 100 == 0 {
+                        tokio::task::yield_now().await;
+                    }
+                }
+            })
+        };
+        // Somewhere in the middle of the stream.
+        tokio::task::yield_now().await;
+        let (mut live, streams) = bus.subscribe_with_streams(Some("prj_1"));
+        emitter.await.unwrap();
+        bus.flush().await;
+
+        let held = streams.first().map(|a| a.code[0].clone());
+        let first = held.as_ref().map_or(0, |t| t.first_line as usize);
+        let mut text = held.map(|t| t.text).unwrap_or_default();
+        while let Ok(e) = live.try_recv() {
+            if let ServerEvent::TokenStreamChunk { delta_text, .. } = &e.event {
+                text.push_str(delta_text);
+            }
+        }
+        let expected: String = (first..LINES).map(|n| format!("{n}\n")).collect();
+        assert_eq!(text, expected, "every line once, from the tail's first");
+        assert!(bus.streams(Some("prj_1"))[0].code[0].text.len() <= crate::tails::TAIL_BYTES);
+        assert!(bus.streams(Some("prj_other")).is_empty());
     }
 }
