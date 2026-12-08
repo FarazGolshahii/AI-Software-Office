@@ -340,6 +340,72 @@ fn ledger_alerts_approvals_events_and_wiki() {
 }
 
 #[test]
+fn library_readers_are_each_agents_latest_read_per_document() {
+    let (_dir, db) = open();
+    let (project, kai, omar) = seed(&db);
+    let mut api = samples::wiki_doc();
+    api.project_id = project.id.clone();
+    api.owner_agent_id = Some(omar.id.clone());
+    let mut arch = api.clone();
+    arch.id = "doc_arch".into();
+    arch.path = "docs/ARCHITECTURE.md".into();
+    let (a, b, k, o) = (api.clone(), arch.clone(), kai.id.clone(), omar.id.clone());
+    db.write_blocking(move |tx| {
+        wiki::upsert_doc(tx, &a)?;
+        wiki::upsert_doc(tx, &b)?;
+        wiki::record_read(tx, &a.id, &k, "Task start · TSK-111", 100)?;
+        wiki::record_read(tx, &a.id, &o, "Blueprint input", 200)?;
+        wiki::record_read(tx, &b.id, &k, "Task start · TSK-111", 150)?;
+        wiki::record_read(tx, &a.id, &k, "Consult: is task.status an enum?", 300)?;
+        Ok(())
+    })
+    .unwrap();
+    let read = |per_doc: u32, limit: u32| {
+        let pid = project.id.clone();
+        db.read_blocking(move |c| wiki::project_readers(c, &pid, per_doc, limit))
+            .unwrap()
+            .into_iter()
+            .map(|r| (r.doc_id, r.agent_id, r.reason, r.at))
+            .collect::<Vec<_>>()
+    };
+    // Kai's earlier read of the API contracts gives way to his latest one.
+    assert_eq!(
+        read(8, 100),
+        vec![
+            (
+                api.id.clone(),
+                kai.id.clone(),
+                "Consult: is task.status an enum?".to_owned(),
+                300
+            ),
+            (
+                api.id.clone(),
+                omar.id.clone(),
+                "Blueprint input".to_owned(),
+                200
+            ),
+            (
+                arch.id.clone(),
+                kai.id.clone(),
+                "Task start · TSK-111".to_owned(),
+                150
+            ),
+        ]
+    );
+    // At most `per_doc` readers of each document, and `limit` in all.
+    let ats = |rows: Vec<(String, String, String, i64)>| {
+        rows.into_iter().map(|r| r.3).collect::<Vec<_>>()
+    };
+    assert_eq!(ats(read(1, 100)), vec![300, 150]);
+    assert_eq!(ats(read(8, 2)), vec![300, 200]);
+    // Other projects' documents stay out.
+    let none = db
+        .read_blocking(|c| wiki::project_readers(c, "prj_other", 8, 100))
+        .unwrap();
+    assert!(none.is_empty());
+}
+
+#[test]
 fn settings_policy_and_providers() {
     let (_dir, db) = open();
     let streams: u32 = db

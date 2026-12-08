@@ -18,13 +18,13 @@ use crate::runtime::{ProjectRuntime, ProjectState, StopCause};
 use crate::worker::conversation_key;
 use crate::{Engine, dag, floor, prompt};
 
-type CmdResult = Result<Option<CommandResult>, ErrorInfo>;
+pub(crate) type CmdResult = Result<Option<CommandResult>, ErrorInfo>;
 
 fn created(id: impl Into<String>) -> CmdResult {
     Ok(Some(CommandResult::Created { id: id.into() }))
 }
 
-fn db(e: office_db::DbError) -> ErrorInfo {
+pub(crate) fn db(e: office_db::DbError) -> ErrorInfo {
     e.into()
 }
 
@@ -631,6 +631,17 @@ impl Engine {
                 let state = rt.state.lock().await;
                 let report = Self::topology_report(&state, &blueprint, agent_id.as_deref());
                 Ok(Some(CommandResult::Topology { report }))
+            }
+            ClientCommand::GetTemplates {} => self.get_templates(),
+            ClientCommand::GetSettings { project_id } => self.get_settings(project_id).await,
+            ClientCommand::CheckWorkspace { path } => self.check_workspace(&path).await,
+            ClientCommand::InitGitRepo { path } => self.init_git_repo(&path).await,
+            ClientCommand::GetGateReview { task_id } => self.gate_review(&task_id).await,
+            ClientCommand::GetDeliveryReport { project_id } => {
+                self.delivery_report(&project_id).await
+            }
+            ClientCommand::GetIntegrationDiff { project_id } => {
+                self.integration_diff(&project_id).await
             }
         }
     }
@@ -1519,7 +1530,10 @@ impl Engine {
         Err(ErrorInfo::not_found(format!("agent {agent_id}")))
     }
 
-    async fn task_runtime(&self, task_id: &str) -> Result<Arc<ProjectRuntime>, ErrorInfo> {
+    pub(crate) async fn task_runtime(
+        &self,
+        task_id: &str,
+    ) -> Result<Arc<ProjectRuntime>, ErrorInfo> {
         for rt in self.runtimes() {
             if rt.state.lock().await.tasks.contains_key(task_id) {
                 return Ok(rt);
@@ -1570,12 +1584,17 @@ impl Engine {
                 self.stop_worker(&rt, agent_id, cause).await;
                 let mut state = rt.state.lock().await;
                 // Its tasks go back to the queue; leases were released with the worker (TC-DAG-03).
+                // A benched agent keeps the work queued for them (not started: backlog, ready)
+                // and picks it up when back ("Back from the bench · picks up TSK-117", Team
+                // artboard); only a dismissal hands that on.
                 let held: Vec<TaskId> = state
                     .tasks
                     .values()
                     .filter(|t| {
                         t.assigned_agent_id.as_deref() == Some(agent_id)
                             && t.status != TaskStatus::Done
+                            && (action == AgentAction::Fire
+                                || !matches!(t.status, TaskStatus::Backlog | TaskStatus::Ready))
                     })
                     .map(|t| t.id.clone())
                     .collect();
@@ -2851,66 +2870,16 @@ impl Engine {
             .map_err(db)?;
         let items = events
             .into_iter()
-            .filter(|e| {
-                !matches!(
-                    e.kind.as_str(),
-                    "TaskUpdated" | "BudgetUpdated" | "LeaseChanged" | "DocRead"
-                )
-            })
-            .map(|e| {
-                let event: Option<ServerEvent> = serde_json::from_str(&e.payload_json).ok();
-                let (summary, cost) = match event {
-                    Some(ServerEvent::TaskTransitioned {
-                        from_status,
-                        to_status,
-                        reason,
-                        ..
-                    }) => (
-                        format!(
-                            "{from_status} → {to_status}{}",
-                            reason.map(|r| format!(" ({r})")).unwrap_or_default()
-                        ),
-                        None,
-                    ),
-                    Some(ServerEvent::ActivityLogged { activity }) => (activity.text, None),
-                    Some(ServerEvent::LedgerEntry { entry }) => (
-                        format!(
-                            "{} · {} in / {} out",
-                            entry.model_id, entry.prompt_tokens, entry.completion_tokens
-                        ),
-                        Some(entry.cost_usd),
-                    ),
-                    Some(ServerEvent::HandoffDelivered { handoff }) => (
-                        format!("{} · {}", handoff.handoff_type, handoff.summary),
-                        None,
-                    ),
-                    Some(ServerEvent::TurnFinished { turn }) => (
-                        format!(
-                            "Turn {} · {} files",
-                            turn.outcome.map(|o| o.as_str()).unwrap_or("?"),
-                            turn.files.len()
-                        ),
-                        Some(turn.cost_usd),
-                    ),
-                    Some(ServerEvent::ConsultAnswered { consult }) => (
-                        format!(
-                            "Consult: {} → {}",
-                            consult.question,
-                            consult.answer.unwrap_or_default()
-                        ),
-                        Some(consult.cost_usd),
-                    ),
-                    Some(other) => (other.kind().to_owned(), None),
-                    None => (e.kind.clone(), None),
-                };
-                HistoryItem {
+            .filter_map(|e| {
+                let (summary, cost_usd) = crate::history::summarize(&e.kind, &e.payload_json)?;
+                Some(HistoryItem {
                     seq: e.seq,
                     ts: e.ts,
                     kind: e.kind,
                     actor: e.actor,
                     summary,
-                    cost_usd: cost,
-                }
+                    cost_usd,
+                })
             })
             .collect();
         Ok(Some(CommandResult::TaskHistory {

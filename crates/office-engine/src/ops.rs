@@ -295,13 +295,23 @@ impl Engine {
             tracing::warn!("cannot write the decision log");
             return;
         };
+        // Sam keeps the log, so the library names them. From the database: a caller may hold
+        // the project state.
+        let pid = rt.id.clone();
+        let sam = self
+            .db
+            .read(move |c| db_agents::list_active(c, &pid))
+            .await
+            .ok()
+            .and_then(|agents| agents.into_iter().find(|a| a.role == SCRUM_MASTER))
+            .map(|a| a.id);
         self.upsert_doc(
             rt,
             office_scrum::decision_log::PATH,
             "Decision log",
             WikiGroup::Decisions,
             true,
-            Some("sam".into()),
+            sam,
             "auto",
             "",
             &content,
@@ -557,7 +567,7 @@ impl Engine {
             if self.raise_alert(rt, spec).await.is_some() {
                 self.activity(
                     rt,
-                    "sam",
+                    &state.sam_actor(),
                     format!(
                         "warned at {:.0}% of the budget.",
                         state.settings.warn_fraction * 100.0

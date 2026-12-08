@@ -42,4 +42,4 @@ content?: string | null, source_path?: string | null, } | { "type": "ExportTeamP
 /**
  * The agent being edited, if any (excluded from the current team).
  */
-agent_id?: string | null, };
+agent_id?: string | null, } | { "type": "GetTemplates", } | { "type": "GetSettings", project_id?: string | null, } | { "type": "CheckWorkspace", path: string, } | { "type": "InitGitRepo", path: string, } | { "type": "GetGateReview", task_id: string, } | { "type": "GetDeliveryReport", project_id: string, } | { "type": "GetIntegrationDiff", project_id: string, };

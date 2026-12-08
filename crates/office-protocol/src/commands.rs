@@ -294,6 +294,34 @@ pub enum ClientCommand {
         #[ts(optional = nullable)]
         agent_id: Option<AgentId>,
     },
+    /// Role templates (hire wizard chips) and starter teams (Onboarding, Kickoff).
+    GetTemplates {},
+    /// What the Settings page shows: app settings, pricing, command policy and, for a
+    /// project, its standing permissions.
+    GetSettings {
+        #[ts(optional = nullable)]
+        project_id: Option<ProjectId>,
+    },
+    /// Onboarding step 2 and Kickoff: is this folder usable as a workspace?
+    CheckWorkspace {
+        path: String,
+    },
+    /// "Initialize Git here": a repository whose first commit holds the folder's files.
+    InitGitRepo {
+        path: String,
+    },
+    /// The approval gate page: deliverables, Sam's pre-check and what the gate unlocks.
+    GetGateReview {
+        task_id: TaskId,
+    },
+    /// The project delivered page.
+    GetDeliveryReport {
+        project_id: ProjectId,
+    },
+    /// "Review the diff": the integration branch against the commit the project started from.
+    GetIntegrationDiff {
+        project_id: ProjectId,
+    },
 }
 
 fn yes() -> bool {
@@ -334,6 +362,12 @@ impl ClientCommand {
                 | ClientCommand::GetRevisions { .. }
                 | ClientCommand::EstimateCost { .. }
                 | ClientCommand::ValidateTopology { .. }
+                | ClientCommand::GetTemplates {}
+                | ClientCommand::GetSettings { .. }
+                | ClientCommand::CheckWorkspace { .. }
+                | ClientCommand::GetGateReview { .. }
+                | ClientCommand::GetDeliveryReport { .. }
+                | ClientCommand::GetIntegrationDiff { .. }
         )
     }
 }

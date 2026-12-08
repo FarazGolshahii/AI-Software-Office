@@ -134,6 +134,20 @@
         "task_id": "tsk_01jdtask1110000000000000000"
       }
     ],
+    "doc_readers": [
+      {
+        "agent_id": "agt_01jdkai00000000000000000000",
+        "at": 1764511750000,
+        "doc_id": "doc_01jdapi000000000000000000",
+        "reason": "Consult: is task.status an enum?"
+      },
+      {
+        "agent_id": "agt_01jdravi0000000000000000000",
+        "at": 1764511605000,
+        "doc_id": "doc_01jdapi000000000000000000",
+        "reason": "Task start · TSK-109"
+      }
+    ],
     "docs": [
       {
         "current_rev": "v3 draft",
@@ -300,6 +314,32 @@
       "snapshot_each_turn": true,
       "warn_fraction": 0.8
     },
+    "streams": [
+      {
+        "active_path": "src/web/board/TaskBoard.tsx",
+        "agent_id": "agt_01jdkai00000000000000000000",
+        "code": [
+          {
+            "first_line": 0,
+            "path": "src/web/board/boardSlice.ts",
+            "task_id": "tsk_01jdtask1110000000000000000",
+            "text": "export const boardSlice = createSlice({\n  name: 'board',\n"
+          },
+          {
+            "first_line": 8,
+            "path": "src/web/board/TaskBoard.tsx",
+            "task_id": "tsk_01jdtask1110000000000000000",
+            "text": "  function handleDragEnd({ active, over }: DragEndEvent) {\n    if (!over || active.id === over.id) return;\n    dispatch(moveTask({ taskId: String(active.id), to: String(over.id) }));\n  }\n\n  return (\n    <DndContext collisionDetection={closestCorners} onDragEnd={handleDragEnd}>"
+          }
+        ],
+        "thought": {
+          "first_line": 3,
+          "path": null,
+          "task_id": "tsk_01jdtask1110000000000000000",
+          "text": "Now: optimistic moveTask on drag end.\nDispatch first, then PATCH; keep the previous column for rollback.\nover can be null when the card is dropped outside a"
+        }
+      }
+    ],
     "tasks": [
       {
         "acceptance_criteria": [

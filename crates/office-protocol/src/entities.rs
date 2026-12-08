@@ -376,6 +376,17 @@ pub struct WikiRevision {
     pub created_at: i64,
 }
 
+/// "Read into context" (Library aside): an agent read a document into its context, and why.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct DocReader {
+    pub doc_id: DocId,
+    pub agent_id: AgentId,
+    /// "Task start · TSK-111", "Consult: is task.status an enum?".
+    pub reason: String,
+    pub at: i64,
+}
+
 /// One model step of an agent: a stream plus the tool calls it made.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
@@ -633,4 +644,189 @@ pub struct ToolLog {
     pub stderr: String,
     pub exit_code: Option<i32>,
     pub created_at: i64,
+}
+
+/// A starter team (Onboarding step 3, Kickoff crew).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct TeamTemplate {
+    /// `full-stack`, `core-five`, `scrum-only`, … (`CreateProject.team_preset`).
+    pub key: String,
+    pub name: String,
+    pub description: String,
+    /// Role keys in seating order.
+    pub roles: Vec<String>,
+}
+
+/// App-wide settings as stored (`app_settings`; Settings page).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct AppSettings {
+    /// 1 … 8 concurrent LLM streams.
+    pub max_active_streams: u32,
+    /// 1 … 4 concurrent build runners.
+    pub max_build_runners: u32,
+    pub subprocess_timeout_s: u32,
+    pub redact_secrets: bool,
+    pub tool_log_retention_days: u32,
+    pub keep_working_on_close: bool,
+    /// `system`, `day` or `night`.
+    pub theme: String,
+    /// Where the database, logs and templates live (`~/.virtual-office`).
+    pub data_dir: String,
+}
+
+/// What a folder offers as a workspace (`CheckWorkspace`, Onboarding step 2).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct WorkspaceCheck {
+    pub path: String,
+    pub exists: bool,
+    pub is_dir: bool,
+    /// The daemon could create and remove a file there.
+    pub writable: bool,
+    pub is_repo: bool,
+    pub has_commits: bool,
+    /// Checked-out branch.
+    pub branch: Option<String>,
+    /// Free space on the volume, in MiB.
+    pub free_mb: Option<u64>,
+    /// Top-level entries (capped at 10 000).
+    pub entries: u32,
+    /// Name of a live project that already uses this folder.
+    pub used_by: Option<String>,
+}
+
+/// One document under review at a gate.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct GateDocument {
+    /// Workspace-relative path.
+    pub path: String,
+    pub title: String,
+    pub doc_id: Option<DocId>,
+    pub author_agent_id: Option<AgentId>,
+    /// Library revision (`v2`), or `v1` for files outside the library.
+    pub rev_label: String,
+    pub updated_at: i64,
+    /// `MARKDOWN`, `CSS`, `SVG`, `IMAGE` or `TEXT`.
+    pub kind: String,
+    /// Text content; images as a `data:` URL. Capped at 256 KiB.
+    pub content: String,
+    pub truncated: bool,
+}
+
+/// One line of Sam's gate pre-check.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct GateCheck {
+    /// `false` reads "needs your call".
+    pub passed: bool,
+    pub text: String,
+}
+
+/// The approval gate page (`GetGateReview`, plan P2.7).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct GateReview {
+    pub task: Task,
+    /// The open gate approval, if the gate is waiting.
+    pub approval: Option<Approval>,
+    /// The tasks whose output is under review.
+    pub deliverables: Vec<Task>,
+    pub documents: Vec<GateDocument>,
+    pub checks: Vec<GateCheck>,
+    /// Work that starts once the gate is approved (up to the next gate).
+    pub unlocks: Vec<Task>,
+    /// Project spend so far.
+    pub spent_usd: f64,
+}
+
+/// One verified piece of work (Delivered "Verification").
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct VerificationItem {
+    pub task_id: TaskId,
+    pub key: String,
+    pub title: String,
+    pub passed: bool,
+    /// What was run, from the handoff's verification evidence.
+    pub commands: Vec<String>,
+    pub summary: String,
+}
+
+/// A file the project delivered on its integration branch.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct DeliveredFile {
+    pub path: String,
+    pub action: FileAction,
+    pub added: u32,
+    pub removed: u32,
+}
+
+/// A moment in "How it went".
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct TimelineEntry {
+    pub at: i64,
+    pub label: String,
+    /// `START`, `PHASE`, `GATE`, `REWORK` or `DELIVERED`.
+    pub kind: String,
+    /// Who did the work and where you stepped in (`Omar and Lena, 4 tasks.`); empty when
+    /// there is nothing to add.
+    #[serde(default)]
+    pub detail: String,
+}
+
+/// The delivery report (`GetDeliveryReport`, plan P2.20).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct DeliveryReport {
+    pub project: Project,
+    /// Integration branch, `ai-office/<slug>`.
+    pub branch: String,
+    pub total_cost_usd: f64,
+    /// From the start to the first QA approval whose test run passed (the business PRD's
+    /// first working build); the first build task done when no handoff carried evidence.
+    pub first_build_ms: Option<i64>,
+    pub tasks_done: u32,
+    pub tasks_total: u32,
+    /// Done work you never had to step into (no directive, question or manual move).
+    pub tasks_without_you: u32,
+    /// The done tasks you stepped into, by key (`TSK-108`), in task order.
+    pub stepped_in: Vec<String>,
+    /// User stories from the plan (build tasks when the plan names none).
+    pub user_stories: u32,
+    pub verification: Vec<VerificationItem>,
+    pub outputs: Vec<DeliveredFile>,
+    pub by_agent: Vec<AgentSpend>,
+    pub timeline: Vec<TimelineEntry>,
+    /// Open questions left in the final handoffs.
+    pub open_questions: Vec<String>,
+}
+
+/// One changed file of the integration branch, both sides (merge view).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct DiffFile {
+    pub path: String,
+    pub action: FileAction,
+    /// Content at the start of the project (`None` when added or binary).
+    pub old: Option<String>,
+    /// Content on the integration branch (`None` when deleted or binary).
+    pub new: Option<String>,
+    pub binary: bool,
+}
+
+/// "Review the diff" (`GetIntegrationDiff`).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct IntegrationDiff {
+    /// Commit the integration branch started from.
+    pub base: String,
+    pub branch: String,
+    pub files: Vec<DiffFile>,
+    /// More files changed than were sent.
+    pub truncated: bool,
 }

@@ -272,6 +272,84 @@ async fn tc_dag_03_dismissal_returns_the_task_and_releases_leases() {
     office.stop().await;
 }
 
+/// Benching hands the work in progress back to the queue but keeps the work queued for the
+/// agent, who picks it up when back (Team artboard: "Back from the bench · picks up TSK-117").
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn benching_keeps_the_queued_work_for_the_agent() {
+    let office = Office::new("full-stack").await;
+    let m = &office.mock;
+    m.on(
+        turn("Nora"),
+        plan(vec![
+            task("fe1", "Login page", "FRONTEND_DEV", "BUILD", &[]),
+            task("fe2", "Settings page", "FRONTEND_DEV", "BUILD", &[]),
+        ]),
+    );
+    m.on(turn("Kai"), MockReply::hanging());
+    office.start().await;
+    office
+        .until("Kai on the login page", |s| executing(s, "Login page"))
+        .await;
+    let kai = office.agent("Kai").await;
+    let settings = office.task("Settings page").await;
+    office
+        .cmd(ClientCommand::AssignTaskManually {
+            task_id: settings.id.clone(),
+            agent_id: kai.id.clone(),
+        })
+        .await;
+    assert!(
+        office.state(|s| executing(s, "Login page")).await,
+        "Kai keeps working while the other page waits for him"
+    );
+
+    office
+        .cmd(ClientCommand::FireOrFreezeAgent {
+            agent_id: kai.id.clone(),
+            action: AgentAction::Freeze,
+        })
+        .await;
+
+    assert!(!office.rt().has_worker(&kai.id));
+    let login = office.task("Login page").await;
+    assert_eq!(
+        login.status,
+        TaskStatus::Ready,
+        "work in progress goes back"
+    );
+    assert_eq!(login.assigned_agent_id, None);
+    let queued = office.task("Settings page").await;
+    assert_eq!(queued.status, TaskStatus::Ready);
+    assert_eq!(
+        queued.assigned_agent_id.as_deref(),
+        Some(kai.id.as_str()),
+        "the queued page waits for Kai"
+    );
+    let benched = office.agent("Kai").await;
+    assert_eq!(benched.state, AgentState::Frozen);
+    assert_eq!(benched.frozen_reason, Some(FrozenReason::Benched));
+
+    office
+        .cmd(ClientCommand::FireOrFreezeAgent {
+            agent_id: kai.id.clone(),
+            action: AgentAction::Resume,
+        })
+        .await;
+    office
+        .until("Kai back on his queued page", |s| {
+            executing(s, "Settings page")
+        })
+        .await;
+    let login = office.task("Login page").await;
+    assert_eq!(
+        login.status,
+        TaskStatus::Ready,
+        "the other page still waits"
+    );
+    assert_eq!(login.assigned_agent_id, None);
+    office.stop().await;
+}
+
 /// TC-DAG-04: a topology edit that creates a loop with no way out is refused with
 /// `ERR_CYCLIC_DEPENDENCY`; the guarded loop (QA can finish) is fine.
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
