@@ -48,6 +48,19 @@ pub struct ScriptSpend {
     pub at: Option<i64>,
 }
 
+/// What a scripted handoff carries besides its summary.
+#[derive(Debug, Clone, Default)]
+pub struct HandoffExtras {
+    /// A reviewer's findings (`QA_REJECT`).
+    pub defect: Option<DefectReport>,
+    /// What the sender ran to prove the work (the delivery report's verification).
+    pub evidence: Option<VerificationEvidence>,
+    /// Left for the next agent; the delivery report's open questions.
+    pub questions: Vec<String>,
+    /// User stories in the analyst's plan (the delivery report's cost per story).
+    pub stories: Option<u32>,
+}
+
 /// Drives one project.
 #[derive(Clone)]
 pub struct Director {
@@ -158,7 +171,7 @@ impl Director {
             }
             ids.insert(t.seq, new_id("tsk"));
         }
-        let now = now_ms();
+        let now = self.engine.now();
         let mut pending: VecDeque<Task> = tasks
             .into_iter()
             .map(|s| Task {
@@ -316,11 +329,27 @@ impl Director {
             {
                 p.current = p.steps.len().saturating_sub(1) as u32;
             }
+            // What it committed lands, as `finish_task` lands it after QA.
+            let task = state.task(&id)?.clone();
+            self.engine.land_task_branch(&rt, &state, &task).await;
             self.engine.refresh_readiness(&rt, &mut state).await;
             self.engine.refresh_phase(&rt, &mut state).await;
         }
         self.engine.emit_budget(&rt, &state).await;
         Ok(())
+    }
+
+    /// Puts a task in an agent's queue without starting it, as a planner naming its owner would
+    /// (the Kanban artboard's "Ravi · Backend · Queued").
+    pub async fn assign(&self, seq: u32, agent: &str) -> Result<(), ErrorInfo> {
+        let rt = self.runtime()?;
+        let id = self.task_id(seq).await?;
+        let agent_id = self.agent_id(agent).await?;
+        let mut state = rt.state.lock().await;
+        if let Some(t) = state.tasks.get_mut(&id) {
+            t.assigned_agent_id = Some(agent_id);
+        }
+        self.engine.save_task(&rt, &mut state, &id).await
     }
 
     pub async fn set_rework(&self, seq: u32, rework: u32) -> Result<(), ErrorInfo> {
@@ -380,12 +409,13 @@ impl Director {
             timestamp: s.at.unwrap_or_else(|| self.engine.now()),
         };
         let (e2, pid, tid, cost) = (entry.clone(), rt.id.clone(), task_id.clone(), s.usd);
+        let now = self.engine.now();
         let (id, spent, task_spent) = self
             .engine
             .db
             .write(move |tx| {
                 let id = db_money::insert_entry(tx, &e2)?;
-                let spent = db_projects::add_spent(tx, &pid, cost, now_ms())?;
+                let spent = db_projects::add_spent(tx, &pid, cost, now)?;
                 let task_spent = match &tid {
                     Some(t) => Some(db_tasks::add_spent(tx, t, cost)?),
                     None => None,
@@ -570,6 +600,37 @@ impl Director {
         Ok(doc)
     }
 
+    /// Writes a task's files into the worktree (`None`: already there, from a document beat)
+    /// and commits them on `ai-office/task-<seq>`, as an author's handoff does. They land on
+    /// the integration branch when the task is done.
+    pub async fn commit(
+        &self,
+        seq: u32,
+        files: &[(String, Option<String>)],
+        summary: &str,
+    ) -> Result<(), ErrorInfo> {
+        let rt = self.runtime()?;
+        let id = self.task_id(seq).await?;
+        let mut paths = Vec::with_capacity(files.len());
+        for (path, content) in files {
+            let rel = office_sandbox::paths::normalize(path).map_err(|e| err(e.to_string()))?;
+            if let Some(text) = content {
+                let target = rt.workdir.join(&rel);
+                if let Some(parent) = target.parent() {
+                    std::fs::create_dir_all(parent)
+                        .map_err(|e| ErrorInfo::internal(e.to_string()))?;
+                }
+                std::fs::write(&target, text).map_err(|e| ErrorInfo::internal(e.to_string()))?;
+            }
+            paths.push(rel);
+        }
+        let mut state = rt.state.lock().await;
+        self.engine
+            .commit_task_files(&rt, &mut state, &id, &paths, summary)
+            .await;
+        Ok(())
+    }
+
     /// Changes a document's status pill without a new revision ("Approved at the gate").
     pub async fn doc_status(
         &self,
@@ -605,6 +666,40 @@ impl Director {
             },
         );
         Ok(doc)
+    }
+
+    /// An agent reads a library document into its context (the Library's "Read into context"),
+    /// as a worker does at the start of a task or with `wiki_read`.
+    pub async fn read(&self, agent: &str, path: &str, reason: &str) -> Result<(), ErrorInfo> {
+        let rt = self.runtime()?;
+        let agent_id = self.agent_id(agent).await?;
+        let rel = office_sandbox::paths::normalize(path).map_err(|e| err(e.to_string()))?;
+        let (pid, p) = (rt.id.clone(), rel.clone());
+        let doc = self
+            .engine
+            .db
+            .read(move |c| office_db::wiki::doc_by_path(c, &pid, &p))
+            .await
+            .map_err(ErrorInfo::from)?
+            .ok_or_else(|| err(format!("there is no document {rel}")))?;
+        let at = self.engine.now();
+        let (did, aid, why) = (doc.id.clone(), agent_id.clone(), reason.to_owned());
+        self.engine
+            .db
+            .write(move |tx| office_db::wiki::record_read(tx, &did, &aid, &why, at))
+            .await
+            .map_err(ErrorInfo::from)?;
+        self.engine.emit(
+            Some(&rt.id),
+            &agent_id,
+            ServerEvent::DocRead {
+                doc_id: doc.id,
+                agent_id: agent_id.clone(),
+                reason: reason.to_owned(),
+                at,
+            },
+        );
+        Ok(())
     }
 
     pub async fn alert(&self, spec: AlertSpec) -> Option<Alert> {
@@ -765,7 +860,7 @@ impl Director {
         handoff_type: &str,
         condition: &str,
         summary: &str,
-        defect: Option<DefectReport>,
+        extras: HandoffExtras,
         inbox: Option<u32>,
     ) -> Result<(), ErrorInfo> {
         let rt = self.runtime()?;
@@ -788,10 +883,14 @@ impl Director {
             handoff_type: handoff_type.to_owned(),
             executive_summary: summary.to_owned(),
             artifacts_modified: Vec::new(),
-            verification_evidence: None,
-            defect_report: defect,
-            open_questions_for_next_agent: Vec::new(),
-            plan: None,
+            verification_evidence: extras.evidence,
+            defect_report: extras.defect,
+            open_questions_for_next_agent: extras.questions,
+            // Only the story count: the script inserts its tasks itself.
+            plan: extras.stories.map(|stories| ProjectPlan {
+                tasks: Vec::new(),
+                stories: Some(stories),
+            }),
         };
         let handoff = Handoff {
             id: packet.handoff_id.clone(),

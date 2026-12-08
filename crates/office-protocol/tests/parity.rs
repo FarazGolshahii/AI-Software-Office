@@ -85,7 +85,7 @@ fn every_frame_event_and_command_round_trips_and_writes_fixtures() {
     }
     assert_eq!(
         command_names.len(),
-        43,
+        50,
         "a ClientCommand variant lacks a sample: {command_names:?}"
     );
 

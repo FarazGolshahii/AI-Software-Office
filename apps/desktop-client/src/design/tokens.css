@@ -222,6 +222,13 @@
   --decision-subtle: #2a2142; /* derived, review */
   --danger-border: #4a2326; /* derived */
   --danger-wash: #1c1416; /* derived */
+  --action-border: #2f3d73; /* derived */
+  --action-wash: #182036; /* derived */
+  --decision-border: #43356b; /* derived */
+  --decision-wash: #1c1729; /* derived: decision.ink reads 7.6:1 on it */
+  --warning-border: #4d3e17; /* derived */
+  --waiting-border: #4d2e1a; /* derived */
+  --board-column: #13151a; /* derived */
   --strong: #eeeef0; /* strong buttons invert at night */
   --strong-ink: #14171d;
   --logo-bg: #2a3142; /* TopBar night */

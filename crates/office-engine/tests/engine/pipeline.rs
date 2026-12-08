@@ -122,11 +122,24 @@ async fn three_agent_pipeline_builds_tests_and_lands() {
         !office.workspace.join("src/sum.js").exists(),
         "agents never write the user's checkout"
     );
-    let integration = repo.branch_tip(&repo.integration_branch()).unwrap();
+    // Nora's PRD and, after QA, the task branch landed; the decision log went on top at
+    // delivery, so it travels with the code.
+    let (_, delivered) = repo.integration_changes().unwrap();
+    let paths: Vec<&str> = delivered.iter().map(|f| f.path.as_str()).collect();
     assert_eq!(
-        integration,
+        paths,
+        [
+            "docs/DECISION_LOG.md",
+            "docs/PRD.md",
+            "src/sum.js",
+            "test/sum.test.js"
+        ],
+        "the PRD and the task landed"
+    );
+    assert_ne!(
+        repo.branch_tip(&repo.integration_branch()).unwrap(),
         repo.branch_tip(&branch).unwrap(),
-        "QA passed, so the task branch landed"
+        "the decision log is a commit of its own"
     );
 
     // Money: five model calls on the ledger.

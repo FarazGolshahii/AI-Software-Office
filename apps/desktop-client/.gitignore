@@ -1,2 +1,7 @@
 node_modules
 dist
+# TypeScript's build info for the composite tsconfig.node.json
+*.tsbuildinfo
+# Playwright suites: results and the HTML report (baselines in e2e/**/__screenshots__ are kept)
+e2e/.results
+e2e/.report

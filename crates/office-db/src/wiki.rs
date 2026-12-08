@@ -1,6 +1,6 @@
 //! The shared library: documents, revisions and "read into context" records.
 
-use office_protocol::{DocStatusKind, WikiDoc, WikiGroup, WikiRevision};
+use office_protocol::{DocReader, DocStatusKind, WikiDoc, WikiGroup, WikiRevision};
 use rusqlite::{Connection, OptionalExtension, Row, params};
 
 use crate::sql::{bool_col, enum_col};
@@ -138,6 +138,44 @@ pub fn record_read(
         params![doc_id, agent_id, reason, at],
     )?;
     Ok(())
+}
+
+/// "Read into context" for a project's documents: per document the latest read of each agent,
+/// for the `per_doc` agents who read it last, newest first and `limit` in all.
+pub fn project_readers(
+    conn: &Connection,
+    project_id: &str,
+    per_doc: u32,
+    limit: u32,
+) -> DbResult<Vec<DocReader>> {
+    let mut stmt = conn.prepare(
+        "SELECT doc_id, agent_id, reason, at FROM (
+             SELECT doc_id, agent_id, reason, at, id,
+                    ROW_NUMBER() OVER (PARTITION BY doc_id ORDER BY at DESC, id DESC) AS nth
+             FROM (
+                 SELECT r.doc_id, r.agent_id, r.reason, r.at, r.id,
+                        ROW_NUMBER() OVER (PARTITION BY r.doc_id, r.agent_id ORDER BY r.at DESC, r.id DESC) AS latest
+                 FROM doc_reads r JOIN wiki_docs d ON d.id = r.doc_id
+                 WHERE d.project_id = ?1
+             )
+             WHERE latest = 1
+         )
+         WHERE nth <= ?2
+         ORDER BY at DESC, id DESC
+         LIMIT ?3",
+    )?;
+    let rows = stmt.query_map(
+        params![project_id, i64::from(per_doc), i64::from(limit)],
+        |r| {
+            Ok(DocReader {
+                doc_id: r.get(0)?,
+                agent_id: r.get(1)?,
+                reason: r.get(2)?,
+                at: r.get(3)?,
+            })
+        },
+    )?;
+    Ok(rows.collect::<Result<_, _>>()?)
 }
 
 /// Recent readers of a document: (agent id, reason, at), newest first.

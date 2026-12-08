@@ -1,0 +1,428 @@
+/* App shell (DS-Layout "App shell", TopBar artboard): a 56 px top bar that wraps when narrow,
+   an inline connection banner under it, the page, and the overlay layer. */
+
+:root,
+:root[data-theme='day'] {
+  --topbar-bg: #ffffff;
+  --topbar-btn-bg: #ffffff;
+}
+:root[data-theme='night'] {
+  --topbar-bg: #14171d;
+  --topbar-btn-bg: #1a1e26;
+}
+
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: -60px;
+  z-index: 120;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--strong);
+  color: var(--strong-ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: top var(--motion-fast) var(--ease-standard);
+}
+.skip-link:focus {
+  top: 8px;
+}
+
+.shell__main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  outline: none;
+}
+
+/* ---------- Top bar ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  min-height: var(--topbar-h);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  padding: 8px 16px;
+  background: var(--topbar-bg);
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.topbar__logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+}
+
+.topbar__mark {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--logo-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.topbar__name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.topbar__sep {
+  width: 1px;
+  height: 24px;
+  background: var(--border);
+}
+
+.topbar__project {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  margin-left: -4px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 0;
+  transition: background var(--motion-fast) var(--ease-standard);
+}
+.topbar__project:hover {
+  background: var(--surface-subtle);
+}
+.topbar__project-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 16px;
+  min-width: 0;
+}
+.topbar__project-name {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 300px;
+}
+.topbar__project-sub {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.topbar__project svg {
+  flex: none;
+  color: var(--ink-muted);
+}
+
+.topbar__nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+
+.topbar__tab {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 13.5px;
+  white-space: nowrap;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  transition:
+    background var(--motion-fast) var(--ease-standard),
+    color var(--motion-fast) var(--ease-standard);
+}
+.topbar__tab:hover {
+  color: var(--ink);
+  background: var(--surface-subtle);
+}
+.topbar__tab[aria-current='page'] {
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--surface-muted);
+}
+
+.topbar__spacer {
+  flex: 1 1 0px;
+}
+
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.topbar__icon {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--topbar-btn-bg);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--motion-fast) var(--ease-standard);
+}
+.topbar__icon:hover,
+.topbar__btn:hover {
+  background: var(--surface-subtle);
+}
+.topbar__icon[aria-pressed='true'],
+.topbar__icon[aria-expanded='true'] {
+  background: var(--surface-muted);
+}
+.topbar__icon:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.topbar__badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  border: 2px solid var(--topbar-bg);
+  background: #c42828;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+  text-align: center;
+}
+
+.topbar__btn {
+  flex: none;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--topbar-btn-bg);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.topbar__btn--primary {
+  padding: 0 14px;
+  border-color: transparent;
+  background: var(--action);
+  color: #ffffff;
+  font-weight: 600;
+}
+.topbar__btn--primary:hover {
+  background: var(--action-hover);
+}
+
+.topbar .gauge {
+  width: var(--gauge-w);
+}
+
+/* Phone width: the tabs take their own row and scroll. */
+@media (max-width: 720px) {
+  .topbar {
+    padding: 8px 12px;
+    gap: 8px 12px;
+  }
+  .topbar__nav {
+    order: 5;
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .topbar__btn-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .topbar__project-name {
+    max-width: 160px;
+  }
+}
+
+/* ---------- Connection banner ---------- */
+
+.conn-banner {
+  position: sticky;
+  top: var(--shell-top, 0px);
+  z-index: 49;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--warning-border);
+  background: var(--working-tint);
+  color: var(--working-ink);
+  font-size: 13px;
+  line-height: 18px;
+}
+.conn-banner[data-tone='error'] {
+  border-bottom-color: var(--danger-border);
+  background: var(--error-tint);
+  color: var(--error-ink);
+}
+.conn-banner[data-tone='info'] {
+  border-bottom-color: var(--action-border);
+  background: var(--action-subtle);
+  color: var(--action-ink);
+}
+.conn-banner strong {
+  font-weight: 600;
+}
+.conn-banner__text {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.conn-banner code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.conn-banner .btn {
+  height: 30px;
+}
+
+/* ---------- Pages ---------- */
+
+.page {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  padding: 20px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.page--narrow {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.page__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.page__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.page__sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+.page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+/* A filter in a page's action row is as wide as its choice, not as the row. */
+.page__actions .select {
+  width: auto;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  min-width: 0;
+}
+.panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 14px 18px 12px;
+  border-bottom: 1px solid var(--divider);
+}
+.panel__title {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+.panel__sub {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+.panel__body {
+  padding: 14px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Loading / waiting for the service. */
+.page-wait {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 48px 24px;
+  color: var(--ink-secondary);
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 16px 16px 28px;
+  }
+}

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-report-office-state"
+description = "Enables the report_office_state command without any pre-configured scope."
+commands.allow = ["report_office_state"]
+
+[[permission]]
+identifier = "deny-report-office-state"
+description = "Denies the report_office_state command without any pre-configured scope."
+commands.deny = ["report_office_state"]

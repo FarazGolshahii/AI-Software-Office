@@ -1,0 +1,146 @@
+/* Team roster (Team artboard). */
+
+.team-tip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--waiting-border);
+}
+.team-tip__icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--waiting-tint);
+  color: var(--waiting-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.team-tip__text {
+  flex: 1 1 360px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 19px;
+}
+.team-tip__text strong {
+  font-weight: 600;
+}
+.team-table {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  overflow-x: auto;
+}
+.team-table .table {
+  min-width: 1120px;
+  font-size: 13px;
+}
+.team-table .table th {
+  padding: 10px 12px;
+}
+.team-table .table td {
+  padding: 9px 12px;
+}
+.team-table tr[data-dim='true'] td {
+  color: var(--ink-secondary);
+}
+.team-table tr[data-dim='true'] .avatar {
+  opacity: 0.7;
+}
+.team-table tr[data-confirm='true'] {
+  background: var(--danger-wash);
+}
+.team-who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.team-who__name {
+  font-weight: 600;
+}
+.team-who__title,
+.team-muted {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.team-key {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+.team-now {
+  max-width: 260px;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+.team-table td.num {
+  font-size: 12px;
+}
+.team-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2px;
+}
+.team-confirm td {
+  padding: 10px 16px !important;
+  border-top: 1px solid var(--danger-border);
+  background: var(--danger-wash);
+}
+.team-confirm__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.team-confirm__text {
+  flex: 1 1 420px;
+  font-size: 13px;
+  line-height: 19px;
+}
+.team-confirm__text strong {
+  font-weight: 600;
+}
+.team-h2 {
+  margin: 0;
+  font: 600 16px/22px var(--font-display);
+}
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 10px;
+}
+.preset-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+.preset-card__icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--surface-muted);
+  color: var(--ink-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.preset-card__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.preset-card__name {
+  font-size: 13.5px;
+  font-weight: 600;
+}

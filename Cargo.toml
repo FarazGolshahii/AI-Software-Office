@@ -72,6 +72,8 @@ reqwest = { version = "0.12.28", default-features = false, features = ["default-
 eventsource-stream = "0.2.3"
 axum = { version = "0.8.9", default-features = false, features = ["ws", "http1", "tokio", "json", "query"] }
 tokio-tungstenite = "0.30.0"
+# Blocking WebSocket client for the desktop shell's tray and notification relay (plan P2.1).
+tungstenite = { version = "0.30.0", default-features = false, features = ["handshake"] }
 
 # Sandbox
 wasmtime = { version = "51.0.0", default-features = false, features = ["runtime", "component-model", "std"] }

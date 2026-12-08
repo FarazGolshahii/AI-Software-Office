@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use ts_rs::TS;
 
+use crate::blueprint::RoleTemplate;
 use crate::entities::*;
 use crate::enums::*;
 use crate::error::ErrorInfo;
@@ -26,12 +27,47 @@ pub struct OfficeSnapshot {
     pub approvals: Vec<Approval>,
     pub leases: Vec<Lease>,
     pub docs: Vec<WikiDoc>,
+    /// "Read into context": per document, the latest read of each agent, newest first.
+    #[serde(default)]
+    pub doc_readers: Vec<DocReader>,
     pub activity: Vec<Activity>,
     pub layout: FloorLayout,
     pub sandbox: SandboxInfo,
     pub providers: Vec<Provider>,
     /// Office running or paused by "Pause all".
     pub running: bool,
+    /// What the project's agents have streamed lately, so a page that connects mid-turn shows
+    /// their reasoning and code at once. The daemon sends it with the snapshot after `Hello`,
+    /// `Follow` and a lag; `None` in snapshots that say nothing about streams (a `SwitchProject`
+    /// answer), which leave the client's buffers as they are.
+    #[serde(default)]
+    pub streams: Option<Vec<AgentStreams>>,
+}
+
+/// What one of an agent's live streams holds right now: its latest `TokenStreamChunk` text.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct StreamTail {
+    pub task_id: Option<TaskId>,
+    /// File the `CODE` stream writes; `None` for `THOUGHT`.
+    pub path: Option<String>,
+    /// Complete lines streamed before `text` that no longer fit, so line numbers carry on.
+    pub first_line: u32,
+    /// The latest text, from the start of a line to the line still being written.
+    pub text: String,
+}
+
+/// An agent's live streams as the inspector shows them: the reasoning trace of its current task
+/// and the files of its current turn. The client clears them the same way.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct AgentStreams {
+    pub agent_id: AgentId,
+    pub thought: Option<StreamTail>,
+    /// `CODE`, one per file, in the order the files were first written.
+    pub code: Vec<StreamTail>,
+    /// The file written most recently.
+    pub active_path: Option<String>,
 }
 
 /// Every event the daemon publishes. Tagged by `type`.
@@ -311,6 +347,28 @@ pub enum CommandResult {
     },
     Revisions {
         revisions: Vec<AgentRevision>,
+    },
+    Templates {
+        roles: Vec<RoleTemplate>,
+        teams: Vec<TeamTemplate>,
+    },
+    Settings {
+        settings: AppSettings,
+        pricing: Vec<ModelPrice>,
+        policy: Vec<CommandPolicyRule>,
+        standing: Vec<StandingPermission>,
+    },
+    Workspace {
+        check: WorkspaceCheck,
+    },
+    GateReview {
+        review: Box<GateReview>,
+    },
+    DeliveryReport {
+        report: Box<DeliveryReport>,
+    },
+    IntegrationDiff {
+        diff: IntegrationDiff,
     },
     /// Free-form result for diagnostics.
     Value {

@@ -542,11 +542,49 @@ pub fn snapshot() -> OfficeSnapshot {
             since: T0 - 20_000,
         }],
         docs: vec![wiki_doc()],
+        doc_readers: vec![
+            DocReader {
+                doc_id: "doc_01jdapi000000000000000000".into(),
+                agent_id: KAI.into(),
+                reason: "Consult: is task.status an enum?".into(),
+                at: T0 - 110_000,
+            },
+            DocReader {
+                doc_id: "doc_01jdapi000000000000000000".into(),
+                agent_id: RAVI.into(),
+                reason: "Task start · TSK-109".into(),
+                at: T0 - 255_000,
+            },
+        ],
         activity: vec![activity()],
         layout: layout(),
         sandbox: sandbox_info(),
         providers: vec![provider()],
         running: true,
+        streams: Some(vec![AgentStreams {
+            agent_id: KAI.into(),
+            thought: Some(StreamTail {
+                task_id: Some(T111.into()),
+                path: None,
+                first_line: 3,
+                text: "Now: optimistic moveTask on drag end.\nDispatch first, then PATCH; keep the previous column for rollback.\nover can be null when the card is dropped outside a".into(),
+            }),
+            code: vec![
+                StreamTail {
+                    task_id: Some(T111.into()),
+                    path: Some("src/web/board/boardSlice.ts".into()),
+                    first_line: 0,
+                    text: "export const boardSlice = createSlice({\n  name: 'board',\n".into(),
+                },
+                StreamTail {
+                    task_id: Some(T111.into()),
+                    path: Some("src/web/board/TaskBoard.tsx".into()),
+                    first_line: 8,
+                    text: "  function handleDragEnd({ active, over }: DragEndEvent) {\n    if (!over || active.id === over.id) return;\n    dispatch(moveTask({ taskId: String(active.id), to: String(over.id) }));\n  }\n\n  return (\n    <DndContext collisionDetection={closestCorners} onDragEnd={handleDragEnd}>".into(),
+                },
+            ],
+            active_path: Some("src/web/board/TaskBoard.tsx".into()),
+        }]),
     }
 }
 
@@ -951,6 +989,25 @@ pub fn client_commands() -> Vec<ClientCommand> {
             project_id: PRJ.into(),
             blueprint: blueprint(),
             agent_id: None,
+        },
+        ClientCommand::GetTemplates {},
+        ClientCommand::GetSettings {
+            project_id: Some(PRJ.into()),
+        },
+        ClientCommand::CheckWorkspace {
+            path: "C:/Users/you/projects/taskflow".into(),
+        },
+        ClientCommand::InitGitRepo {
+            path: "C:/Users/you/projects/taskflow".into(),
+        },
+        ClientCommand::GetGateReview {
+            task_id: T111.into(),
+        },
+        ClientCommand::GetDeliveryReport {
+            project_id: PRJ.into(),
+        },
+        ClientCommand::GetIntegrationDiff {
+            project_id: PRJ.into(),
         },
     ]
 }

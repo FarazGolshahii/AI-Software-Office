@@ -25,7 +25,7 @@ describe('protocol parity: MessagePack decodes to the same value as JSON', () =>
   it('has fixtures for events, commands and frames', () => {
     const names = all.map((f) => f.name);
     expect(names.filter((n) => n.startsWith('event-')).length).toBeGreaterThanOrEqual(34);
-    expect(names.filter((n) => n.startsWith('command-')).length).toBeGreaterThanOrEqual(43);
+    expect(names.filter((n) => n.startsWith('command-')).length).toBeGreaterThanOrEqual(50);
     expect(names.some((n) => n.startsWith('client-frame-'))).toBe(true);
     expect(names.some((n) => n.startsWith('server-frame-'))).toBe(true);
   });

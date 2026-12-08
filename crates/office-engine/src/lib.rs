@@ -14,8 +14,10 @@ pub mod commands;
 pub mod dag;
 pub mod director;
 pub mod floor;
+mod history;
 pub mod leases;
 pub mod prompt;
+pub mod queries;
 pub mod recovery;
 pub mod routing;
 pub mod runtime;
@@ -136,8 +138,8 @@ pub struct Inner {
     pub active_project: RwLock<Option<ProjectId>>,
     pub started: Instant,
     pub shutting_down: AtomicBool,
-    /// Offset of the office clock from the real one (0 except when a scenario is directed).
-    pub clock_offset_ms: AtomicI64,
+    /// Where a directed scenario holds the office clock (epoch ms); 0 runs the real clock.
+    pub clock_held_ms: AtomicI64,
 }
 
 /// The office engine. Cheap to clone.
@@ -192,7 +194,7 @@ impl Engine {
             active_project: RwLock::new(active),
             started: Instant::now(),
             shutting_down: AtomicBool::new(false),
-            clock_offset_ms: AtomicI64::new(0),
+            clock_held_ms: AtomicI64::new(0),
             config,
             db: services.db,
             sink: services.sink,
@@ -238,14 +240,19 @@ impl Engine {
             })
     }
 
-    /// The office clock (epoch ms): the real clock, unless a directed scenario set it.
+    /// The office clock (epoch ms): the real clock, unless a directed scenario holds it.
     pub fn now(&self) -> i64 {
-        now_ms() + self.clock_offset_ms.load(Ordering::Relaxed)
+        match self.clock_held_ms.load(Ordering::Relaxed) {
+            0 => now_ms(),
+            at => at,
+        }
     }
 
-    /// Moves the office clock to `at` (scenario playback only).
+    /// Holds the office clock at `at` until the next call (scenario playback only). It does not
+    /// run on between beats, so everything a beat stamps carries the beat's own time: the
+    /// durations a client works out read exactly as the script has them, run after run.
     pub fn set_clock(&self, at: i64) {
-        self.clock_offset_ms.store(at - now_ms(), Ordering::Relaxed);
+        self.clock_held_ms.store(at, Ordering::Relaxed);
     }
 
     /// Live LLM streams right now.

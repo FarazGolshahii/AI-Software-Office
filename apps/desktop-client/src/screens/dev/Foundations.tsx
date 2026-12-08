@@ -1,11 +1,12 @@
 // Dev-only foundations gallery: the visual check for plan step P0.4. It mirrors the
 // DS-Color, DS-Type, DS-Icons and DS-States artboards using only tokens.css, icons.ts and
-// status.ts, in both themes. The full component gallery (`/__ds`) arrives in P2.4.
-import { For, createMemo, createSignal } from 'solid-js';
+// status.ts, in both themes. The component gallery itself is at `/__ds`.
+import { For, createMemo, createSignal, onCleanup } from 'solid-js';
 import { LogoMark } from '../../components/shell/LogoMark';
 import { Icon, RoleBadge, StatusGlyph, StatusPill } from '../../design/Icon';
 import { ICONS, ROLE_GLYPHS, type IconName, type RoleKey } from '../../design/icons';
 import { STATUS, VISIBLE_STATES, statusVar, type VisibleState } from '../../design/status';
+import { applyTheme, theme as appTheme } from '../../stores/ui';
 import './Foundations.css';
 
 type Theme = 'day' | 'night';
@@ -59,11 +60,13 @@ const ICON_NAMES = Object.keys(ICONS) as IconName[];
 const ROLE_KEYS = Object.keys(ROLE_GLYPHS) as RoleKey[];
 
 export function Foundations() {
-  const [theme, setTheme] = createSignal<Theme>('day');
+  const [theme, setTheme] = createSignal<Theme>(appTheme());
   const pick = (next: Theme) => {
-    document.documentElement.dataset.theme = next;
+    applyTheme(next);
     setTheme(next);
   };
+  // Leave the app in the theme the person chose.
+  onCleanup(() => applyTheme());
   // Re-read the resolved token values whenever the theme changes, so the gallery shows what renders.
   const tokenValue = createMemo(() => {
     theme();

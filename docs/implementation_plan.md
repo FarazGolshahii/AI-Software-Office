@@ -38,6 +38,100 @@ Phase 1, as of 2026-11-30. Built and tested on Windows; macOS not run yet, and C
 | P1.9 Floor layout | Done: base room 18 × 13, wings of 8, open-desk slots, allocation and validation | `crates/office-engine/src/floor.rs` |
 | P1.10 Exit harness | Done on Windows: the golden scenario reproduces every Appendix D checkpoint on both branches; the three-agent pipeline builds and tests a small Node.js library with scripted models. Idle daemon RSS 20.0 MB, 21.0 MB with a delivered project (pass ≤ 22 MB; release build). The daemon binary was 0.8 MB over its installer allocation; after the size pass (`opt-level = "s"`, unused SQLite extensions dropped) it is 4.95 MB compressed against 6.0 MB, idle RSS 19.1 / 20.1 MB (`docs/budget-ledger.md`). Open: a `--live` run (needs a provider key) and the macOS runs | `office-daemon run`, `crates/office-testkit/fixtures/` |
 
+Phase 2, as of 2026-12-08. Built on Windows and checked in the browser against real daemons (the golden scenario and the three-agent pipeline), in a debug desktop build, and by the Playwright screenshot and axe suites. Its exit items are met on Windows. You approved the visual baselines for Appendix D on 2026-12-08: the 101 captures in the review sheet, which lists the known differences from the artboards. Eight of them were re-taken since for late-joining pages (below). macOS has not been run and the installer bundle has not been built.
+
+| Step | State | Where |
+|---|---|---|
+| P2.1 Tauri v2 shell | Done on Windows (debug build): finds the service on the control channel, else starts `office-daemon serve` detached from beside the app (`--dev` in debug builds), waits for it to answer and hands the endpoint to the webview (`daemon_endpoint`); tray with Open office, Pause / resume all, Quit app, Quit service; closing the window keeps the tray while a relay thread turns new "needs you" alerts into notifications (ADR-0020); dialog, notification, opener, single-instance and window-state plugins; the ADR-0027 CSP; the window paints `#F4F3EF` at once. Checked: one click started the daemon and connected, the daemon outlived the app, and a relaunch attached to it. Not run: `pnpm tauri:bundle` | `apps/desktop-client/src-tauri/` (`daemon.rs`, `control.rs`, `home.rs`, `tray.rs`, `relay.rs`, `wire.rs`, `tauri.bundle.conf.json`), `cargo xtask sidecar` |
+| P2.2 SharedWorker data layer | Done: SharedWorker, else a dedicated Worker, else an in-page hub; `Hello{token, last_seen_seq}`, reconnect with backoff, MessagePack; one reducer (`applyEnvelope`) for worker and page; RPC by request id; 5,000-line rings per agent and stream, flushed to watchers at 30 Hz; the endpoint comes from the URL, Tauri or the dev server's `/__office/endpoint`, retried with backoff. TC-WIRE-01/02 and TC-UI-03 pass end to end through the hub against a debug daemon | `apps/desktop-client/src/data/`, `src/workers/data.worker.ts`, `src/data/hub.e2e.test.ts` |
+| P2.3 Solid app shell | Done: stores patched with `reconcile` / `produce`, derived selectors; hash routes; drawers and dialogs from `?panel=` / `?dialog=` with focus trap, Esc and focus return, opened once the first full state is in; system / day / night theme and reduced motion; toasts with Undo; the reconnecting banner | `src/stores/`, `src/components/shell/`, `src/components/ui/Overlay.tsx` |
+| P2.4 Design-system components | Done: components and the `/__ds` gallery in both themes; Playwright suites (`pnpm test:ui`, 88 tests in Chrome at 1440 × 900). The `ds` project captures each gallery section, the foundations, forced hover and focus states and the four overlays in day and night (68 images). The `screens` project captures every Appendix D checkpoint (33 images, the floor also at night and with reduced motion), each file against its own scratch daemon that plays the golden scenario to the checkpoint (`--stop-at`) and holds the engine clock, with the page clock held too and machine-specific values masked. axe (WCAG 2.0–2.2 A and AA, best practices) runs with every screen, gallery section and overlay: 0 violations. Baselines are Windows renders, approved on 2026-12-08 | `src/components/ui/`, `src/components/product/`, `src/screens/dev/DsGallery.tsx`, `e2e/`, `playwright.config.ts` |
+| P2.5 Onboarding | Done: provider cards with Test connection (`TestProvider`); folder checks (`CheckWorkspace`, "Initialize Git here" sends `InitGitRepo`); team templates (`GetTemplates`); sandbox detection; ask-me switches; default budget | `src/screens/onboarding/` |
+| P2.6 TopBar and Kickoff | Done: top bar with the six-state budget gauge, alerts bell, briefing and hire; Kickoff at `/desk` with projects, budget presets and caps, gate switches, crew, Save draft / Start project | `src/components/shell/TopBar.tsx`, `src/screens/desk/` |
+| P2.7 Approval gate | Done: deliverable tabs (Markdown with micromark + GFM, CSS-token swatches, images), Sam's pre-check, what unlocks, decision note, approve / send back (`GetGateReview`, `ApproveGate`) | `src/screens/gate/` |
+| P2.8 Office floor page | Done, with the placeholder stage: pipeline strip, HUD, critical toast, legend; side panel Inspector (per kind) / Team / Activity | `src/screens/office/` (`Office.tsx`, `FloorStage.tsx`, `SidePanel.tsx`) |
+| P2.9 Desk inspector | Done: CodeMirror 6 live view in stream mode, Reasoning, Prompt & config with roll back (`RollbackAgentRevision`), History (summaries from `GetTaskHistory`), footer Tap / Reassign / Bench / Undo last turn. TC-UI-01 passes (below) | `src/screens/office/InspectorDrawer.tsx`, `history.ts`, `src/components/product/CodeView.tsx`, `codeStream.ts` |
+| P2.10 Tap on the shoulder | Done, with question mode for `ask_ceo`. Checked on the golden run: the tap stopped Omar mid-task ("Paused · waiting for you") | `src/screens/office/TapDrawer.tsx` |
+| P2.11 Alerts drawer | Done: All / Needs you / Security, every card type, the "Always allow" standing permission, the empty state | `src/screens/alerts/`, `src/components/product/AlertCard.tsx` |
+| P2.12 Sprint board | Done: six columns; native drag and drop along legal moves; keyboard mover; 220 ms motion; rank reorders (`ReorderTask`); drop on an idle agent (`AssignTaskManually`); "Graph" opens the workflow page | `src/screens/board/Board.tsx`, `src/lib/rank.ts` |
+| P2.13 Status briefing | Done (`RequestStandup`) | `src/screens/board/BriefingDialog.tsx` |
+| P2.14 Hire wizard | Done: five steps, local draft autosave, templates and clones, the insertion helper, live `ValidateTopology`, `EstimateCost`, `GetCompiledPrompt`, edit mode (`UpdateAgentBlueprint`). Checked end to end: hired Norah through all five steps; she took the chosen desk and shows on the floor and in Team | `src/screens/hire/` |
+| P2.15 Team roster | Done: Roster / Workflow, preset import and export, Bench / Resume (checked both ways), Dismiss with the inline confirmation | `src/screens/team/Team.tsx` |
+| P2.16 Workflow graph | Done: elkjs lays out the handoff graph; rework and consult lines are routed around the desks afterwards | `src/screens/team/` (`Workflow.tsx`, `flow.ts`, `flowLayout.ts`) |
+| P2.17 Costs and the cap dialog | Done: tiles, SVG spend chart, breakdowns, breakers with Edit limits, ledger with CSV export; the cap dialog opens on freeze (`UpdateBudgetLimit`); pricing editor | `src/screens/costs/` |
+| P2.18 Settings | Done, bound to `GetSettings` | `src/screens/settings/` |
+| P2.19 Library | Done, plus "Add a document" (`AddDoc`) | `src/screens/library/` |
+| P2.20 Project delivered | Done: KPIs, verification from QA evidence, outputs, timeline, merge view (`GetDeliveryReport`, `GetIntegrationDiff`). Checked on the three-agent pipeline run | `src/screens/delivered/`, `src/components/product/DiffView.tsx` |
+
+The golden scenario now delivers real files. Its commit beats write each task's files on the task branch (`ai-office/task-<seq>`), the engine lands the branch when the task is done, and the decision log is committed on the integration branch at delivery (`OfficeRepo::commit_integration`), so the delivery report reads the same Git history a live run produces. QA handoffs carry their test evidence and open questions, the plan carries its story count, and the `done` checkpoint's check compares the report with Appendix D: first working build 31 min (the first QA approval whose run passed), 15 of 17 done without you (`stepped_in`: TSK-108 and TSK-111), 4 stories at $0.71, every verification command, the delivered folders and both open questions. The blueprint documents carry the content the Approval-Gate and Library artboards show.
+
+The daemon gained seven queries for the client, for 34 events and 50 commands: `GetTemplates`, `GetSettings`, `CheckWorkspace`, `InitGitRepo`, `GetGateReview`, `GetDeliveryReport` and `GetIntegrationDiff` (`crates/office-engine/src/queries.rs`; the diff comes from `integration_changes` in `crates/office-sandbox/src/git.rs`). `GetTaskHistory` now returns a readable summary per event and leaves out the events that only drive the floor (`crates/office-engine/src/history.rs`).
+
+A page that joins while work is under way now shows it at once.
+
+- **What the snapshot carries:** each agent's recent stream text (`streams`) and who read each document (`doc_readers`). No new commands or events.
+- **Stream tails** (`crates/office-daemon/src/tails.rs`):
+  - The last 8 KiB of each stream, cut at a line start, with line numbers kept. At most 12 files per agent.
+  - Cleared the way the client's buffers are: reasoning on a task change, code when the next turn starts, everything on dismissal.
+- **Exactly once:** the bus applies and broadcasts every envelope under one lock, and a connection subscribes under the same lock. So each chunk reaches a page once, in the tails or live.
+- **Readers:** each agent's latest read per document, from `doc_reads`.
+- **Client:** it seeds its rings from the tails (`StreamStore.sync`), keeping a ring and its epoch when the tail continues it. The Library lists readers, newest first; the artboard orders two of its lists oldest first.
+- **Golden scenario:** it gained `read` beats and Kai's reasoning and code from the Desk-Inspector artboard.
+- **Smaller fixes on the way:**
+  - The code view follows the start of the newest line, and its scroller can take focus (axe `scrollable-region-focusable`).
+  - The side panel's mini live view keeps the newest line and the caret in sight.
+- **Re-taken baselines:** the live inspector and library, the floor (default, night, reduced motion), the warning floor, and the gallery's stream sample in both themes.
+
+Tests and checks:
+
+- `pnpm --filter desktop-client test`: 346 tests in 27 files pass. That includes the end-to-end hub tests (TC-WIRE-01/02, TC-UI-03) in `hub.e2e.test.ts`. They start a debug daemon from `OFFICE_DAEMON_BIN`, else `$CARGO_TARGET_DIR`, else the repo's `target/`, and skip themselves when none is built. A stale daemon makes them fail instead, as an old one in the repo's `target/` did on 2026-12-08, so set `CARGO_TARGET_DIR` as in the setup notes. `tsc` is clean for both configs.
+- Rust: the 294 workspace tests pass, clippy is clean (the workspace, and `desktop-client` on its own), and `cargo fmt --all --check` is clean. SEC-FS-04 (fuel running out within 100 ms) once took 206 ms while every test binary ran at the same time; it passes on its own.
+- **P2.4 suites** (`pnpm --filter desktop-client test:ui`; build the daemon first with `cargo build -p office-daemon`): 88 tests pass and compare clean against the baselines in two runs in a row. `--project ds` runs the gallery without a daemon; `--update-snapshots=all` rewrites the baselines, which then need a review. One run failed because the machine's network changed mid-test (Chrome's `ERR_NETWORK_CHANGED`); it passed on its own.
+- **TC-UI-01** (`pnpm --filter desktop-client test:tc-ui-01`): the app's production build in headless Edge or Chrome, with the real SharedWorker, store, Office screen and Inspector, against a stand-in daemon that streams 10,000 lines of code and 10,000 of reasoning for each of 8 agents while one agent's live code is open. It passed 3 runs out of 3 in Chrome: longest main-thread task 11.96, 13.66 and 14.61 ms (limit 16), about 37 % busy, p95 about 5.5 ms. On 2026-12-07, on the Balanced plan, Edge took 8.68 and 14.2 ms and Chrome 10.64 ms. Chrome had one 23.3 ms frame in another run, and Edge 26.56 ms in the run that had just closed two leftover browsers (below). After the late-page work, two runs on a quiet machine took 15.73 and 15.45 ms (38–39 % busy), so the margin is thin. One run straight after the browser suites took 20.62 ms. The 16 rings hold at most 5,000 lines each, and the code view shows lines 5,001–10,000. Exit code 0 pass, 1 fail, 2 error or inconclusive (the stand-in could not keep its pace); the report goes to `target/tc-ui-01/report.json`. `--browser` or `$TC_BROWSER` picks the browser; otherwise the first of Edge and Chrome that starts headless is used, which is Edge here.
+- The 16 ms limit needs steady processor clocks. On the Windows Balanced plan, earlier runs now and then had one 17–24 ms frame in which the same work ran 3–5× slower, and keeping one core busy removed it. Use a high-performance plan or a dedicated runner when the result matters.
+- Each run uses a throwaway browser profile in the temp folder. Edge on Windows relaunched itself, and the old script mistook it for a browser not allowed to run headless. It moved on to Chrome and left the relaunched Edge running: seven of them were found a day later, holding 2.5 GB of memory and 3.1 GB of profiles. Edge now starts with `--edge-skip-compat-layer-relaunch`, and without component updates, background networking or the crash handler. A run closes the browser on its profile through DevTools, whichever process that is, and deletes the profile, trying again while the browser quits. It also clears what a stopped run left once that is an hour old, and the report lists anything it could not remove.
+- What it took to pass TC-UI-01:
+  - stream epochs, so a reconnect never mixes old and new lines;
+  - the code view's stream mode, which parses 40-line steps in their own tasks and shows them in one update;
+  - a cached selection (`keepSelection`) instead of reading it back each frame;
+  - the compositor-only live ring;
+  - no per-property spans in highlighted code;
+  - a cheap `tail` rendered with `<Index>`;
+  - no line wrapping in the streaming view.
+- In the browser on real daemons:
+  - Every route renders live data, and the drawers and dialogs open.
+  - The inspector tabs, the gate's decided state, the library viewer, the Delivered page (with real verification and outputs), the merge view and the reconnecting banner work.
+  - Exit items checked: one-click launch (above); hiring and benching agents; live code streaming in the inspector (TC-UI-01); interrupting an agent mid-task with Tap.
+- Fixed during these checks:
+  - `Field` rebuilt its input whenever any error on the form changed, so the caret dropped out while typing; covered by `Field.test.tsx`.
+  - Drawers and dialogs now wait for the first full state, so a cold start straight onto `?dialog=hire` finds the saved draft and offers a free name.
+  - Tall steps of the hire wizard squeezed its step tabs.
+  - The hire summary said "1 tools", and the hire toast now names the desk the way the wizard does.
+- Fixed during the baseline review, against the artboards:
+  - A benched agent keeps the work queued for them and picks it up when back; only a dismissal hands it on. The golden scenario assigns every task its owner (`Director::assign`), so the board, the briefing, the costs table and the cap dialog's "On hold" list name who holds each task.
+  - The briefing's "In progress" leaves out work waiting for review; Team says what benching someone will hold up.
+  - Alerts stack in the DS-States order (critical, needs you, warning, security, info). The failure-loop card says who rejected whose fix ("Mia rejected Ravi's fix 3 times"). The bottleneck alert offers "Hire a clone of Ravi" and opens the wizard on his blueprint. On the runaway branch it now clears at 14:20, when Ravi is down to two open tasks, as it already did on the happy one. The soft-cap screens therefore show only Sam's warning, and the bell reads 1.
+  - The Security Auditor template's mission and constraints read as the Hire-Prompt artboard does.
+  - The delivery report's timeline says who did each phase ("Omar and Lena, 4 tasks") and where you stepped in; the cap dialog says when the cap was hit.
+  - The workflow page marks its skeleton busy, so nothing reads the page before the graph is drawn; the gallery's state pills keep their own width; the settings page shows branch names without font ligatures (`task-<id>` had turned into an arrow).
+
+Open for Phase 2:
+
+- After a short reconnect the daemon replays the missed events (fewer than 500), but not the token chunks sent in the gap; only a snapshot carries stream tails.
+- Sam's gate pre-check comes from rules and does not yet raise "needs your call" items such as a status-name mismatch (P4.2).
+- The browser suites are not in CI: they need the daemon build and a baseline set per platform (macOS has none yet).
+- The sandbox opens the network for an approved install command as a whole, not per host, so the install card names "the package registry" rather than a host.
+- macOS: the desktop shell, SharedWorker in WKWebView (the S2 fallback), the launch check.
+- `pnpm tauri:bundle` (`cargo xtask sidecar` copies the daemon in as the `externalBin` sidecar, then `tauri build`) has not been run, and no installer has been checked.
+- TC-UI-01 is not in CI.
+- The client measures durations with its own clock. Under scenario playback the office clock is shifted (`Office::set_clock`), so durations against new events read long there: an agent hired seconds earlier shows "idle 569 min". In normal use both clocks are the machine's. A server time in the snapshot would remove the difference.
+
+Phase 1 behaviour seen during Phase 2 (not changed):
+
+- `OfficeSnapshot.running` requires an active, running, unfrozen project with disk to spare, but `OfficeRunState` is only emitted on pause and resume. The flag can go stale between snapshots.
+- The control pipe's name is a hash of the home path exactly as spelled, so `ctl` with forward slashes misses a daemon started with backslashes.
+- `sec_fs_04_fuel_exhaustion` asserts a 100 ms bound. It failed once while a heavy scan ran in parallel, and passes alone and in four full runs.
+
 Local Windows builds currently use the GNU toolchain with a space-free `CARGO_TARGET_DIR`. Installing the MSVC C++ workload is recommended (ADR-0022).
 
 ## Contents

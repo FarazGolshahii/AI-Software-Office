@@ -33,9 +33,11 @@ pub fn briefing(
         .take(8)
         .map(|t| format!("{} {}", t.key, t.title))
         .collect();
+    // Work someone is doing (the Standup artboard lists Kai's and Omar's tasks, not the two
+    // waiting in review).
     let in_progress: Vec<String> = work
         .iter()
-        .filter(|t| t.status.is_active())
+        .filter(|t| t.status.is_active() && t.status != TaskStatus::InReview)
         .map(|t| match name_of(&t.assigned_agent_id) {
             Some(n) => format!("{} {} · {n}", t.key, t.title),
             None => format!("{} {}", t.key, t.title),
@@ -111,10 +113,10 @@ pub fn briefing(
         money(proj.finish_low_usd),
         money(proj.finish_high_usd),
         if inside { "inside" } else { "over" },
-        if blockers.is_empty() {
-            String::new()
-        } else {
-            format!(" {} item(s) need you.", blockers.len())
+        match blockers.len() {
+            0 => String::new(),
+            1 => " One item needs you.".to_owned(),
+            n => format!(" {n} items need you."),
         }
     );
     Briefing {
@@ -149,7 +151,10 @@ mod tests {
         done.id = "d".into();
         done.status = TaskStatus::Done;
         done.completed_at = Some(1);
-        let tasks = vec![done, samples::task()];
+        let mut review = samples::task();
+        review.id = "r".into();
+        review.status = TaskStatus::InReview;
+        let tasks = vec![done, samples::task(), review];
         let b = briefing(
             &project,
             &settings,
@@ -160,13 +165,13 @@ mod tests {
             0,
         );
         assert_eq!(b.completed.len(), 1);
-        assert_eq!(b.in_progress.len(), 1);
+        assert_eq!(b.in_progress.len(), 1, "work in review is not in progress");
         assert!(b.in_progress[0].ends_with("· Kai"));
         assert_eq!(b.recommendations.len(), 1);
         assert_eq!(b.model_id, "rules");
         assert!(
             b.summary
-                .starts_with("1 of 2 tasks done, $1.42 spent of $5.00."),
+                .starts_with("1 of 3 tasks done, $1.42 spent of $5.00."),
             "{}",
             b.summary
         );

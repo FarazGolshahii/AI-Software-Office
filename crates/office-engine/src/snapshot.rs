@@ -9,6 +9,11 @@ use office_protocol::*;
 use crate::runtime::ProjectState;
 use crate::{Engine, floor};
 
+/// Readers per document in a snapshot: the Library lists eight.
+const READERS_PER_DOC: u32 = 8;
+/// Reader records in a snapshot in all (`LIMITS.docReads` in the client's `src/data/state.ts`).
+const READERS_IN_ALL: u32 = 400;
+
 impl Engine {
     /// Top-bar budget state (plan §1.3).
     pub(crate) fn budget_state(state: &ProjectState) -> BudgetState {
@@ -106,23 +111,27 @@ impl Engine {
             approvals: Vec::new(),
             leases: Vec::new(),
             docs: Vec::new(),
+            doc_readers: Vec::new(),
             activity: Vec::new(),
             layout: floor::layout(0),
             sandbox: self.sandbox_info(),
             providers,
             running: true,
+            // The daemon's event bus holds the live streams; it adds them on the way out.
+            streams: None,
         };
         let Some(pid) = pid else {
             return Ok(snapshot);
         };
         let p2 = pid.clone();
-        let (alerts, approvals, docs, activity_events) = self
+        let (alerts, approvals, docs, doc_readers, activity_events) = self
             .db
             .read(move |c| {
                 Ok((
                     db_decisions::open_alerts(c, &p2)?,
                     db_decisions::pending_approvals(c, &p2)?,
                     db_wiki::docs(c, &p2)?,
+                    db_wiki::project_readers(c, &p2, READERS_PER_DOC, READERS_IN_ALL)?,
                     db_events::latest(c, &p2, &["ActivityLogged"], 40)?,
                 ))
             })
@@ -131,6 +140,7 @@ impl Engine {
         snapshot.alerts = alerts;
         snapshot.approvals = approvals;
         snapshot.docs = docs;
+        snapshot.doc_readers = doc_readers;
         snapshot.activity = activity_events
             .iter()
             .filter_map(|e| serde_json::from_str::<ServerEvent>(&e.payload_json).ok())

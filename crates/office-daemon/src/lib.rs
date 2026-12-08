@@ -4,7 +4,8 @@
 //!   P1.3 and P1.10; ADR-0011 (loopback WebSocket), ADR-0019 (data locations).
 //! - [`paths`]: the data directory (`~/.virtual-office/`) and the single-instance lock ([`lock`]).
 //! - [`bus`]: every engine event is persisted in order (it gets its `seq`), kept in a replay
-//!   ring of 500 per project and fanned out to connections.
+//!   ring of 500 per project and fanned out to connections; [`tails`] keeps what each agent's
+//!   live streams hold, for connections that start mid-turn.
 //! - [`server`]: `ws://127.0.0.1:<port>/v1`, Origin allowlist, `Hello{token}` first, replay or
 //!   snapshot, 16 ms coalescing, commands → `CommandAck`.
 //! - [`control`]: the named pipe / Unix socket for health, version, endpoint and shutdown.
@@ -20,6 +21,7 @@ pub mod logging;
 pub mod paths;
 pub mod scenario;
 pub mod server;
+pub mod tails;
 
 pub use bus::EventBus;
 pub use daemon::{Daemon, DaemonConfig, DaemonError, Endpoint};

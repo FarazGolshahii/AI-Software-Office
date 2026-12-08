@@ -6,7 +6,7 @@ use std::sync::{Arc, Mutex};
 use std::time::Instant;
 
 use anyhow::{Context, anyhow};
-use office_engine::director::{Director, ScriptSpend, ScriptTask};
+use office_engine::director::{Director, HandoffExtras, ScriptSpend, ScriptTask};
 use office_engine::{EngineConfig, Templates};
 use office_protocol::*;
 use office_scrum::AlertSpec;
@@ -71,6 +71,9 @@ pub struct GoldenTask {
     pub acceptance_criteria: Vec<Criterion2>,
     #[serde(default)]
     pub note: Option<String>,
+    /// The team member whose queue the task sits in from the start (`null`: anyone of the role).
+    #[serde(default)]
+    pub owner: Option<String>,
 }
 
 /// `{ "text": …, "status": "done" | "doing" | "todo" }`.
@@ -201,6 +204,12 @@ pub enum Action {
         #[serde(default)]
         status_text: String,
     },
+    /// An agent reads a library document into its context ("Read into context").
+    Read {
+        agent: String,
+        path: String,
+        reason: String,
+    },
     Handoff {
         task: u32,
         from: String,
@@ -212,8 +221,25 @@ pub enum Action {
         summary: String,
         #[serde(default)]
         defect: Option<DefectReport>,
+        /// What the sender ran (the Complete artboard's verification).
+        #[serde(default)]
+        evidence: Option<VerificationEvidence>,
+        /// Left for whoever comes next (the Complete artboard's open questions).
+        #[serde(default)]
+        questions: Vec<String>,
+        /// User stories in the analyst's plan.
+        #[serde(default)]
+        stories: Option<u32>,
         #[serde(default)]
         inbox: Option<u32>,
+    },
+    /// The task's files go on its branch (`null`: as a document beat left them in the
+    /// worktree); they land when the task is done.
+    Commit {
+        task: u32,
+        files: BTreeMap<String, Option<String>>,
+        #[serde(default)]
+        summary: String,
     },
     Walk {
         agent: String,
@@ -566,6 +592,15 @@ impl Player<'_> {
                     })
                     .collect();
                 d.insert_tasks(tasks).await.map_err(e)?;
+                // Each task waits in its owner's queue (the Kanban artboard's "Ravi · Backend ·
+                // Queued"); owners hired later take theirs when they arrive.
+                for t in g.tasks.iter().filter(|t| !existing.contains(&t.seq)) {
+                    if let Some(owner) = &t.owner
+                        && d.agent_id(&g.name(owner)).await.is_ok()
+                    {
+                        d.assign(t.seq, &g.name(owner)).await.map_err(e)?;
+                    }
+                }
             }
             Action::Hire { agent } => {
                 let m = g.member(agent)?;
@@ -576,6 +611,26 @@ impl Player<'_> {
                     desk_slot: Some(m.desk.clone()),
                 })
                 .await?;
+                // Their tasks, planned before they arrived, wait in their queue.
+                if let Some(d) = &self.director {
+                    let free: Vec<u32> = d
+                        .with_state(|s| {
+                            s.tasks
+                                .values()
+                                .filter(|t| {
+                                    t.status != TaskStatus::Done && t.assigned_agent_id.is_none()
+                                })
+                                .map(|t| t.seq)
+                                .collect()
+                        })
+                        .await
+                        .map_err(e)?;
+                    for t in g.tasks.iter().filter(|t| {
+                        t.owner.as_deref() == Some(agent.as_str()) && free.contains(&t.seq)
+                    }) {
+                        d.assign(t.seq, &m.name).await.map_err(e)?;
+                    }
+                }
             }
             Action::Bench { agent } => {
                 let agent_id = self.agent_id(agent).await?;
@@ -748,6 +803,16 @@ impl Player<'_> {
                     .await
                     .map_err(e)?;
             }
+            Action::Read {
+                agent,
+                path,
+                reason,
+            } => {
+                self.director()?
+                    .read(&g.name(agent), path, reason)
+                    .await
+                    .map_err(e)?;
+            }
             Action::Handoff {
                 task,
                 from,
@@ -756,9 +821,18 @@ impl Player<'_> {
                 condition,
                 summary,
                 defect,
+                evidence,
+                questions,
+                stories,
                 inbox,
             } => {
                 let to = to.as_deref().map(|t| g.name(t));
+                let extras = HandoffExtras {
+                    defect: defect.clone(),
+                    evidence: evidence.clone(),
+                    questions: questions.clone(),
+                    stories: *stories,
+                };
                 self.director()?
                     .handoff(
                         *task,
@@ -767,9 +841,21 @@ impl Player<'_> {
                         handoff_type,
                         condition,
                         summary,
-                        defect.clone(),
+                        extras,
                         *inbox,
                     )
+                    .await
+                    .map_err(e)?;
+            }
+            Action::Commit {
+                task,
+                files,
+                summary,
+            } => {
+                let files: Vec<(String, Option<String>)> =
+                    files.iter().map(|(p, c)| (p.clone(), c.clone())).collect();
+                self.director()?
+                    .commit(*task, &files, summary)
                     .await
                     .map_err(e)?;
             }
@@ -858,7 +944,15 @@ impl Player<'_> {
                     spec = spec.task(t);
                 }
                 if let Some(dt) = details {
-                    spec = spec.details(dt.clone());
+                    // A `from` naming a team member becomes their agent id, as in the engine's
+                    // own alerts (the failure loop's reviewer).
+                    let mut dt = dt.clone();
+                    if let Some(who) = dt.get("from").and_then(Value::as_str).map(str::to_owned)
+                        && g.member(&who).is_ok()
+                    {
+                        dt["from"] = json!(self.agent_id(&who).await?);
+                    }
+                    spec = spec.details(dt);
                 }
                 for b in actions {
                     let mut payload = serde_json::Map::new();
@@ -1481,6 +1575,129 @@ impl Player<'_> {
                     got == minutes,
                     format!("{got} min (want {minutes} min)"),
                 );
+            }
+            // The delivery report (Complete artboard): KPI tiles, verification, what you got
+            // and the open questions, as the fixture lists them.
+            let report = match (completed, self.project_id.clone()) {
+                (true, Some(project_id)) => self
+                    .cmd(ClientCommand::GetDeliveryReport { project_id })
+                    .await
+                    .ok()
+                    .flatten(),
+                _ => None,
+            };
+            if let Some(CommandResult::DeliveryReport { report }) = report {
+                if let Some(want) = kpis.get("first_working_build").and_then(Value::as_str) {
+                    // "31 min (14:23)", rounded to the minute as the tile shows it.
+                    let want_min = want
+                        .split_whitespace()
+                        .next()
+                        .and_then(|m| m.parse::<i64>().ok());
+                    let got = report.first_build_ms.map(|ms| (ms + 30_000) / 60_000);
+                    self.report.check(
+                        label("first working build"),
+                        want_min.is_some() && got == want_min,
+                        format!(
+                            "{} (want {want})",
+                            got.map_or("none".to_owned(), |m| format!("{m} min"))
+                        ),
+                    );
+                }
+                if let Some(want) = kpis.get("autonomous_tasks").and_then(Value::as_str) {
+                    let got = format!("{} of {}", report.tasks_without_you, report.tasks_done);
+                    self.report.check(
+                        label("done without you"),
+                        got == want,
+                        format!("{got} (want {want})"),
+                    );
+                }
+                if let Some(want) = kpis.get("stepped_in_on").and_then(Value::as_array) {
+                    let want: Vec<String> = want
+                        .iter()
+                        .filter_map(Value::as_u64)
+                        .map(|seq| format!("TSK-{seq}"))
+                        .collect();
+                    self.report.check(
+                        label("stepped in on"),
+                        report.stepped_in == want,
+                        format!("{:?} (want {want:?})", report.stepped_in),
+                    );
+                }
+                if let Some(want) = kpis.get("stories").and_then(Value::as_u64) {
+                    self.report.check(
+                        label("user stories"),
+                        u64::from(report.user_stories) == want,
+                        format!("{} (want {want})", report.user_stories),
+                    );
+                }
+                if let Some(want) = kpis.get("cost_per_story_usd").and_then(Value::as_f64) {
+                    let got = if report.user_stories > 0 {
+                        report.total_cost_usd / f64::from(report.user_stories)
+                    } else {
+                        0.0
+                    };
+                    self.report.check(
+                        label("cost per story"),
+                        (got - want).abs() < 0.006,
+                        format!("{} (want ${want:.2})", money(got)),
+                    );
+                }
+                if let Some(suites) = cp.get("verification").and_then(Value::as_array) {
+                    let ran: Vec<&str> = report
+                        .verification
+                        .iter()
+                        .flat_map(|v| v.commands.iter().map(String::as_str))
+                        .collect();
+                    let missing: Vec<&str> = suites
+                        .iter()
+                        .filter_map(|s| s.get("cmd").and_then(Value::as_str))
+                        .filter(|c| !ran.contains(c))
+                        .collect();
+                    let failed: Vec<&str> = report
+                        .verification
+                        .iter()
+                        .filter(|v| !v.passed)
+                        .map(|v| v.key.as_str())
+                        .collect();
+                    self.report.check(
+                        label("verification"),
+                        !ran.is_empty() && missing.is_empty() && failed.is_empty(),
+                        format!("ran {ran:?}, missing {missing:?}, failed {failed:?}"),
+                    );
+                }
+                if let Some(want) = cp.get("outputs").and_then(Value::as_array) {
+                    // Each folder or file on the grid has something changed on the branch.
+                    let missing: Vec<&str> = want
+                        .iter()
+                        .filter_map(Value::as_str)
+                        .filter(|p| {
+                            let folder = format!("{p}/");
+                            !report
+                                .outputs
+                                .iter()
+                                .any(|f| f.path == *p || f.path.starts_with(&folder))
+                        })
+                        .collect();
+                    self.report.check(
+                        label("what you got"),
+                        missing.is_empty(),
+                        format!(
+                            "{} files changed, missing {missing:?}",
+                            report.outputs.len()
+                        ),
+                    );
+                }
+                if let Some(want) = cp.get("open_questions").and_then(Value::as_array) {
+                    let want: Vec<&str> = want.iter().filter_map(Value::as_str).collect();
+                    self.report.check(
+                        label("open questions"),
+                        report.open_questions == want,
+                        format!("{:?}", report.open_questions),
+                    );
+                }
+            } else if completed {
+                self.report
+                    .check(label("delivery report"), false, "no delivery report");
             }
         }
     }

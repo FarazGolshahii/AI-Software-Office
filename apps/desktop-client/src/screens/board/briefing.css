@@ -1,0 +1,130 @@
+/* Status briefing dialog (Standup artboard). */
+
+.brief-head {
+  align-items: center;
+}
+.brief-head__avatar {
+  flex: none;
+  display: flex;
+}
+.brief-updating {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.brief-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 18px 22px;
+}
+.brief-summary {
+  margin: 0;
+  font-size: 15px;
+  line-height: 23px;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.brief-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 10px;
+}
+.brief-lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 18px;
+}
+.brief-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.brief-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 19px;
+}
+.brief-list li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.brief-list strong {
+  font-weight: 600;
+}
+.brief-glyph {
+  flex: none;
+  width: 18px;
+  height: 19px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.brief-glyph[data-tone='done'] {
+  color: var(--idle);
+}
+.brief-glyph[data-tone='error'] {
+  color: var(--error);
+}
+.brief-glyph[data-tone='working'] i {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--working);
+}
+.brief-time {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+.brief-empty {
+  color: var(--ink-muted);
+}
+.brief-recs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.brief-recs li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--divider);
+  font-size: 13px;
+  line-height: 19px;
+}
+.brief-recs li:last-child {
+  border-bottom: 0;
+}
+.brief-recs__n {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.brief-recs__n[data-first='true'] {
+  background: var(--decision-subtle);
+  color: var(--decision-ink);
+}
+.brief-foot {
+  flex: 1 1 auto;
+  font-size: 12px;
+  color: var(--ink-muted);
+}

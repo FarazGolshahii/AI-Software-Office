@@ -271,7 +271,7 @@ impl Engine {
         self.raise_alert(rt, spec).await;
         self.activity(
             rt,
-            "sam",
+            &state.sam_actor(),
             format!("{} waits for you.", gate.title),
             Some(&gate.id),
             None,
@@ -331,7 +331,7 @@ impl Engine {
                 self.raise_alert(rt, spec).await;
                 self.activity(
                     rt,
-                    "sam",
+                    &state.sam_actor(),
                     format!(
                         "closed {} and opened {}.",
                         title_case(from.as_str()),
@@ -378,7 +378,7 @@ impl Engine {
         let elapsed = state.project.started_at.map(|s| now - s).unwrap_or(0);
         self.activity(
             rt,
-            "sam",
+            &state.sam_actor(),
             format!(
                 "moved the last card to Done. Delivered in {}.",
                 office_scrum::duration(elapsed)
@@ -396,6 +396,8 @@ impl Engine {
             ),
         )
         .await;
+        // Delivered with the code it describes.
+        self.commit_decision_log(rt).await;
         self.emit_budget(rt, state).await;
     }
 
@@ -720,20 +722,7 @@ impl Engine {
         }
         self.move_task(rt, state, task_id, TaskStatus::Done, Some("done".into()))
             .await?;
-        if state.settings.merge_after_qa
-            && task.git_branch.is_some()
-            && let Some(repo) = rt.repo.clone()
-        {
-            let (seq, msg) = (
-                task.seq,
-                format!("{}: {} (landed by AI Office)", task.key, task.title),
-            );
-            match tokio::task::spawn_blocking(move || repo.land_task(seq, &msg)).await {
-                Ok(Ok(_)) => {}
-                Ok(Err(e)) => tracing::warn!("cannot land {}: {e}", task.key),
-                Err(e) => tracing::warn!("cannot land {}: {e}", task.key),
-            }
-        }
+        self.land_task_branch(rt, state, &task).await;
         rt.drop_conversations_for(task_id);
         for key in [
             format!("FAILURE_LOOP:{task_id}"),
@@ -743,6 +732,46 @@ impl Engine {
                 .await;
         }
         Ok(())
+    }
+
+    /// Lands a done task's branch on the integration branch (`merge_after_qa`; nothing when the
+    /// task never committed).
+    pub(crate) async fn land_task_branch(
+        &self,
+        rt: &ProjectRuntime,
+        state: &ProjectState,
+        task: &Task,
+    ) {
+        if !state.settings.merge_after_qa || task.git_branch.is_none() {
+            return;
+        }
+        let Some(repo) = rt.repo.clone() else {
+            return;
+        };
+        let (seq, msg) = (
+            task.seq,
+            format!("{}: {} (landed by AI Office)", task.key, task.title),
+        );
+        match tokio::task::spawn_blocking(move || repo.land_task(seq, &msg)).await {
+            Ok(Ok(_)) => {}
+            Ok(Err(e)) => tracing::warn!("cannot land {}: {e}", task.key),
+            Err(e) => tracing::warn!("cannot land {}: {e}", task.key),
+        }
+    }
+
+    /// Commits `docs/DECISION_LOG.md` on the integration branch, so the log travels with the
+    /// code (plan P1.8; the Complete artboard's "What you got").
+    pub(crate) async fn commit_decision_log(&self, rt: &ProjectRuntime) {
+        let Some(repo) = rt.repo.clone() else {
+            return;
+        };
+        let files = vec![office_scrum::decision_log::PATH.to_owned()];
+        let message = "Decision log, kept by the Scrum Master".to_owned();
+        match tokio::task::spawn_blocking(move || repo.commit_integration(&files, &message)).await {
+            Ok(Ok(_)) => {}
+            Ok(Err(e)) => tracing::warn!("cannot commit the decision log: {e}"),
+            Err(e) => tracing::warn!("cannot commit the decision log: {e}"),
+        }
     }
 
     /// `$PREVIOUS_SENDER`: back to the submitter, or `BLOCKED` at the loop limit (TC-ROUTE-01/02).
@@ -818,7 +847,7 @@ impl Engine {
             .await;
             self.activity(
                 rt,
-                "sam",
+                &state.sam_actor(),
                 format!("stopped automatic routing on {}.", task.key),
                 Some(task_id),
                 author.as_ref().map(|a| a.id.as_str()),

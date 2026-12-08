@@ -58,6 +58,15 @@ impl ProjectState {
             .find(|a| a.name.eq_ignore_ascii_case(name))
     }
 
+    /// Who Sam's own lines in Activity come from: the Scrum Master's agent id (an `Activity`
+    /// actor is an agent id, `user`, `budget` or `system`), or the office's without one.
+    pub fn sam_actor(&self) -> String {
+        self.agents
+            .values()
+            .find(|a| a.role == SCRUM_MASTER && a.dismissed_at.is_none())
+            .map_or_else(|| "system".to_owned(), |a| a.id.clone())
+    }
+
     pub fn agents_vec(&self) -> Vec<Agent> {
         self.agents.values().cloned().collect()
     }
